@@ -35,7 +35,7 @@ const UI = {
     'Languages': 'Sprachen', 'Looking for': 'Ich suche', 'Profile': 'Profil', 'Email': 'E-Mail',
     'This page fell asleep.': 'Diese Seite ist eingeschlafen.',
     'The link is wrong, or the page is somewhere in REM sleep. Better not wake it.': 'Der Link ist falsch, oder die Seite steckt irgendwo im REM-Schlaf. Besser nicht wecken.',
-    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.', 'Explore projects': 'Projekte ansehen', 'Home': 'Startseite', 'Focus': 'Schwerpunkte', 'Chapters': 'Kapitel', 'Pause video': 'Video anhalten', 'Play video loop': 'Video abspielen', 'Pause': 'Pause', 'Play': 'Abspielen', 'More details': 'Mehr Details', 'Fewer details': 'Weniger Details', 'Change dream object': 'Traumobjekt wechseln', 'Dream objects from SOMNIA': 'Traumobjekte aus SOMNIA', 'Problem': 'Problem', 'Solution': 'Lösung', 'Result': 'Ergebnis', 'Open to PhD positions and research roles': 'Offen für Promotionsstellen und Forschung', 'How I work': 'Wie ich arbeite', 'View CV': 'Lebenslauf ansehen', 'Open the booklet': 'Heft aufschlagen', 'Close the booklet': 'Heft zuklappen', 'Show back cover': 'Rückseite zeigen', 'Show front cover': 'Vorderseite zeigen', 'Download thesis': 'Thesis herunterladen', 'Click to open': 'Klicken zum Aufschlagen', 'Drag to turn, click to read': 'Ziehen zum Drehen, klicken zum Lesen', 'Page': 'Seite', 'Previous page': 'Vorherige Seite', 'Next page': 'Nächste Seite', 'Go to page': 'Zu Seite springen', 'Read the thesis': 'Thesis lesen'
+    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.', 'Explore projects': 'Projekte ansehen', 'Home': 'Startseite', 'Focus': 'Schwerpunkte', 'Chapters': 'Kapitel', 'Pause video': 'Video anhalten', 'Play video loop': 'Video abspielen', 'Pause': 'Pause', 'Play': 'Abspielen', 'More details': 'Mehr Details', 'Fewer details': 'Weniger Details', 'Change dream object': 'Traumobjekt wechseln', 'Dream objects from SOMNIA': 'Traumobjekte aus SOMNIA', 'Problem': 'Problem', 'Solution': 'Lösung', 'Result': 'Ergebnis', 'Open to PhD positions and research roles': 'Offen für Promotionsstellen und Forschung', 'How I work': 'Wie ich arbeite', 'View CV': 'Lebenslauf ansehen', 'Hide CV': 'Lebenslauf zuklappen', 'Open the booklet': 'Heft aufschlagen', 'Close the booklet': 'Heft zuklappen', 'Show back cover': 'Rückseite zeigen', 'Show front cover': 'Vorderseite zeigen', 'Download thesis': 'Thesis herunterladen', 'Click to open': 'Klicken zum Aufschlagen', 'Drag to turn, click to read': 'Ziehen zum Drehen, klicken zum Lesen', 'Page': 'Seite', 'Previous page': 'Vorherige Seite', 'Next page': 'Nächste Seite', 'Go to page': 'Zu Seite springen', 'Read the thesis': 'Thesis lesen'
   }
 };
 const t = k => (UI[LANG] && UI[LANG][k]) || k;
@@ -270,7 +270,9 @@ function aboutPage({ site, about, projects }, C) {
   ${(about.photos || []).length ? `<section class="wrap a-photos">${about.photos.map(src => `<figure class="fig reveal"><img class="zoom" src="${esc(src)}" alt="${esc(site.name)}" loading="lazy"></figure>`).join('')}</section>` : ''}
   <section class="wrap block" data-bg="#f4f4f5">${rule(t('Research interests'))}${interests(about)}</section>
   ${C ? `<section class="wrap block a-work" data-bg="#e9edf3">${rule(t('How I work'))}<div class="a-skills">${(C.skills || []).map(pair).filter(([k]) => !/interes/i.test(k)).map(([k, v]) => `<div><h3>${esc(k)}</h3><p>${txt(v)}</p></div>`).join('')}</div>
-    <div class="btns"><a class="btn" href="cv.html">${t('View CV')} →</a>${C.pdf ? `<a class="btn ghost" href="${esc(C.pdf)}" download>${t('Download PDF')} ↓</a>` : ''}</div></section>` : ''}
+    <div class="btns"><button class="btn" type="button" data-cvx aria-expanded="false" aria-controls="cv-inline">${t('View CV')} ↓</button>${C.pdf ? `<a class="btn ghost" href="${esc(C.pdf)}" download>${t('Download PDF')} ↓</a>` : ''}</div>
+    <div class="cv-inline" id="cv-inline"><div class="cv-inner" inert>${cvSec(t('Profile'), `<p class="cv-prof">${txt(C.profile)}</p>`)}${cvBody(C)}
+      <div class="btns cv-close"><button class="btn ghost" type="button" data-cvx-close>${t('Hide CV')} ↑</button></div></div></div></section>` : ''}
   ${contact(site)}</main>${footer(site)}`;
 }
 
@@ -706,6 +708,16 @@ function reader(bk, onClose) {
   show(0); requestAnimationFrame(() => el.classList.add('in')); el.querySelector('.rd-next').focus();
 }
 function interactions() {
+  document.querySelectorAll('[data-cvx]').forEach(btn => {
+    const box = document.getElementById('cv-inline'); if (!box) return; const inner = box.firstElementChild;
+    const set = open => { box.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); inner.inert = !open;
+      btn.innerHTML = t(open ? 'Hide CV' : 'View CV') + (open ? ' ↑' : ' ↓');
+      if (open) setTimeout(() => box.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }), REDUCED ? 0 : 250);
+      else btn.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' }); };
+    btn.addEventListener('click', () => set(!box.classList.contains('open')));
+    box.querySelector('[data-cvx-close]')?.addEventListener('click', () => set(false));
+    if (location.hash === '#cv') set(true);
+  });
   document.querySelectorAll('[data-book]').forEach(bk => {
     const st = bk.parentElement; let ry = 0, rx = 0, drag = false, moved = false, x0 = 0, y0 = 0, ry0 = 0;
     const set = () => bk.style.setProperty('--ry', ry.toFixed(1) + 'deg') || bk.style.setProperty('--rx', rx.toFixed(1) + 'deg');

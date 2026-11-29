@@ -1165,3 +1165,12 @@ html.lb-open { overflow: hidden; }
 .pgo { position: relative; color: transparent; }
 .pgo::before { position: absolute; inset: 0; margin: auto; background: var(--ink); }
 .pcard:hover .pgo::before, .mrow:hover .pgo::before { background: #fff; }
+
+/* Lebenslauf direkt auf der About-Seite aufklappen */
+.cv-inline { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .7s cubic-bezier(.2, .7, .1, 1); scroll-margin-top: 110px; }
+.cv-inline.open { grid-template-rows: 1fr; }
+.cv-inner { overflow: hidden; min-height: 0; opacity: 0; transition: opacity .5s .1s; }
+.cv-inline.open .cv-inner { opacity: 1; }
+.cv-inline.open .cv-inner { padding-top: clamp(40px, 5vw, 72px); }
+.cv-close { margin-top: 32px; }
+@media (prefers-reduced-motion: reduce) { .cv-inline, .cv-inner { transition: none; } }
