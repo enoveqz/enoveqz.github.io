@@ -74,6 +74,22 @@ sections:
       image: assets/img/somnia/phase3.jpg
 
   - type: chapter
+    heading: 'Phase 2 up close: the EEG headband'
+    text: The headband from phase 2 reads sleep stages directly and only sets cues when the gate is open. These are the components it would need.
+    gallery:
+      - [assets/img/somnia/headband-front.jpg, The EEG headband]
+      - [assets/img/somnia/headband-detail.jpg, Ear piece with bone-conduction speaker]
+    cards:
+      - [EEG electrodes, Dry EEG at frontal and temporal positions plus a reference electrode to read sleep stages.]
+      - [Bone-conduction speaker, Plays the TMR audio cues in the N2, N3 and REM stages.]
+      - [PPG and SpO2, Heart rate and blood oxygen to double-check the sleep stage.]
+      - [Microphone array, Listens to ambient sound as part of the sleep-quality check.]
+      - [Temperature sensor, Skin temperature for tracking the circadian rhythm.]
+      - [Motion sensor (IMU), Movement and sleeping position.]
+      - [Processor and connectivity, 'Low-power chip that classifies sleep on the device and runs the QQRT gate locally, with Bluetooth and UWB.']
+      - [Battery and material, 'Lasts one night, charges wirelessly, flexible and sweat-resistant housing.']
+
+  - type: chapter
     heading: An app without sleep scores
     text: The app is built around evening, night and morning instead of tabs. In the morning, a dream journal with voice input records dreams before they fade. The daily overview shows the gate status and tonight's session. There are no sleep scores, streaks or rankings.
     gallery:

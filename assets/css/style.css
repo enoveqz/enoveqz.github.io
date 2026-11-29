@@ -974,3 +974,19 @@ html.on-blue .ch-layout, html.on-blue .facts { opacity: .25; }
 .yt:hover .yt-play { transform: scale(1.03); transform-origin: left bottom; }
 .yt-play .tri { width: 44px; height: 44px; }
 @media (max-width: 900px) { .hero-blob { width: 36vw; right: -4vw; top: 84px; } }
+
+/* Blob im Hero: anklickbar (Easter Egg), folgt leicht der Maus */
+.hero-blob { pointer-events: auto; }
+.blob-btn { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; transition: translate 1.2s cubic-bezier(.2, .7, .1, 1); -webkit-tap-highlight-color: transparent; }
+.blob-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; }
+.blob-pop { display: block; width: 100%; height: 100%; transition: scale .5s cubic-bezier(.2, .7, .1, 1); }
+.blob-btn:hover .blob-pop { scale: 1.03; }
+.blob-btn:active .blob-pop { scale: .95; }
+.blob-pop.pop { animation: blob-pop .7s cubic-bezier(.3, .7, .2, 1); }
+@keyframes blob-pop { 0% { scale: 1; filter: blur(0); } 35% { scale: .86; filter: blur(14px); opacity: .6; } 70% { scale: 1.06; filter: blur(0); opacity: 1; } 100% { scale: 1; } }
+.blob-tag { position: absolute; left: 50%; bottom: -8px; translate: -50% 10px; white-space: nowrap; font-size: var(--f-xs); color: var(--ink-2); text-decoration: none; padding: 6px 12px; border-radius: 63px; background: rgba(120, 120, 120, .1); opacity: 0; pointer-events: none; transition: opacity .6s, translate .6s cubic-bezier(.2, .7, .1, 1); }
+.blob-tag.on { opacity: 1; translate: -50% 0; pointer-events: auto; }
+.blob-tag:hover { color: var(--ink); background: rgba(120, 120, 120, .16); }
+.blob-n { opacity: .55; margin-left: 4px; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .blob-tag { left: auto; right: 8vw; translate: 0 10px; } .blob-tag.on { translate: 0 0; } }
+.gallery .fig img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }

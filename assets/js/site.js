@@ -35,7 +35,7 @@ const UI = {
     'Languages': 'Sprachen', 'Looking for': 'Ich suche', 'Profile': 'Profil', 'Email': 'E-Mail',
     'This page fell asleep.': 'Diese Seite ist eingeschlafen.',
     'The link is wrong, or the page is somewhere in REM sleep. Better not wake it.': 'Der Link ist falsch, oder die Seite steckt irgendwo im REM-Schlaf. Besser nicht wecken.',
-    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.', 'Explore projects': 'Projekte ansehen', 'Home': 'Startseite', 'Focus': 'Schwerpunkte', 'Chapters': 'Kapitel', 'Problem': 'Problem', 'Solution': 'Lösung', 'Result': 'Ergebnis', 'Open to PhD positions and research roles': 'Offen für Promotionsstellen und Forschung', 'How I work': 'Wie ich arbeite', 'View CV': 'Lebenslauf ansehen'
+    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.', 'Explore projects': 'Projekte ansehen', 'Home': 'Startseite', 'Focus': 'Schwerpunkte', 'Chapters': 'Kapitel', 'Change dream object': 'Traumobjekt wechseln', 'Dream objects from SOMNIA': 'Traumobjekte aus SOMNIA', 'Problem': 'Problem', 'Solution': 'Lösung', 'Result': 'Ergebnis', 'Open to PhD positions and research roles': 'Offen für Promotionsstellen und Forschung', 'How I work': 'Wie ich arbeite', 'View CV': 'Lebenslauf ansehen'
   }
 };
 const t = k => (UI[LANG] && UI[LANG][k]) || k;
@@ -127,7 +127,7 @@ function home({ site, about, projects }) {
   const tz = site.about_teaser || {};
   return nav(site, 'work') + `<main id="top">
   <section class="wrap hero" data-bg="#efefef">
-    <div class="hero-blob" aria-hidden="true"><img src="assets/img/blob-hero.webp" alt="" width="520" height="520" fetchpriority="high"></div>
+    <div class="hero-blob"><button type="button" class="blob-btn" aria-label="${t('Change dream object')}"><span class="blob-pop"><img src="assets/img/blob-hero.webp" alt="" width="520" height="520" fetchpriority="high"></span></button><a class="blob-tag" href="${purl('somnia')}" tabindex="-1">${t('Dream objects from SOMNIA')} <span class="blob-n">1 / 4</span> →</a></div>
     <div class="greet-row">${site.greeting ? `<p class="greet">${esc(site.greeting)}</p>` : ''}<a class="avail" href="#contact"><span class="dot" aria-hidden="true"></span>${t('Open to PhD positions and research roles')}</a></div>
     <h1 class="hero-title" id="heroTitle">${txt(site.hero)}</h1>
     <p class="hero-intro">${esc(String(site.intro || '').replace(/\s*\n\s*/g, ' ').trim())}</p>
@@ -575,8 +575,30 @@ function navTheme() {
   const L = under ? lumOf(under, r.top + r.height / 2) : .9;
   n.dataset.theme = L < .55 ? 'dark' : 'light';
 }
+/* Easter Egg: Blob im Hero antippen wechselt das Traumobjekt, die Maus kippt ihn leicht */
+function heroBlob() {
+  const box = $('.hero-blob'), btn = box && box.querySelector('.blob-btn'); if (!btn) return;
+  const pop = btn.querySelector('.blob-pop'), img = btn.querySelector('img'), tag = box.querySelector('.blob-tag'), n = box.querySelector('.blob-n');
+  const srcs = ['hero', 'green', 'red', 'yellow'].map(k => `assets/img/blob-${k}.webp`);
+  srcs.slice(1).forEach(u => { const i = new Image(); i.src = u; });
+  let i = 0, busy = false;
+  btn.addEventListener('click', () => {
+    if (busy) return; busy = true;
+    pop.classList.remove('pop'); pop.offsetWidth; pop.classList.add('pop');
+    setTimeout(() => { i = (i + 1) % srcs.length; img.src = srcs[i]; if (n) n.textContent = (i + 1) + ' / ' + srcs.length; }, 260);
+    setTimeout(() => { busy = false; }, 700);
+    if (tag) { tag.classList.add('on'); tag.tabIndex = 0; }
+  });
+  if (FINE && !REDUCED) {
+    const hero = box.closest('.hero');
+    hero.addEventListener('pointermove', e => { const r = btn.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / innerWidth, y = (e.clientY - r.top - r.height / 2) / innerHeight;
+      btn.style.translate = `${(x * 28).toFixed(1)}px ${(y * 28).toFixed(1)}px`; });
+    hero.addEventListener('pointerleave', () => { btn.style.translate = ''; });
+  }
+}
 function interactions() {
   navMenu();
+  heroBlob();
   document.querySelectorAll('[data-toc]').forEach(a => {
     a.href = here('#' + a.dataset.toc);
     a.addEventListener('click', e => { const el = document.getElementById(a.dataset.toc); if (!el) return; e.preventDefault();

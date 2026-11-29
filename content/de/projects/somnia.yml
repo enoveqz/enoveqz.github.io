@@ -74,6 +74,22 @@ sections:
       image: assets/img/somnia/phase3.jpg
 
   - type: chapter
+    heading: 'Phase 2 im Detail: das EEG-Stirnband'
+    text: Das Stirnband aus Phase 2 liest Schlafphasen direkt aus und setzt Reize nur, wenn das Gate offen ist. Diese Komponenten bräuchte es dafür.
+    gallery:
+      - [assets/img/somnia/headband-front.jpg, Das EEG-Stirnband]
+      - [assets/img/somnia/headband-detail.jpg, Ohrstück mit Knochenleitungs-Lautsprecher]
+    cards:
+      - [EEG-Elektroden, Trocken-EEG an frontalen und temporalen Positionen und eine Referenz-Elektrode zum Auslesen der Schlafphasen.]
+      - [Knochenleitungs-Lautsprecher, Spielt die TMR-Audioreize in den Phasen N2, N3 und REM ab.]
+      - [PPG und SpO2, Herzfrequenz und Sauerstoffsättigung zur Absicherung der Schlafphase.]
+      - [Mikrofon-Array, Erfasst Umgebungsgeräusche als Teil der Schlafqualität.]
+      - [Temperatursensor, Hauttemperatur zum Verfolgen des zirkadianen Rhythmus.]
+      - [Bewegungssensor (IMU), Bewegung und Schlafposition.]
+      - [Prozessor und Verbindung, 'Stromsparender Chip, der den Schlaf direkt auf dem Gerät klassifiziert und das QQRT-Gate lokal ausführt, mit Bluetooth und UWB.']
+      - [Akku und Material, 'Hält eine Nacht, lädt kabellos, flexibles und schweißresistentes Gehäuse.']
+
+  - type: chapter
     heading: Eine App ohne Schlaf-Scores
     text: Die App ist nach Abend, Nacht und Morgen aufgebaut statt nach Tabs. Am Morgen hält ein Traumtagebuch mit Spracheingabe Träume fest, bevor sie verblassen. Die Tagesübersicht zeigt den Status des Gates und die Session für die kommende Nacht. Schlaf-Scores, Streaks oder Rankings gibt es nicht.
     gallery:
