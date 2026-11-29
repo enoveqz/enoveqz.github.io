@@ -35,7 +35,7 @@ const UI = {
     'Languages': 'Sprachen', 'Looking for': 'Ich suche', 'Profile': 'Profil', 'Email': 'E-Mail',
     'This page fell asleep.': 'Diese Seite ist eingeschlafen.',
     'The link is wrong, or the page is somewhere in REM sleep. Better not wake it.': 'Der Link ist falsch, oder die Seite steckt irgendwo im REM-Schlaf. Besser nicht wecken.',
-    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.', 'Explore projects': 'Projekte ansehen', 'Home': 'Startseite'
+    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.', 'Explore projects': 'Projekte ansehen', 'Home': 'Startseite', 'Focus': 'Schwerpunkte'
   }
 };
 const t = k => (UI[LANG] && UI[LANG][k]) || k;
@@ -66,7 +66,7 @@ async function loadAll() {
 let PROJECTS = [];
 function nav(site, active) {
   const l = (h, label, k) => `<a class="nl" href="${h}"${active === k ? ' aria-current="page"' : ''}>${label}</a>`;
-  const items = PROJECTS.map(p => `<li><a class="sub-link" href="${purl(p.slug)}"><span class="sub-dot" aria-hidden="true"></span><span class="sub-t">${esc(p.title)}</span><span class="sub-k">${esc(String(p.kind || '').split(/·| with | mit /)[0].trim())}</span><span class="sub-arrow" aria-hidden="true">→</span></a></li>`).join('');
+  const items = PROJECTS.map(p => `<li><a class="sub-link" href="${purl(p.slug)}"><span class="sub-t">${esc(p.title)}</span><span class="sub-k">${esc(String(p.kind || '').split(/·| with | mit /)[0].trim())}</span><span class="sub-arrow" aria-hidden="true">→</span></a></li>`).join('');
   return `<header class="nav" data-theme="light">
     <div class="nav-bar">
       <a class="logo" href="index.html" aria-label="${esc(site.name)}, ${t('Home')}"><img class="b-blue" src="assets/img/blob-blue.png" alt=""><img class="b-white" src="assets/img/blob-white.png" alt=""></a>
@@ -116,7 +116,7 @@ const kindYear = p => [p.kind, p.year].filter(Boolean).map(esc).join(', ');
 const low = s => String(s || '').toLowerCase();
 function prow(p, eager, big) {
   const main = tileOf(p), alt = p.hover || '';
-  const disc = (p.tags || []).slice(0, 3).map(low).concat(p.year ? [String(p.year)] : []).map(esc).join(' · ');
+  const disc = (p.tags || []).slice(0, 3).concat(p.year ? [String(p.year)] : []).map(esc).join(' · ');
   return `<a class="pcard${big ? ' big' : ''}" href="${purl(p.slug)}">
     <figure class="pframe" style="--tile-bg:${esc(p.tile_bg || '#dde1e5')}"><img src="${esc(main)}" alt="${esc(p.title)}" loading="${eager ? 'eager' : 'lazy'}" style="view-transition-name:tile-${esc(p.slug)}">${alt ? `<img class="alt" src="${esc(alt)}" alt="" loading="lazy">` : ''}</figure>
     <div class="pinfo"><div>${p.kind ? `<p class="pkind">${esc(p.kind)}</p>` : ''}<h3>${esc(p.title)}</h3><p class="pdisc">${disc}</p><p class="pline">${txt(p.line)}</p></div><span class="pgo" aria-hidden="true">→</span></div>
@@ -128,10 +128,10 @@ function home({ site, about, projects }) {
   const tz = site.about_teaser || {};
   return nav(site, 'work') + `<main id="top">
   <section class="wrap hero">
-    ${site.greeting ? `<p class="greet">${esc(low(site.greeting))}</p>` : ''}
+    ${site.greeting ? `<p class="greet">${esc(site.greeting)}</p>` : ''}
     <h1 class="hero-title" id="heroTitle">${txt(site.hero)}</h1>
     <p class="hero-intro">${esc(String(site.intro || '').replace(/\s*\n\s*/g, ' ').trim())}</p>
-    ${(site.chips || []).length ? `<p class="hero-disc" data-rotate="${esc(JSON.stringify(site.chips.map(low)))}">${esc(low(site.chips[0]))}</p>` : ''}
+    ${(site.chips || []).length ? `<p class="hero-disc"><span class="hd-label">${t('Focus')}</span><span class="hd-word" data-rotate="${esc(JSON.stringify(site.chips))}">${esc(site.chips[0])}</span><span class="hd-count" aria-hidden="true">01 / ${String(site.chips.length).padStart(2, '0')}</span></p>` : ''}
   </section>
   <section class="wrap work" id="work" aria-label="${t('Selected work')}">
     <div class="pgrid">${projects.map((p, i) => prow(p, i === 0, i === 0)).join('')}</div>
@@ -140,7 +140,7 @@ function home({ site, about, projects }) {
     <h2 class="sec-h">${t('Somewhere between dreaming and building.')}</h2>
     <div>
       <p class="lead">${txt(tz.text)}</p>
-      <dl class="rows">${(tz.rows || []).map(pair).map(([a, b]) => `<div><dt>${esc(low(a))}</dt><dd>${txt(b)}</dd></div>`).join('')}</dl>
+      <dl class="rows">${(tz.rows || []).map(pair).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${txt(b)}</dd></div>`).join('')}</dl>
       <a class="btn ghost" href="about.html">${t('More about me')}</a>
     </div>
   </section>
@@ -497,7 +497,7 @@ function rotate() {
     el._rot = setInterval(() => {
       if (!document.body.contains(el)) return clearInterval(el._rot);
       el.classList.add('out');
-      setTimeout(() => { i = (i + 1) % list.length; el.textContent = list[i]; delete el.dataset.split; el.classList.remove('wr', 'in', 'out'); splitWords(el); el.offsetWidth; el.classList.add('in'); }, 500);
+      setTimeout(() => { i = (i + 1) % list.length; el.textContent = list[i]; const c = el.parentElement.querySelector('.hd-count'); if (c) c.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0'); delete el.dataset.split; el.classList.remove('wr', 'in', 'out'); splitWords(el); el.offsetWidth; el.classList.add('in'); }, 500);
     }, 3500);
   });
 }

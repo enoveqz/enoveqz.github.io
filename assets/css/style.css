@@ -770,3 +770,26 @@ h1, h2, h3, h4 { font-weight: 400; letter-spacing: var(--track); }
 .hero-intro { font-size: clamp(20px, 2vw, 25px); }
 @media (max-width: 640px) { .nav-sub { width: calc(100vw - 28px); } }
 @media (max-width: 640px) { .nav-sub { left: var(--sub-left, 0); } }
+
+/* Runde 4: normale Groß- und Kleinschreibung, kleine Texte lesbarer, Blau nur am Pfeil */
+.nav nav a, .nav .nl, .sec-label, .contact h2, .sub-title, .greet, .pdisc, .rows dt, .cv-sec h3, .cv-lang h3, .cv-look h3 { text-transform: none !important; }
+:root { --ink-3: #6b6e75; }
+.meta, .p-head .meta { font-size: var(--f-s); color: var(--ink-2); }
+.greet { font-size: var(--f-m); color: var(--ink-2); }
+.sec-label { font-size: var(--f-s); color: var(--ink-2); }
+.pkind { font-size: var(--f-s); color: var(--ink-2); margin-bottom: 4px; }
+.pdisc { font-size: var(--f-s); color: var(--ink-3); margin-top: 6px; }
+.pline { font-size: var(--f-m); line-height: 1.45; color: var(--text); }
+.tags li { font-size: var(--f-s); color: var(--ink-2); }
+.fig figcaption, .gallery figcaption { font-size: var(--f-s); color: var(--ink-3); }
+.rows dt { color: var(--ink-3); }
+
+.hero-disc { display: flex; align-items: baseline; gap: 16px; max-width: 520px; margin-top: 36px; padding-top: 14px; border-top: .5px solid rgba(15, 16, 18, .2); color: var(--ink); }
+.hd-label { font-size: var(--f-s); color: var(--ink-3); flex: none; }
+.hd-word { font: 400 var(--f-l)/1.2 var(--display); letter-spacing: var(--track); color: var(--ink); }
+.hd-count { margin-left: auto; font-size: var(--f-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+/* Menü: kein Punkt mehr, der Pfeil wird beim Drüberfahren blau */
+.sub-link { padding-left: 16px; }
+.sub-arrow { transition: background-color .2s, border-color .2s, color .2s; }
+.sub-link:hover .sub-arrow, .sub-link:focus-visible .sub-arrow { background: var(--accent); border-color: var(--accent); color: #fff; }
