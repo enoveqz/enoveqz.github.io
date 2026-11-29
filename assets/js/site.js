@@ -127,7 +127,7 @@ function home({ site, about, projects }) {
   const tz = site.about_teaser || {};
   return nav(site, 'work') + `<main id="top">
   <section class="wrap hero" data-bg="#efefef">
-    <div class="hero-blob"><button type="button" class="blob-btn" aria-label="${t('Change dream object')}"><span class="blob-pop"><img src="assets/img/blob-hero-v2.webp" alt="" width="520" height="520" fetchpriority="high"></span></button><a class="blob-tag" href="${purl('somnia')}" tabindex="-1">${t('Dream objects from SOMNIA')} <span class="blob-n">1 / 4</span> →</a></div>
+    <div class="hero-blob"><button type="button" class="blob-btn" aria-label="${t('Change dream object')}"><span class="blob-pop"><img src="assets/img/blob-hero-v3.webp" alt="" width="520" height="520" fetchpriority="high"></span></button><a class="blob-tag" href="${purl('somnia')}" tabindex="-1">${t('Dream objects from SOMNIA')} <span class="blob-n">1 / 4</span> →</a></div>
     <div class="greet-row">${site.greeting ? `<p class="greet">${esc(site.greeting)}</p>` : ''}<a class="avail" href="#contact"><span class="dot" aria-hidden="true"></span>${t('Open to PhD positions and research roles')}</a></div>
     <h1 class="hero-title" id="heroTitle">${txt(site.hero)}</h1>
     <p class="hero-intro">${esc(String(site.intro || '').replace(/\s*\n\s*/g, ' ').trim())}</p>
@@ -580,7 +580,7 @@ function navTheme() {
 function heroBlob() {
   const box = $('.hero-blob'), btn = box && box.querySelector('.blob-btn'); if (!btn) return;
   const pop = btn.querySelector('.blob-pop'), img = btn.querySelector('img'), tag = box.querySelector('.blob-tag'), n = box.querySelector('.blob-n');
-  const srcs = ['hero', 'green', 'red', 'yellow'].map(k => `assets/img/blob-${k}-v2.webp`);
+  const srcs = ['hero', 'green', 'red', 'yellow'].map(k => `assets/img/blob-${k}-v3.webp`);
   srcs.slice(1).forEach(u => { const i = new Image(); i.src = u; });
   let i = 0, busy = false;
   btn.addEventListener('click', () => {

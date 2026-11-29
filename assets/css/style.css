@@ -992,3 +992,6 @@ html.on-blue .ch-layout, html.on-blue .facts { opacity: .25; }
 .blob-n { opacity: .55; margin-left: 4px; font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) { .blob-tag { left: auto; right: 8vw; translate: 0 10px; } .blob-tag.on { translate: 0 0; } }
 .gallery .fig img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
+/* Blob kleiner und mit mehr Abstand zum Text */
+.hero-blob { width: clamp(200px, 25vw, 380px); right: max(24px, 7vw); margin-top: 20px; }
+@media (max-width: 900px) { .hero-blob { width: 30vw; right: -2vw; top: 90px; margin-top: 0; } }
