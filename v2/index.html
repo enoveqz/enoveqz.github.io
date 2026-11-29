@@ -35,6 +35,11 @@ img{max-width:100%;display:block}
   animation:grain 1.2s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 
+.dreams{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+.dreams .d1{width:min(1000px,110vw);right:-22vw;top:-6vh}
+.dreams .d2{width:min(700px,90vw);left:-18vw;top:70vh}
+.dreams .d3{width:min(620px,80vw);right:-8vw;top:150vh}
+main,header,footer,.fog{position:relative;z-index:1}
 /* Navigation aus Glas */
 .nav{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:var(--pad);right:var(--pad);z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding:10px 12px 10px 18px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-line);
@@ -46,7 +51,7 @@ img{max-width:100%;display:block}
 .nav a.cta{background:var(--ink);color:#fff}
 .nav a.cta:hover{background:var(--cobalt)}
 .mono{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-@media (max-width:640px){.scrollhint{display:none}.big{--b:6px}.nav ul li:not(:last-child){display:none}.cobalt{left:auto;right:-30px;top:auto;bottom:40px}.blobs{top:-4vh;right:-40vw;width:150vw}}
+@media (max-width:640px){.scrollhint{display:none}.nav ul li:not(:last-child){display:none}.cobalt{left:auto;right:-30px;top:auto;bottom:40px}.blobs{top:-4vh;right:-40vw;width:150vw}}
 
 /* HERO: Traumformen hinten, verschwommener Titel davor, der beim Scrollen scharf wird */
 .hero{position:relative;min-height:calc(100svh + 120px);padding:0 var(--pad);overflow:hidden}
@@ -59,15 +64,14 @@ img{max-width:100%;display:block}
 .hello{display:inline-flex;gap:10px;align-items:center;margin-bottom:22px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 4px var(--cobalt-soft)}
 .big{font:500 clamp(48px,9.2vw,148px)/.92 var(--display);letter-spacing:-.045em;margin:0;color:var(--cobalt);text-wrap:balance;max-width:11ch;
-  filter:blur(var(--b,12px));opacity:var(--o,.85);transition:filter .1s linear}
+  filter:blur(var(--b,0px));opacity:var(--o,1);transform:translate3d(0,var(--ty,0px),0);will-change:transform,filter}
 .big span{display:block}
 .under{margin-top:36px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end}
 .glass{background:var(--glass);border:1px solid var(--glass-line);border-radius:18px;
   backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 20px 60px rgba(20,24,60,.08),inset 0 1px 0 rgba(255,255,255,.8)}
 .intro{padding:20px 22px;max-width:440px;font-size:15.5px}
 .intro p{margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.chip{font:500 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.5)}
+.chips{margin-top:14px;font:500 11px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .scrollhint{position:absolute;right:var(--pad);bottom:150px;z-index:5;display:flex;align-items:center;gap:10px}
 .scrollhint i{display:block;width:1px;height:46px;background:linear-gradient(var(--ink),transparent);animation:drip 2s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -83,7 +87,7 @@ img{max-width:100%;display:block}
 .modules span:nth-child(4){width:120px;height:22px;background:none;border:2px solid var(--ink)}.modules span:nth-child(5){width:22px;border-radius:6px}
 
 /* ARBEITEN */
-.work{padding:20px var(--pad) 60px;max-width:1440px;margin:0 auto}
+.work{padding:10px var(--pad) 60px;max-width:1440px;margin:0 auto}
 .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:28px;border-top:1px solid var(--line);padding-top:16px}
 .sec-head h2{font:500 clamp(30px,4vw,54px)/1 var(--display);letter-spacing:-.035em;margin:0;filter:blur(var(--b,0px));transition:filter .1s linear}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
@@ -92,8 +96,8 @@ img{max-width:100%;display:block}
 .card.md{grid-column:span 6;aspect-ratio:4/3.2}
 .card.sm{grid-column:span 4;aspect-ratio:4/4.4}
 @media (max-width:900px){.card.md,.card.sm{grid-column:span 12;aspect-ratio:4/3.4}.card.lg{aspect-ratio:4/3.6}}
-.card .img{position:absolute;inset:-12% 0;background-size:cover;background-position:center;will-change:transform;transition:transform .2s linear}
-.card .img.contain{background-size:contain;background-repeat:no-repeat;inset:-6% 8%}
+.card .img{position:absolute;inset:0;background-size:cover;background-position:center}
+
 .card .cap{position:absolute;left:14px;right:14px;bottom:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
 .card h3{margin:2px 0 0;font:500 clamp(20px,2.1vw,28px)/1.05 var(--display);letter-spacing:-.025em}
 .card p{margin:4px 0 0;font-size:14px;color:#3a3f55;max-width:46ch}
@@ -122,7 +126,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 .proto a{text-decoration:none;padding:6px 10px;border-radius:9px;background:var(--ink);color:#fff}
 
 /* Cursor-Punkt */
-.cur{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--cobalt);z-index:70;pointer-events:none;transition:width .2s,height .2s,margin .2s,background .2s;mix-blend-mode:multiply}
+.cur{opacity:0;position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--cobalt);z-index:70;pointer-events:none;transition:width .2s,height .2s,margin .2s,background .2s;mix-blend-mode:multiply}
 .cur.big{width:46px;height:46px;margin:-23px 0 0 -23px;background:rgba(43,47,217,.18)}
 @media (hover:none){.cur{display:none}}
 @media (prefers-reduced-motion:reduce){.grain{animation:none}.scrollhint i{animation:none}.big,.sec-head h2,.about h2,.contact h2{filter:none!important}}
@@ -162,6 +166,14 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   </defs>
 </svg>
 
+<div class="dreams" aria-hidden="true">
+  <svg class="layer d1" data-speed="-0.06" viewBox="0 0 1000 900" fill="#fff"><g filter="url(#dream)">
+    <circle class="m" cx="420" cy="330" r="190"/><circle class="m" cx="600" cy="420" r="150"/><circle class="m" cx="300" cy="520" r="120"/><circle class="m" cx="720" cy="230" r="110"/><circle class="m" cx="770" cy="640" r="140"/></g></svg>
+  <svg class="layer d2" data-speed="-0.12" viewBox="0 0 800 800" fill="#fff"><g filter="url(#dream)">
+    <circle class="m" cx="300" cy="300" r="150"/><circle class="m" cx="470" cy="380" r="120"/><circle class="m" cx="260" cy="520" r="80"/></g></svg>
+  <svg class="layer d3" data-speed="-0.2" viewBox="0 0 800 800" fill="#fff"><g filter="url(#dream)">
+    <circle class="m" cx="400" cy="380" r="160"/><circle class="m" cx="560" cy="300" r="90"/><circle class="m" cx="250" cy="560" r="60"/></g></svg>
+</div>
 <nav class="nav" aria-label="Main">
   <a class="logo" href="../">E.S. ©2026</a>
   <span class="mono" style="display:none">[ prototype ]</span>
@@ -173,29 +185,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 </nav>
 
 <header class="hero" id="top">
-  <div class="stage" aria-hidden="true">
-    <svg class="layer blobs" data-speed="-0.18" viewBox="0 0 1000 900" fill="#fff">
-      <g filter="url(#dream)">
-        <circle class="m" cx="420" cy="330" r="190"/><circle class="m" cx="600" cy="420" r="150"/>
-        <circle class="m" cx="300" cy="520" r="120"/><circle class="m" cx="720" cy="230" r="110"/>
-        <circle class="m" cx="770" cy="640" r="140"/><circle class="m" cx="180" cy="760" r="55"/>
-      </g>
-    </svg>
-    <svg class="layer cobalt" data-speed="0.12" viewBox="0 0 420 420">
-      <g filter="url(#velvet)" stroke-linecap="round" fill="none">
-        <g stroke="#151887" stroke-width="40" opacity=".95">
-          <path d="M90 70v80M50 110h80M210 50v80M170 90h80M330 70v80M290 110h80M70 210v80M30 250h80M350 210v80M310 250h80M90 330v80M50 370h80M210 350v60M170 380h80M330 330v80M290 370h80"/>
-        </g>
-        <g stroke="#2b2fd9" stroke-width="46">
-          <path d="M150 140v90M105 185h90M270 140v90M225 185h90M150 260v90M105 305h90M270 260v90M225 305h90"/>
-                  </g>
-      </g>
-    </svg>
-    <svg class="layer mini" data-speed="-0.4" viewBox="0 0 200 200" fill="#fff"><g filter="url(#dream)"><circle cx="100" cy="100" r="62"/></g></svg>
-  </div>
 
   <div class="hero-copy">
-    <div class="hello"><span class="dot"></span><span class="mono" data-k="greeting">Hi, I’m Enis.</span></div>
+    <div class="hello"><span class="mono" data-k="greeting">Hi, I’m Enis.</span></div>
     <h1 class="big" id="title"><span>I design</span><span>how technology</span><span>enters everyday life.</span></h1>
     <div class="under">
       <div class="glass intro">
@@ -204,20 +196,17 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
       </div>
     </div>
   </div>
-  <div class="scrollhint" aria-hidden="true"><i></i><span class="mono">Scroll to focus</span></div>
+  <div class="scrollhint" aria-hidden="true"><i></i><span class="mono">Scroll</span></div>
 </header>
 
 <div class="fog" aria-hidden="true"><p data-speed-x="-0.35">dream · build · research · dream · build</p></div>
-<div class="modules" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span class="mono" style="height:auto;background:none;width:auto;margin-left:8px">01 / Selected work · 2022–2026</span></div>
 
 <main>
   <section class="work" id="work">
-    <div class="sec-head"><h2 class="focus">Selected work</h2><span class="mono" id="count"></span></div>
     <div class="grid" id="grid"></div>
   </section>
 
   <section class="about" id="about">
-    <svg class="blob-about layer" data-speed="-0.1" viewBox="0 0 500 500" fill="#fff" aria-hidden="true"><g filter="url(#dream)"><circle cx="230" cy="220" r="130"/><circle cx="330" cy="300" r="95"/><circle cx="150" cy="340" r="60"/></g></svg>
     <div>
       <span class="mono">02 / About</span>
       <h2 class="focus" style="margin-top:14px">Somewhere between dreaming and building.</h2>
@@ -229,7 +218,6 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   </section>
 
   <section class="contact" id="contact">
-    <svg class="cobalt2" viewBox="0 0 420 420" aria-hidden="true"><g filter="url(#velvet)" stroke-linecap="round" fill="none" stroke="#ffffff" stroke-width="44"><path d="M150 140v90M105 185h90M270 140v90M225 185h90M150 260v90M105 305h90M270 260v90M225 305h90M210 190v100M160 240h100"/></g></svg>
     <span class="mono" style="color:rgba(255,255,255,.7)">03 / Contact</span>
     <h2 class="focus" style="margin-top:14px">Let’s talk.</h2>
     <p id="contactText">Open to PhD positions, research collaborations, freelance projects and roles in HCI, design research and strategic design.</p>
@@ -255,7 +243,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
       const lines = [words.slice(0,2), words.slice(2,4), words.slice(4)].map(w=>w.join(" ")).filter(Boolean);
       t.innerHTML = lines.map(l=>"<span>"+esc(l)+"</span>").join(""); }
     if(site.intro) document.querySelector('[data-k="intro"]').textContent = site.intro.replace(/\n/g," ").trim();
-    document.getElementById("chips").innerHTML = (site.chips||[]).map(c=>'<span class="chip">'+esc(c)+'</span>').join("");
+    document.getElementById("chips").textContent = (site.chips||[]).join("  ·  ");
     const at = site.about_teaser||{};
     document.getElementById("aboutText").textContent = at.text || "";
     document.getElementById("rows").innerHTML = (at.rows||[]).map(r=>'<div><span class="mono">'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>').join("");
@@ -266,14 +254,14 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   const items = [];
   for(let i=0;i<list.length;i++){
     const slug = list[i]; const p = await load("../content/projects/"+slug+".yml"); if(!p) continue;
-    const img = p.tile || p.cover; const contain = slug==="somnia";
+    const img = p.tile || p.cover; const contain = false;
     items.push('<a class="card '+(sizes[i]||"sm")+'" href="../p/'+esc(slug)+'/" style="background:'+esc(p.tile_bg||"#e6e8ee")+'">'+
-      '<div class="img'+(contain?' contain':'')+'" data-par style="background-image:url(\'../'+esc(img)+'\')"></div>'+
+      '<div class="img'+(contain?' contain':'')+'" style="background-image:url(\'../'+esc(img)+'\')"></div>'+
       '<div class="cap glass"><div><span class="mono">PRJ '+String(i+1).padStart(2,"0")+' · '+esc(p.year||"")+' · '+esc((p.tags||[])[0]||"")+'</span>'+
       '<h3>'+esc(p.title)+'</h3><p>'+esc((p.line||"").replace(/\s+#.*$/,""))+'</p></div><span class="go" aria-hidden="true">→</span></div></a>');
   }
   document.getElementById("grid").innerHTML = items.join("");
-  document.getElementById("count").textContent = String(items.length).padStart(2,"0")+" projects";
+  
 
   /* Traumformen atmen: die Kreise wandern leicht, dadurch verschmelzen und trennen sie sich */
   const metas = [...document.querySelectorAll(".blobs .m")].map((c,i)=>({c, x:+c.getAttribute("cx"), y:+c.getAttribute("cy"), r:+c.getAttribute("r"), ph:i*1.7}));
@@ -293,15 +281,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
       l.style.transform = "translate3d("+dx.toFixed(1)+"px,"+(y*s + dy).toFixed(1)+"px,0)"; });
     fogs.forEach(f => { const r = f.getBoundingClientRect(); f.style.transform = "translate3d("+((r.top - vh)*(+f.dataset.speedX)).toFixed(1)+"px,0,0)"; });
     // Titel wird beim Scrollen scharf
-    const p = Math.min(1, y / (vh*0.35));
-    title.style.setProperty("--b", ((innerWidth<640?6:12)*(1-p)).toFixed(2)+"px");
-    title.style.setProperty("--o", (.6 + .4*p).toFixed(2));
+    const p = Math.min(1, Math.max(0, (y - vh*0.08) / (vh*0.6)));
+    title.style.setProperty("--b", (16*p).toFixed(2)+"px");
+    title.style.setProperty("--o", (1 - .55*p).toFixed(2));
+    title.style.setProperty("--ty", (y*0.35).toFixed(1)+"px");
     // Überschriften: unscharf, bis sie in der Bildmitte ankommen
     focusH.forEach(h => { const r = h.getBoundingClientRect(); const c = (r.top + r.height/2)/vh; const d = Math.max(0, Math.min(1, (c - .55)/.4));
       h.style.setProperty("--b", (12*d).toFixed(2)+"px"); });
-    // Projektbilder mit leichtem Parallax
-    document.querySelectorAll("[data-par]").forEach(el => { const r = el.parentElement.getBoundingClientRect(); const c = (r.top + r.height/2 - vh/2)/vh;
-      el.style.transform = "translate3d(0,"+(c*-60).toFixed(1)+"px,0)"; });
     // Blobs atmen
     const s = t/1000;
     metas.forEach(m => { m.c.setAttribute("cx", (m.x + Math.sin(s*.35 + m.ph)*34).toFixed(1)); m.c.setAttribute("cy", (m.y + Math.cos(s*.28 + m.ph)*28).toFixed(1)); });
@@ -311,7 +297,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 
   /* Cursor */
   const cur = document.querySelector(".cur");
-  addEventListener("pointermove", e => { cur.style.transform = "translate("+e.clientX+"px,"+e.clientY+"px)"; });
+  addEventListener("pointermove", e => { cur.style.opacity = 1; cur.style.transform = "translate("+e.clientX+"px,"+e.clientY+"px)"; });
   document.addEventListener("pointerover", e => { cur.classList.toggle("big", !!e.target.closest("a,button")); });
 })();
 </script>
