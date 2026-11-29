@@ -77,9 +77,12 @@ sections:
   - type: chapter
     heading: 'Phase 2 up close: the EEG headband'
     text: The headband from phase 2 reads sleep stages directly and only sets cues when the gate is open. These are the components it would need.
+    video_loop: assets/img/somnia/headband.mp4
+    video_poster: assets/img/somnia/headband-poster.jpg
+    video_caption: The headband turning, rendering
     gallery:
-      - [assets/img/somnia/headband-front.jpg, The EEG headband]
-      - [assets/img/somnia/headband-detail.jpg, Ear piece with bone-conduction speaker]
+      - [assets/img/somnia/headband-front-v2.jpg, The EEG headband]
+      - [assets/img/somnia/headband-detail-v2.jpg, Ear piece with bone-conduction speaker]
     cards:
       - [EEG electrodes, Dry EEG at frontal and temporal positions plus a reference electrode to read sleep stages.]
       - [Bone-conduction speaker, Plays the TMR audio cues in the N2, N3 and REM stages.]

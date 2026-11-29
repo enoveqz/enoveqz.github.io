@@ -1015,3 +1015,6 @@ html.on-blue .ch-layout, html.on-blue .facts { opacity: .25; }
   .facts-more { display: inline-flex; margin: 0 0 48px; padding: 8px 14px; border-radius: 63px; border: 0; background: rgba(120, 120, 120, .1); color: var(--ink); font: 400 var(--f-s) var(--sans); cursor: pointer; }
 }
 .a-work { margin-bottom: 0; }
+.vloop video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-xl); background: #000; }
+@media (min-width: 861px) { .ch-body > .vloop { margin-left: calc(-50% - var(--chgap)); width: calc(150% + var(--chgap)); max-width: none; margin-top: 48px; } }
+@media (prefers-reduced-motion: reduce) { .vloop video { animation: none; } }

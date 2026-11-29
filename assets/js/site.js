@@ -174,6 +174,7 @@ function sectionHTML(s) {
   }
   let body = s.text ? String(s.text).split(/\n\s*\n/).map(t => `<p>${txt(t)}</p>`).join('') : '';
   if (s.chips) body += `<ul class="tags">${s.chips.map(c => `<li>${esc(c)}</li>`).join('')}</ul>`;
+  if (s.video_loop) body += `<figure class="fig reveal vloop"><video src="${esc(s.video_loop)}" poster="${esc(s.video_poster || '')}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(s.video_caption || '')}"></video>${s.video_caption ? `<figcaption>${esc(s.video_caption)}</figcaption>` : ''}</figure>`;
   if (s.gallery) body += `<div class="gallery">${s.gallery.map(pair).map(([src, cap]) => `<figure class="fig reveal"><img class="zoom" src="${esc(src)}" alt="${esc(cap)}" loading="lazy">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`).join('')}</div>`;
   if (s.image) body += fig(s.image, s.caption, s.size);
   if (s.cards) body += `<dl class="points">${s.cards.map(pair).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${txt(b)}</dd></div>`).join('')}</dl>`;

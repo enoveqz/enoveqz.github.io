@@ -77,9 +77,12 @@ sections:
   - type: chapter
     heading: 'Phase 2 im Detail: das EEG-Stirnband'
     text: Das Stirnband aus Phase 2 liest Schlafphasen direkt aus und setzt Reize nur, wenn das Gate offen ist. Diese Komponenten bräuchte es dafür.
+    video_loop: assets/img/somnia/headband.mp4
+    video_poster: assets/img/somnia/headband-poster.jpg
+    video_caption: Das Stirnband in der Drehung, Rendering
     gallery:
-      - [assets/img/somnia/headband-front.jpg, Das EEG-Stirnband]
-      - [assets/img/somnia/headband-detail.jpg, Ohrstück mit Knochenleitungs-Lautsprecher]
+      - [assets/img/somnia/headband-front-v2.jpg, Das EEG-Stirnband]
+      - [assets/img/somnia/headband-detail-v2.jpg, Ohrstück mit Knochenleitungs-Lautsprecher]
     cards:
       - [EEG-Elektroden, Trocken-EEG an frontalen und temporalen Positionen und eine Referenz-Elektrode zum Auslesen der Schlafphasen.]
       - [Knochenleitungs-Lautsprecher, Spielt die TMR-Audioreize in den Phasen N2, N3 und REM ab.]
