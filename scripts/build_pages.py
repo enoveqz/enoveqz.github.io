@@ -89,49 +89,66 @@ def wrap(draw, text, fnt, width):
     return lines
 
 
-def og_image(out, title, kicker, line, img=None, bg='#dddddd'):
-    W, H, ink, paper = 1200, 630, (10, 10, 10), (242, 239, 230)
-    im = Image.new('RGB', (W, H), paper)
-    d = ImageDraw.Draw(im)
-    x0, y0, x1, y1 = 50, 50, W - 62, H - 62
-    d.rectangle([x0 + 12, y0 + 12, x1 + 12, y1 + 12], fill=ink)
-    d.rectangle([x0, y0, x1, y1], fill='white', outline=ink, width=6)
-    tx = x0 + 44
+def og_image(out, title, kicker, line, img=None, bg='#dddddd', blob=False):
+    """Vorschaubild beim Teilen (1200 × 630), im Stil der Seite: hellgrau, Inter, Bild rechts mit runden Ecken."""
+    from PIL import ImageFilter
+    W, H, ink, grey, paper = 1200, 630, (17, 17, 17), (110, 110, 115), (239, 239, 239)
+    F = lambda n, s: ImageFont.truetype(os.path.join('assets/fonts', n), s)
+    im = Image.new('RGB', (W, H), paper); d = ImageDraw.Draw(im)
+    pad = 64; tx = pad
+    iw = 0
     if img and os.path.exists(img):
-        tw = int((x1 - x0) * 0.46); th = int(tw * 400 / 576)
-        tile = Image.new('RGB', (tw, th), bg)
-        src = Image.open(img).convert('RGB'); src.thumbnail((tw, th))
-        tile.paste(src, ((tw - src.width) // 2, (th - src.height) // 2))
-        ix = x1 - 34 - tw; iy = (y0 + y1 - th) // 2; im.paste(tile, (ix, iy)); d.rectangle([ix, iy, ix + tw, iy + th], outline=ink, width=5)
-        tw_text = ix - tx - 30
-    else:
-        tw_text = x1 - tx - 40
-    kf = font('JetBrainsMono-Regular.ttf', 20)
-    for k, l in enumerate(wrap(d, kicker.upper(), kf, tw_text)[:2]): d.text((tx, y0 + 40 + k * 26), l, font=kf, fill=ink)
-    size = 76
+        src = Image.open(img).convert('RGBA')
+        if blob:
+            iw = 430; src.thumbnail((iw, iw), Image.LANCZOS)
+            sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); a = src.split()[3].point(lambda v: v * 45 // 255)
+            ix, iy = W - pad - src.width + 10, (H - src.height) // 2 - 16
+            sh.paste((0, 40, 120, 255), (ix, iy + 40), a); sh = sh.filter(ImageFilter.GaussianBlur(30))
+            im.paste(sh, (0, 0), sh); im.paste(src, (ix, iy), src)
+        else:
+            iw, ih = 560, H - 2 * pad
+            # einfarbiger Rand (z. B. Freisteller auf Grau): ganz zeigen, sonst randlos zuschneiden
+            rgb = src.convert('RGB'); edge = [rgb.getpixel((x, y)) for x in (2, rgb.width - 3) for y in range(0, rgb.height, max(1, rgb.height // 12))]
+            flat = max(max(c[i] for c in edge) - min(c[i] for c in edge) for i in range(3)) < 18
+            if flat:
+                bg = edge[0]; r = min(iw * .92 / src.width, ih / src.height)
+                src = src.resize((int(src.width * r), int(src.height * r)), Image.LANCZOS)
+                pad_im = Image.new('RGBA', (iw, ih), bg + (255,)); pad_im.paste(src, ((iw - src.width) // 2, (ih - src.height) // 2), src); src = pad_im
+            else:
+                r = max(iw / src.width, ih / src.height); src = src.resize((int(src.width * r), int(src.height * r)), Image.LANCZOS)
+                cx, cy = (src.width - iw) // 2, (src.height - ih) // 2; src = src.crop((cx, cy, cx + iw, cy + ih))
+            m = Image.new('L', (iw, ih), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, iw - 1, ih - 1), 28, fill=255)
+            tile = Image.new('RGB', (iw, ih), bg); tile.paste(src, (0, 0), src)
+            im.paste(tile, (W - pad - iw, pad), m)
+    tw = W - 2 * pad - (iw + 56 if iw else 0)
+    # Logo-Zeile oben
+    logo = 'assets/img/blob-blue.png'
+    if os.path.exists(logo):
+        lg = Image.open(logo).convert('RGBA'); lg.thumbnail((40, 40), Image.LANCZOS); im.paste(lg, (tx, pad), lg)
+    d.text((tx + 54, pad + 8), NAME, font=F('inter-500.woff', 24), fill=ink)
+    size = 72
     while size > 40:
-        ft = font('JetBrainsMono-Bold.ttf', size)
-        tl = wrap(d, title.upper(), ft, tw_text)
-        if len(tl) <= 3 and all(d.textlength(l, font=ft) <= tw_text for l in tl): break
+        ft = F('inter-display-regular.woff', size); tl = wrap(d, title, ft, tw)
+        if len(tl) <= 3: break
         size -= 4
-    y = y0 + 96
-    for l in tl:
-        d.text((tx - 3, y), l, font=ft, fill=ink); y += int(size * 1.02)
-    y += 18
-    for l in wrap(d, line, font('Inter-Regular.otf', 26), tw_text)[:4]:
-        d.text((tx, y), l, font=font('Inter-Regular.otf', 26), fill=(60, 60, 60)); y += 36
-    d.rectangle([tx, y1 - 70, tx + 18, y1 - 52], fill=ink)
-    d.text((tx + 30, y1 - 76), (NAME + ' · Portfolio').upper(), font=font('JetBrainsMono-Bold.ttf', 22), fill=ink)
+    y = 200 if len(tl) < 3 else 170
+    kf = F('inter-400.woff', 22)
+    kl = wrap(d, kicker, kf, tw)[:2]
+    for k, l in enumerate(kl): d.text((tx, y - 46 - (len(kl) - 1 - k) * 30), l, font=kf, fill=grey)
+    for l in tl: d.text((tx - 2, y), l, font=ft, fill=ink); y += int(size * 1.08)
+    y += 18; lf = F('inter-400.woff', 26)
+    for l in wrap(d, line, lf, tw)[:3]: d.text((tx, y), l, font=lf, fill=(70, 70, 75)); y += 36
+    d.text((tx, H - pad - 24), 'enoveqz.github.io', font=F('inter-400.woff', 22), fill=(0, 113, 227))
     im.save(out, optimize=True)
 
 
 os.makedirs('og', exist_ok=True)
 hero = ' '.join(str(site.get('hero', '')).split())
 _ab = yaml.safe_load(open('content/about.yml', encoding='utf-8')) or {}
-og_image('og/home.png', NAME, site.get('nav_tag', '').strip('[]'), site.get('meta_description', ''), _ab.get('portrait'), '#bdb3ab')
+og_image('og/home.png', hero or NAME, 'Strategic Design · IoT · HCI', 'Open to PhD positions and research roles', 'assets/img/blob-hero-v3.webp', blob=True)
 for p in projects:
-    img = p.get('tile') or p.get('cover')
-    og_image(f"og/{p['slug']}.png", p.get('title', ''), f"{p.get('kind', '')} · {p.get('year', '')}", p.get('line', ''), img, p.get('tile_bg', '#dddddd'))
+    img = p.get('card') or p.get('cover') or p.get('tile')
+    og_image(f"og/{p['slug']}.png", p.get('title', ''), p.get('kind', ''), p.get('line', ''), img, p.get('tile_bg', '#dddddd'))
 
 # ---------- Seiten ----------
 mt, md = site.get('meta_title', NAME), site.get('meta_description', '')
