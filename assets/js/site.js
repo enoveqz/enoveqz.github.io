@@ -25,7 +25,7 @@ const UI = {
   de: {
     'Work': 'Arbeiten', 'About': 'Über mich', 'Contact': 'Kontakt', 'Main navigation': 'Hauptnavigation', 'Switch language': 'Sprache wechseln',
     'Copy e-mail': 'E-Mail kopieren', 'Copied': 'Kopiert', 'Write an e-mail': 'E-Mail schreiben', 'Back to top': 'Nach oben',
-    'See work': 'Arbeiten ansehen', 'About me': 'Über mich', 'More about me': 'Mehr über mich', 'Selected work': 'Ausgewählte Arbeiten',
+    'See work': 'Arbeiten ansehen', 'About me': 'Über mich', 'More about me': 'Mehr über mich', 'Selected work': 'Ausgewählte Arbeiten', 'More work': 'Weitere Projekte',
     'Research interests': 'Forschungsinteressen', 'Research question': 'Forschungsfrage', 'View project': 'Projekt ansehen',
     'Portrait of': 'Porträt von', 'Project not found.': 'Projekt nicht gefunden.', 'All projects': 'Alle Projekte',
     'Play project video': 'Projektvideo abspielen', 'Play video': 'Video abspielen', 'Loads from YouTube after the click.': 'Lädt erst nach dem Klick von YouTube.',
@@ -134,7 +134,8 @@ function home({ site, about, projects }) {
     ${(site.chips || []).length ? `<p class="hero-disc"><span class="hd-label">${t('Focus')}</span><span class="hd-word" data-rotate="${esc(JSON.stringify(site.chips))}">${esc(site.chips[0])}</span><span class="hd-count" aria-hidden="true">01 / ${String(site.chips.length).padStart(2, '0')}</span></p>` : ''}
   </section>
   <section class="wrap work" id="work" data-bg="#ececee" aria-label="${t('Selected work')}">
-    <div class="pgrid">${projects.map((p, i) => prow(p, i === 0, i === 0)).join('')}</div>
+    <div class="pgrid">${projects.filter(p => !p.more).map((p, i) => prow(p, i === 0, i === 0)).join('')}</div>
+    ${projects.some(p => p.more) ? `<div class="more-work"><h2 class="sec-label">${t('More work')}</h2>${projects.filter(p => p.more).map(p => `<a class="mrow" href="${purl(p.slug)}"><img src="${esc(p.card || tileOf(p))}" alt="" loading="lazy"><div>${p.kind ? `<p class="pkind">${esc(p.kind)}</p>` : ''}<h3>${esc(p.title)}</h3><p class="pline">${txt(p.line)}</p></div><span class="pgo" aria-hidden="true">→</span></a>`).join('')}</div>` : ''}
   </section>
   <section class="wrap about-teaser" data-bg="#f4f4f5">
     <h2 class="sec-h">${t('Somewhere between dreaming and building.')}</h2>
