@@ -35,7 +35,7 @@ const UI = {
     'Languages': 'Sprachen', 'Looking for': 'Ich suche', 'Profile': 'Profil', 'Email': 'E-Mail',
     'This page fell asleep.': 'Diese Seite ist eingeschlafen.',
     'The link is wrong, or the page is somewhere in REM sleep. Better not wake it.': 'Der Link ist falsch, oder die Seite steckt irgendwo im REM-Schlaf. Besser nicht wecken.',
-    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.', 'Explore projects': 'Projekte ansehen', 'Home': 'Startseite', 'Focus': 'Schwerpunkte'
+    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.', 'Explore projects': 'Projekte ansehen', 'Home': 'Startseite', 'Focus': 'Schwerpunkte', 'Chapters': 'Kapitel'
   }
 };
 const t = k => (UI[LANG] && UI[LANG][k]) || k;
@@ -127,16 +127,16 @@ function prow(p, eager, big) {
 function home({ site, about, projects }) {
   const tz = site.about_teaser || {};
   return nav(site, 'work') + `<main id="top">
-  <section class="wrap hero">
+  <section class="wrap hero" data-bg="#efefef">
     ${site.greeting ? `<p class="greet">${esc(site.greeting)}</p>` : ''}
     <h1 class="hero-title" id="heroTitle">${txt(site.hero)}</h1>
     <p class="hero-intro">${esc(String(site.intro || '').replace(/\s*\n\s*/g, ' ').trim())}</p>
     ${(site.chips || []).length ? `<p class="hero-disc"><span class="hd-label">${t('Focus')}</span><span class="hd-word" data-rotate="${esc(JSON.stringify(site.chips))}">${esc(site.chips[0])}</span><span class="hd-count" aria-hidden="true">01 / ${String(site.chips.length).padStart(2, '0')}</span></p>` : ''}
   </section>
-  <section class="wrap work" id="work" aria-label="${t('Selected work')}">
+  <section class="wrap work" id="work" data-bg="#ececee" aria-label="${t('Selected work')}">
     <div class="pgrid">${projects.map((p, i) => prow(p, i === 0, i === 0)).join('')}</div>
   </section>
-  <section class="wrap about-teaser">
+  <section class="wrap about-teaser" data-bg="#f4f4f5">
     <h2 class="sec-h">${t('Somewhere between dreaming and building.')}</h2>
     <div>
       <p class="lead">${txt(tz.text)}</p>
@@ -144,7 +144,7 @@ function home({ site, about, projects }) {
       <a class="btn ghost" href="about.html">${t('More about me')}</a>
     </div>
   </section>
-  <section class="wrap block">${rule(t('Research interests'))}${interests(about)}</section>
+  <section class="wrap block" data-bg="#e9edf3">${rule(t('Research interests'))}${interests(about)}</section>
   ${contact(site)}</main>${footer(site)}`;
 }
 
@@ -186,11 +186,15 @@ function project({ site, projects }, slug) {
   const p = projects[i]; if (!p) return nav(site, 'work') + `<p class="loading">${t('Project not found.')}</p>`;
   const nx = projects[(i + 1) % projects.length];
   document.title = p.title + ' · ' + site.name;
-  let secs = '';
+  let secs = ''; const toc = []; const tints = ['#f4f4f5', '#e9edf3', '#efefef'];
   for (const s of p.sections || []) {
     if (s.type === 'question') continue;
-    if (s.type === 'card') secs += `${rule('', '')}<section class="chapter abstract"><h2>${esc(s.label || '')}</h2><div class="ch-body"><p class="lead">${txt(s.lead)}</p>${s.text ? `<p>${txt(s.text)}</p>` : ''}</div></section>`;
-    else secs += sectionHTML(s);
+    let h = s.type === 'card' ? `${rule('', '')}<section class="chapter abstract"><h2>${esc(s.label || '')}</h2><div class="ch-body"><p class="lead">${txt(s.lead)}</p>${s.text ? `<p>${txt(s.text)}</p>` : ''}</div></section>` : sectionHTML(s);
+    if (!h) continue;
+    const n = toc.length + 1, id = 'ch-' + n, title = s.type === 'card' ? s.label : s.heading;
+    toc.push(`<li><a href="#${id}" data-toc="${id}"><span class="toc-n">${n}.0</span><span>${esc(title || '')}</span></a></li>`);
+    h = h.replace('<section class="chapter', `<section id="${id}" data-bg="${tints[n % 3]}" class="chapter`).replace(/<h2>/, `<h2><span class="ch-num">${n}.0</span>`);
+    secs += h;
   }
   const allFacts = (p.facts || []).map(pair);
   const role = allFacts.find(([k]) => /role|rolle/i.test(k));
@@ -213,7 +217,7 @@ function project({ site, projects }, slug) {
   const au = p.author ? `<section class="author"><img src="${esc(p.author.image)}" alt="${esc(p.author.name)}" loading="lazy"><div><p class="meta">${t('Thesis by')}</p><h3>${esc(p.author.name)}</h3><p>${txt(p.author.text)}</p><p class="meta">${txt(p.author.note)}</p></div></section>` : '';
   return nav(site, 'work') + `<main id="top" class="wrap project">
     <a class="back" href="index.html#work">← ${t('All projects')}</a>
-    <header class="p-head">
+    <header class="p-head" data-bg="#efefef">
       <p class="meta">${kindYear(p)}</p>
       <h1 style="view-transition-name:title-${esc(p.slug)}">${esc(p.title)}</h1>
       <div class="p-intro">
@@ -224,10 +228,11 @@ function project({ site, projects }, slug) {
     ${video}
     <dl class="facts">${facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${txt(b)}</dd></div>`).join('')}</dl>
     ${cover}
-    <div class="chapters">${secs}</div>
+    <div class="ch-layout">${toc.length > 2 ? `<nav class="toc" aria-label="${t('Chapters')}"><p class="toc-title">${t('Chapters')}</p><ol>${toc.join('')}</ol></nav>` : ''}<div class="chapters">${secs}</div></div>
     ${au}
-    ${nx && nx !== p ? `<a class="next" href="${purl(nx.slug)}"><div><p class="meta">${t('Next project')}</p><h2>${esc(nx.title)}</h2><p>${txt(nx.line)}</p></div><figure style="--tile-bg:${esc(nx.tile_bg || '#dde1e5')}"><img src="${esc(tileOf(nx))}" alt="" loading="lazy"></figure></a>` : ''}
-  </main>${contact(site)}${footer(site)}`;
+  </main>
+  ${nx && nx !== p ? `<section class="next-band"><div class="wrap"><a class="next" href="${purl(nx.slug)}"><div><p class="meta">${t('Next project')}</p><h2>${esc(nx.title)}</h2><p>${txt(nx.line)}</p><span class="next-go" aria-hidden="true">→</span></div><figure style="--tile-bg:${esc(nx.tile_bg || '#dde1e5')}"><img src="${esc(tileOf(nx))}" alt="" loading="lazy"></figure></a></div></section>` : ''}
+  ${contact(site)}${footer(site)}`;
 }
 
 function aboutPage({ site, about, projects }, C) {
@@ -466,7 +471,7 @@ document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === 
 /* ---------- Bewegung: Bilder öffnen sich beim Reinscrollen ---------- */
 let io = null, ticking = false;
 function onScroll() {
-  ticking = false; const n = $('.nav'); if (n) n.classList.toggle('scrolled', scrollY > 24); navTheme();
+  ticking = false; const n = $('.nav'); if (n) n.classList.toggle('scrolled', scrollY > 24); navTheme(); pageBg(); tocActive();
   const h = document.getElementById('heroTitle');
   if (h && !REDUCED) { const k = Math.min(1, Math.max(0, (scrollY - innerHeight * .08) / (innerHeight * .6)));
     h.style.filter = k ? `blur(${(16 * k).toFixed(1)}px)` : ''; h.style.opacity = (1 - .6 * k).toFixed(2); h.style.transform = `translate3d(0,${(scrollY * .35).toFixed(1)}px,0)`; }
@@ -503,7 +508,8 @@ function rotate() {
 }
 function motion() {
   if (!REDUCED) document.querySelectorAll(BLUR_SEL).forEach(splitWords);
-  const els = document.querySelectorAll('.reveal, .wr');
+  document.querySelectorAll('.chapters .hair, .facts > div, .sec-label').forEach(h => h.classList.add('grow'));
+  const els = document.querySelectorAll('.reveal, .wr, .grow');
   if (REDUCED || !('IntersectionObserver' in window)) els.forEach(el => el.classList.add('in'));
   else {
     if (io) io.disconnect();
@@ -514,6 +520,21 @@ function motion() {
   onScroll();
 }
 
+/* Hintergrund wechselt weich je nach Abschnitt in der Bildschirmmitte */
+let bgNow = '';
+function pageBg() {
+  const mid = innerHeight * .5; let c = '';
+  document.querySelectorAll('[data-bg]').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < mid && r.bottom > mid - 80) c = el.dataset.bg; });
+  if (!c) c = '#efefef';
+  if (c !== bgNow) { bgNow = c; document.documentElement.style.setProperty('--page-bg', c); }
+}
+/* Kapitel-Übersicht: aktuelles Kapitel markieren */
+function tocActive() {
+  const links = document.querySelectorAll('[data-toc]'); if (!links.length) return;
+  let cur = '';
+  links.forEach(a => { const el = document.getElementById(a.dataset.toc); if (el && el.getBoundingClientRect().top < innerHeight * .4) cur = a.dataset.toc; });
+  links.forEach(a => a.classList.toggle('on', a.dataset.toc === cur));
+}
 /* Navigation: Untermenü für Projekte, Farbe passt sich dem Hintergrund an */
 function navMenu() {
   const n = $('.nav'), btn = n && n.querySelector('[data-sub]'), sub = n && n.querySelector('.nav-sub');
@@ -530,8 +551,9 @@ function navMenu() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); btn.focus(); } });
 }
 const lumCache = new WeakMap();
-function lumOf(el) {
+function lumOf(el, py) {
   for (let x = el; x && x !== document.body; x = x.parentElement) {
+    if (x.matches('.next-band, .contact-wrap')) { const t = py - x.getBoundingClientRect().top; if (!x.matches('.next-band + .contact-wrap') && t < 110) return .9; return .3; }
     if (x.tagName === 'IMG' && x.complete && x.naturalWidth) {
       if (lumCache.has(x)) return lumCache.get(x);
       let v = .8; try { const c = document.createElement('canvas'); c.width = c.height = 8; const g = c.getContext('2d'); g.drawImage(x, 0, 0, 8, 8);
@@ -549,7 +571,7 @@ function navTheme() {
   n.style.visibility = 'hidden';
   const under = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
   n.style.visibility = '';
-  const L = under ? lumOf(under) : .9;
+  const L = under ? lumOf(under, r.top + r.height / 2) : .9;
   n.dataset.theme = L < .55 ? 'dark' : 'light';
 }
 function interactions() {
