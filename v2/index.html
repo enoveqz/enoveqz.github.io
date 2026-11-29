@@ -9,136 +9,97 @@
 <style>
 @font-face { font-family: "Inter"; src: url("../assets/fonts/inter-400.woff") format("woff"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("../assets/fonts/inter-500.woff") format("woff"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Inter"; src: url("../assets/fonts/inter-600.woff") format("woff"); font-weight: 600 700; font-display: swap; }
-@font-face { font-family: "Inter Display"; src: url("../assets/fonts/inter-display-light.woff") format("woff"); font-weight: 300; font-display: swap; }
 @font-face { font-family: "Inter Display"; src: url("../assets/fonts/inter-display-regular.woff") format("woff"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Inter Display"; src: url("../assets/fonts/inter-display-medium.woff") format("woff"); font-weight: 500 700; font-display: swap; }
 
-/* Weißraum wie Papier, Kobalt als einziger lauter Akzent, weiße Traumformen, Glas über allem, was man lesen muss */
+/* Ruhig: Papierweiß, Schwarz für Text, Kobalt nur für Titel und Aktionen, weiße Wolken als Ebenen dahinter */
 :root{
-  --paper:#eef0f4; --paper-2:#f6f7fa; --ink:#10131f; --muted:#646a80; --line:rgba(16,19,31,.12);
-  --cobalt:#2b2fd9; --cobalt-deep:#151887; --cobalt-soft:rgba(43,47,217,.10);
-  --glass:rgba(255,255,255,.42); --glass-line:rgba(255,255,255,.75);
+  --paper:#eef0f4; --ink:#10131f; --muted:#6a7084; --line:rgba(16,19,31,.1);
+  --cobalt:#2b2fd9; --cobalt-deep:#1b1ea8;
   --display:"Inter Display","Inter",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --pad:max(20px,4vw);
+  --pad:max(20px,5vw);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{color:inherit}
+a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px;border-radius:6px}
 
-/* Filmkorn über der ganzen Seite */
-.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grain 1.2s steps(6) infinite}
-@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-.dreams{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
-.dreams .d1{width:min(1000px,110vw);right:-22vw;top:-6vh}
-.dreams .d2{width:min(700px,90vw);left:-18vw;top:70vh}
-.dreams .d3{width:min(620px,80vw);right:-8vw;top:150vh}
-main,header,footer,.fog{position:relative;z-index:1}
-/* Navigation aus Glas */
-.nav{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:var(--pad);right:var(--pad);z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:10px 12px 10px 18px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-line);
-  backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 8px 30px rgba(20,24,60,.06)}
-.logo{font:500 15px var(--display);letter-spacing:-.01em;text-decoration:none}
-.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
-.nav a.l{display:block;font:500 13px var(--body);text-decoration:none;padding:7px 12px;border-radius:9px}
-.nav a.l:hover{background:rgba(255,255,255,.7)}
+/* Wolken-Ebenen, jede scrollt unterschiedlich schnell */
+.clouds{position:fixed;inset:0;z-index:0;pointer-events:none}
+.clouds svg{position:absolute;overflow:visible;will-change:transform}
+.c1{width:min(980px,115vw);right:-26vw;top:-8vh;opacity:.6}
+.c2{width:min(560px,75vw);right:18vw;top:52vh;opacity:.75}
+.c3{width:min(420px,60vw);left:-12vw;top:78vh;opacity:.5}
+
+/* Navigation */
+.nav{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);left:var(--pad);right:var(--pad);z-index:30;display:flex;align-items:center;justify-content:space-between;
+  padding:8px 8px 8px 16px;border-radius:14px;background:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.7);
+  backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
+.logo{font:500 15px var(--display)}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.nav a.l{display:block;font-size:14px;padding:7px 12px;border-radius:9px;color:var(--muted)}
+.nav a.l:hover{color:var(--ink);background:rgba(255,255,255,.7)}
 .nav a.cta{background:var(--cobalt);color:#fff}
-.nav a.cta:hover{background:var(--cobalt-deep)}
-.mono{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-@media (max-width:640px){.scrollhint{display:none}.nav ul li:not(:last-child){display:none}.cobalt{left:auto;right:-30px;top:auto;bottom:40px}.blobs{top:-4vh;right:-40vw;width:150vw}}
+.nav a.cta:hover{background:var(--cobalt-deep);color:#fff}
+@media (max-width:560px){.nav li:not(:last-child){display:none}}
 
-/* HERO: Traumformen hinten, verschwommener Titel davor, der beim Scrollen scharf wird */
-.hero{position:relative;min-height:calc(100svh + 120px);padding:0 var(--pad);overflow:hidden}
-.stage{position:absolute;inset:0;pointer-events:none}
-.layer{position:absolute;will-change:transform;overflow:visible}
-.blobs{width:min(980px,120vw);right:-12vw;top:4vh}
-.cobalt{width:min(300px,42vw);left:min(54vw,calc(100vw - 340px));top:62vh}
-.mini{width:120px;right:16vw;top:70vh}
-.hero-copy{position:relative;z-index:5;padding-top:clamp(140px,22vh,220px);max-width:1200px}
-.hello{display:inline-flex;gap:10px;align-items:center;margin-bottom:22px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 4px var(--cobalt-soft)}
-.big{font:500 clamp(48px,9.2vw,148px)/.92 var(--display);letter-spacing:-.045em;margin:0;color:var(--cobalt);text-wrap:balance;max-width:11ch;
+main,header,footer{position:relative;z-index:1}
+
+/* Hero */
+.hero{min-height:100svh;padding:clamp(150px,24vh,240px) var(--pad) 80px}
+.hello{font-size:15px;color:var(--muted);margin:0 0 20px}
+.big{font:500 clamp(46px,8.6vw,136px)/.94 var(--display);letter-spacing:-.045em;margin:0;color:var(--cobalt);max-width:11ch;
   filter:blur(var(--b,0px));opacity:var(--o,1);transform:translate3d(0,var(--ty,0px),0);will-change:transform,filter}
 .big span{display:block}
-.under{margin-top:36px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end}
-.glass{background:var(--glass);border:1px solid var(--glass-line);border-radius:18px;
-  backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 20px 60px rgba(20,24,60,.08),inset 0 1px 0 rgba(255,255,255,.8)}
-.intro{padding:20px 22px;max-width:440px;font-size:15.5px}
-.intro p{margin:0}
-.chips{margin-top:14px;font:500 11px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.scrollhint{position:absolute;right:var(--pad);bottom:150px;z-index:5;display:flex;align-items:center;gap:10px}
-.scrollhint i{display:block;width:1px;height:46px;background:linear-gradient(var(--ink),transparent);animation:drip 2s ease-in-out infinite}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.intro{margin:36px 0 0;max-width:42ch;font-size:17px;color:#2b3043}
+.disc{margin:14px 0 0;font-size:14px;color:var(--muted)}
 
-/* Riesiger verschwommener Text als Hintergrund (wie „Les frontières floues“) */
-.fog{position:relative;padding:40px 0 0;overflow:hidden;pointer-events:none}
-.fog p{margin:0;white-space:nowrap;font:500 clamp(90px,17vw,280px)/.85 var(--display);letter-spacing:-.06em;color:var(--cobalt);opacity:.22;filter:blur(14px);will-change:transform}
+/* Projekte */
+.work{padding:40px var(--pad);max-width:1440px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 32px}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:56px}}
+.card{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card.lg{grid-column:1/-1}
+.frame{position:relative;border-radius:20px;overflow:hidden;line-height:0}
+.frame img{width:100%;height:auto}
+.frame .alt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+.card:hover .frame .alt,.card:focus-visible .frame .alt{opacity:1}
+.card h3{margin:0;font:500 clamp(22px,2.2vw,30px)/1.1 var(--display);letter-spacing:-.025em;display:flex;align-items:center;gap:10px}
+.card h3 .arr{font-size:.7em;color:var(--cobalt);transition:transform .25s}
+.card:hover h3 .arr{transform:translateX(4px)}
+.card .d{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.card .t{margin:8px 0 0;font-size:15.5px;color:#2b3043;max-width:54ch}
 
-/* Modul-Leiste: die Formsprache aus dem SOMNIA-Logo */
-.modules{display:flex;gap:10px;align-items:center;padding:0 var(--pad);margin:10px 0 40px}
-.modules span{height:22px;border-radius:999px;background:var(--ink)}
-.modules span:nth-child(1){width:22px}.modules span:nth-child(2){width:64px}.modules span:nth-child(3){width:22px;background:var(--cobalt)}
-.modules span:nth-child(4){width:120px;height:22px;background:none;border:2px solid var(--ink)}.modules span:nth-child(5){width:22px;border-radius:6px}
+/* Über mich */
+.about{padding:120px var(--pad) 40px;max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+@media (max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+.about h2{font:500 clamp(30px,4.2vw,58px)/1 var(--display);letter-spacing:-.035em;margin:0;filter:blur(var(--b,0px))}
+.about p{margin:0;font-size:17px;color:#2b3043;max-width:52ch}
+.rows{margin-top:28px}
+.rows div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.rows span:first-child{color:var(--muted)}
 
-/* ARBEITEN */
-.work{padding:10px var(--pad) 60px;max-width:1440px;margin:0 auto}
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:28px;border-top:1px solid var(--line);padding-top:16px}
-.sec-head h2{font:500 clamp(30px,4vw,54px)/1 var(--display);letter-spacing:-.035em;margin:0;filter:blur(var(--b,0px));transition:filter .1s linear}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 28px}
-.card{position:relative;display:flex;flex-direction:column;gap:14px;text-decoration:none;min-width:0;grid-column:span 6}
-.card.lg{grid-column:span 12}
-@media (max-width:900px){.card{grid-column:span 12}}
-.card .frame{border-radius:22px;overflow:hidden;line-height:0}
-.card .frame img{width:100%;height:auto;transition:transform .5s ease}
-.card:hover .frame img{transform:scale(1.02)}
-.card .cap{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:0 4px}
-.card h3{margin:4px 0 0;font:500 clamp(22px,2.2vw,30px)/1.05 var(--display);letter-spacing:-.025em}
-.card p{margin:6px 0 0;font-size:15px;color:var(--muted);max-width:52ch}
-.card .go{flex:none;width:40px;height:40px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;font-size:18px;transition:transform .25s,background .25s,color .25s}
-.card:hover .go{transform:rotate(-45deg);background:var(--cobalt-deep)}
-.card:focus-visible{outline:3px solid var(--cobalt);outline-offset:4px}
-
-/* ÜBER MICH */
-.about{position:relative;padding:80px var(--pad);max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
-@media (max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
-.about h2{font:500 clamp(34px,5vw,72px)/.95 var(--display);letter-spacing:-.04em;margin:0;filter:blur(var(--b,0px))}
-.about .glass{padding:22px}
-.rows{display:grid;gap:14px;margin-top:16px}
-.rows div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:12px;font-size:14.5px}
-.blob-about{position:absolute;width:420px;right:-60px;top:-40px;z-index:-1;pointer-events:none}
-
-/* KONTAKT */
-.contact{position:relative;margin:40px var(--pad) 30px;border-radius:28px;overflow:hidden;background:var(--cobalt);color:#fff;padding:clamp(40px,7vw,90px) clamp(24px,5vw,64px);isolation:isolate}
-.contact h2{font:500 clamp(44px,8vw,120px)/.9 var(--display);letter-spacing:-.05em;margin:0 0 18px;filter:blur(var(--b,0px))}
-.contact p{max-width:46ch;margin:0 0 26px;color:rgba(255,255,255,.85)}
-.contact a.mail{display:inline-block;font:500 clamp(18px,2.4vw,28px) var(--display);text-decoration:none;padding:14px 22px;border-radius:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(10px)}
-.contact a.mail:hover{background:#fff;color:var(--cobalt)}
-.contact .cobalt2{position:absolute;right:-40px;bottom:-60px;width:min(380px,60vw);z-index:-1;opacity:.55;mix-blend-mode:screen}
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px var(--pad) 40px}
-.proto{white-space:nowrap;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);z-index:55;display:flex;gap:10px;align-items:center;padding:8px 8px 8px 14px;font:500 12px var(--body)}
-.proto a{text-decoration:none;padding:6px 10px;border-radius:9px;background:var(--ink);color:#fff}
-
-/* Cursor-Punkt */
-.cur{opacity:0;position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--cobalt);z-index:70;pointer-events:none;transition:width .2s,height .2s,margin .2s,background .2s;mix-blend-mode:multiply}
-.cur.big{width:46px;height:46px;margin:-23px 0 0 -23px;background:rgba(43,47,217,.18)}
-@media (hover:none){.cur{display:none}}
-@media (prefers-reduced-motion:reduce){.grain{animation:none}.scrollhint i{animation:none}.big,.sec-head h2,.about h2,.contact h2{filter:none!important}}
+/* Kontakt */
+.contact{padding:140px var(--pad) 120px;max-width:1440px;margin:0 auto}
+.contact h2{font:500 clamp(48px,9vw,140px)/.92 var(--display);letter-spacing:-.05em;margin:0 0 24px;color:var(--cobalt);filter:blur(var(--b,0px))}
+.contact p{margin:0 0 28px;max-width:46ch;color:#2b3043;font-size:17px}
+.btn{display:inline-block;font:500 16px var(--body);padding:14px 22px;border-radius:12px;background:var(--cobalt);color:#fff;transition:background .2s}
+.btn:hover{background:var(--cobalt-deep)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:24px 0 40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin:0 var(--pad)}
+footer a:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.big,.about h2,.contact h2{filter:none!important;transform:none!important}}
 </style>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
-<div class="cur" aria-hidden="true"></div>
 
-<!-- SVG-Filter: aus flachen Formen werden weiche, plastische Objekte -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <!-- Weiße Traumformen: Kreise verschmelzen (Goo), dann Licht und Schatten -->
     <filter id="dream" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
       <feGaussianBlur in="SourceGraphic" stdDeviation="26" result="b"/>
       <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -12" result="goo"/>
@@ -147,85 +108,58 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
       <feComponentTransfer in="light" result="lightSoft"><feFuncR type="linear" slope=".42" intercept=".6"/><feFuncG type="linear" slope=".42" intercept=".61"/><feFuncB type="linear" slope=".42" intercept=".64"/></feComponentTransfer>
       <feComposite in="lightSoft" in2="goo" operator="in" result="l2"/>
       <feGaussianBlur in="goo" stdDeviation="30" result="sh"/>
-      <feColorMatrix in="sh" values="0 0 0 0 .55  0 0 0 0 .58  0 0 0 0 .7  0 0 0 .22 0" result="shadow"/>
+      <feColorMatrix in="sh" values="0 0 0 0 .55  0 0 0 0 .58  0 0 0 0 .7  0 0 0 .2 0" result="shadow"/>
       <feOffset in="shadow" dx="18" dy="34" result="shadow2"/>
       <feMerge><feMergeNode in="shadow2"/><feMergeNode in="l2"/></feMerge>
-    </filter>
-    <!-- Kobalt-Objekt: runde Arme bekommen Volumen und Korn -->
-    <filter id="velvet" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/>
-      <feDiffuseLighting in="b" surfaceScale="7" diffuseConstant="1.2" lighting-color="#ffffff" result="light"><feDistantLight azimuth="245" elevation="42"/></feDiffuseLighting>
-      <feComposite in="light" in2="SourceAlpha" operator="in" result="l2"/>
-      <feBlend in="SourceGraphic" in2="l2" mode="multiply" result="shaded"/>
-      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4" result="noise"/>
-      <feColorMatrix in="noise" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 -.1" result="specks"/>
-      <feComposite in="specks" in2="SourceAlpha" operator="in" result="sp2"/>
-      <feBlend in="sp2" in2="shaded" mode="screen"/>
     </filter>
   </defs>
 </svg>
 
-<div class="dreams" aria-hidden="true">
-  <svg class="layer d1" data-speed="-0.06" viewBox="0 0 1000 900" fill="#fff"><g filter="url(#dream)">
+<div class="clouds" aria-hidden="true">
+  <svg class="c1" data-speed="-0.05" viewBox="0 0 1000 900" fill="#fff"><g filter="url(#dream)">
     <circle class="m" cx="420" cy="330" r="190"/><circle class="m" cx="600" cy="420" r="150"/><circle class="m" cx="300" cy="520" r="120"/><circle class="m" cx="720" cy="230" r="110"/><circle class="m" cx="770" cy="640" r="140"/></g></svg>
-  <svg class="layer d2" data-speed="-0.12" viewBox="0 0 800 800" fill="#fff"><g filter="url(#dream)">
-    <circle class="m" cx="300" cy="300" r="150"/><circle class="m" cx="470" cy="380" r="120"/><circle class="m" cx="260" cy="520" r="80"/></g></svg>
-  <svg class="layer d3" data-speed="-0.2" viewBox="0 0 800 800" fill="#fff"><g filter="url(#dream)">
-    <circle class="m" cx="400" cy="380" r="160"/><circle class="m" cx="560" cy="300" r="90"/><circle class="m" cx="250" cy="560" r="60"/></g></svg>
+  <svg class="c2" data-speed="-0.18" viewBox="0 0 800 800" fill="#fff"><g filter="url(#dream)">
+    <circle class="m" cx="320" cy="320" r="140"/><circle class="m" cx="480" cy="380" r="110"/></g></svg>
+  <svg class="c3" data-speed="-0.32" viewBox="0 0 800 800" fill="#fff"><g filter="url(#dream)">
+    <circle class="m" cx="400" cy="380" r="150"/><circle class="m" cx="250" cy="520" r="70"/></g></svg>
 </div>
+
 <nav class="nav" aria-label="Main">
-  <a class="logo" href="../">E.S. ©2026</a>
-  <span class="mono" style="display:none">[ prototype ]</span>
+  <a class="logo" href="#top">e.s.</a>
   <ul>
-    <li><a class="l" href="#work">Work</a></li>
-    <li><a class="l" href="#about">About</a></li>
-    <li><a class="l cta" href="#contact">Let’s talk</a></li>
+    <li><a class="l" href="#work">work</a></li>
+    <li><a class="l" href="#about">about</a></li>
+    <li><a class="l cta" href="#contact">let’s talk</a></li>
   </ul>
 </nav>
 
 <header class="hero" id="top">
-
-  <div class="hero-copy">
-    <div class="hello"><span class="mono" data-k="greeting">Hi, I’m Enis.</span></div>
-    <h1 class="big" id="title"><span>I design</span><span>how technology</span><span>enters everyday life.</span></h1>
-    <div class="under">
-      <div class="glass intro">
-        <p data-k="intro">Not a classic designer, not a classic engineer. I work in between: research, frameworks and prototypes for technology people actually live with.</p>
-        <div class="chips" id="chips"></div>
-      </div>
-    </div>
-  </div>
-  <div class="scrollhint" aria-hidden="true"><i></i><span class="mono">Scroll</span></div>
+  <p class="hello" data-k="greeting">hi, i’m enis.</p>
+  <h1 class="big" id="title"><span>I design</span><span>how technology</span><span>enters everyday life.</span></h1>
+  <p class="intro" data-k="intro">Not a classic designer, not a classic engineer. I work in between: research, frameworks and prototypes for technology people actually live with.</p>
+  <p class="disc" id="chips">strategic design · iot · hci · futures · design research</p>
 </header>
 
-<div class="fog" aria-hidden="true"><p data-speed-x="-0.35">dream · build · research · dream · build</p></div>
-
 <main>
-  <section class="work" id="work">
+  <section class="work" id="work" aria-label="Projects">
     <div class="grid" id="grid"></div>
   </section>
 
   <section class="about" id="about">
+    <h2 class="focus">somewhere between dreaming and building.</h2>
     <div>
-      <span class="mono">02 / About</span>
-      <h2 class="focus" style="margin-top:14px">Somewhere between dreaming and building.</h2>
-    </div>
-    <div class="glass">
-      <p id="aboutText" style="margin:0"></p>
+      <p id="aboutText"></p>
       <div class="rows" id="rows"></div>
     </div>
   </section>
 
   <section class="contact" id="contact">
-    <span class="mono" style="color:rgba(255,255,255,.7)">03 / Contact</span>
-    <h2 class="focus" style="margin-top:14px">Let’s talk.</h2>
+    <h2 class="focus">say hi.</h2>
     <p id="contactText">Open to PhD positions, research collaborations, freelance projects and roles in HCI, design research and strategic design.</p>
-    <a class="mail" href="mailto:enissentuerk@hotmail.de">enissentuerk@hotmail.de</a>
+    <a class="btn" href="mailto:enissentuerk@hotmail.de">enissentuerk@hotmail.de</a>
   </section>
 </main>
-<footer><span class="mono">Enis Sentürk · Strategic Design · IoT · HCI</span><span class="mono">Prototype v2 · not final</span></footer>
-
-<div class="proto glass"><span>Prototype v2</span><a href="../">Back to current site</a></div>
+<footer><span>enis sentürk · ©2026</span><span>prototype v2 · <a href="../">current site →</a></span></footer>
 
 <script src="../assets/js/js-yaml.min.js"></script>
 <script>
@@ -233,71 +167,53 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const load = async p => { try { const r = await fetch(p); if(!r.ok) return null; return jsyaml.load(await r.text()); } catch(e){ return null; } };
   const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const low = s => String(s||"").toLowerCase();
 
-  /* Inhalte aus den YAML-Dateien der echten Seite */
   const site = await load("../content/site.yml");
   if(site){
-    document.querySelector('[data-k="greeting"]').textContent = site.greeting || "";
-    if(site.hero){ const words = site.hero.split(" "); const t = document.getElementById("title");
-      const lines = [words.slice(0,2), words.slice(2,4), words.slice(4)].map(w=>w.join(" ")).filter(Boolean);
-      t.innerHTML = lines.map(l=>"<span>"+esc(l)+"</span>").join(""); }
+    if(site.greeting) document.querySelector('[data-k="greeting"]').textContent = low(site.greeting);
+    if(site.hero){ const w = site.hero.split(" "); document.getElementById("title").innerHTML =
+      [w.slice(0,2), w.slice(2,4), w.slice(4)].map(x=>x.join(" ")).filter(Boolean).map(l=>"<span>"+esc(l)+"</span>").join(""); }
     if(site.intro) document.querySelector('[data-k="intro"]').textContent = site.intro.replace(/\n/g," ").trim();
-    document.getElementById("chips").textContent = (site.chips||[]).join("  ·  ");
+    if(site.chips) document.getElementById("chips").textContent = site.chips.map(low).join(" · ");
     const at = site.about_teaser||{};
     document.getElementById("aboutText").textContent = at.text || "";
-    document.getElementById("rows").innerHTML = (at.rows||[]).map(r=>'<div><span class="mono">'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>').join("");
+    document.getElementById("rows").innerHTML = (at.rows||[]).map(r=>'<div><span>'+esc(low(r[0]))+'</span><span>'+esc(r[1])+'</span></div>').join("");
     if(site.contact_text) document.getElementById("contactText").textContent = site.contact_text;
   }
+
   const list = (await load("../content/projects.yml")) || [];
-  const sizes = ["lg","md","md","sm","sm","sm"];
-  const items = [];
+  const cards = [];
   for(let i=0;i<list.length;i++){
     const slug = list[i]; const p = await load("../content/projects/"+slug+".yml"); if(!p) continue;
-    const img = p.tile || p.cover; const contain = false;
-    items.push('<a class="card'+(i===0?' lg':'')+'" href="../p/'+esc(slug)+'/">'+
-      '<div class="frame" style="background:'+esc(p.tile_bg||"#e6e8ee")+'"><img src="../'+esc(img)+'" alt="'+esc(p.title)+'" loading="lazy"></div>'+
-      '<div class="cap"><div><span class="mono">PRJ '+String(i+1).padStart(2,"0")+' · '+esc(p.year||"")+' · '+esc((p.tags||[])[0]||"")+'</span>'+
-      '<h3>'+esc(p.title)+'</h3><p>'+esc((p.line||"").replace(/\s+#.*$/,""))+'</p></div><span class="go" aria-hidden="true">→</span></div></a>');
+    const main = p.tile || p.cover, alt = (p.cover && p.cover !== main) ? p.cover : null;
+    cards.push('<a class="card'+(i===0?' lg':'')+'" href="../p/'+esc(slug)+'/">'+
+      '<div class="frame" style="background:'+esc(p.tile_bg||"#e6e8ee")+'"><img src="../'+esc(main)+'" alt="'+esc(p.title)+'" loading="lazy">'+
+      (alt?'<img class="alt" src="../'+esc(alt)+'" alt="" loading="lazy">':'')+'</div>'+
+      '<div><h3>'+esc(p.title)+' <span class="arr" aria-hidden="true">→</span></h3>'+
+      '<p class="d">'+esc((p.tags||[]).slice(0,3).map(low).join(" · "))+' · '+esc(p.year||"")+'</p>'+
+      '<p class="t">'+esc((p.line||"").replace(/\s+#.*$/,""))+'</p></div></a>');
   }
-  document.getElementById("grid").innerHTML = items.join("");
-  
+  document.getElementById("grid").innerHTML = cards.join("");
 
-  /* Traumformen atmen: die Kreise wandern leicht, dadurch verschmelzen und trennen sie sich */
-  const metas = [...document.querySelectorAll(".blobs .m")].map((c,i)=>({c, x:+c.getAttribute("cx"), y:+c.getAttribute("cy"), r:+c.getAttribute("r"), ph:i*1.7}));
-
-  /* Parallax, Fokus-Effekt und Maus */
-  const layers = [...document.querySelectorAll("[data-speed]")];
-  const fogs = [...document.querySelectorAll("[data-speed-x]")];
+  const clouds = [...document.querySelectorAll("[data-speed]")];
+  const metas = [...document.querySelectorAll(".clouds .m")].map((c,i)=>({c, x:+c.getAttribute("cx"), y:+c.getAttribute("cy"), ph:i*1.7}));
   const title = document.getElementById("title");
   const focusH = [...document.querySelectorAll(".focus")];
-  let mx = 0, my = 0, tmx = 0, tmy = 0;
-  addEventListener("pointermove", e => { tmx = e.clientX/innerWidth - .5; tmy = e.clientY/innerHeight - .5; });
-
   function frame(t){
     const y = scrollY, vh = innerHeight;
-    mx += (tmx-mx)*.06; my += (tmy-my)*.06;
-    layers.forEach(l => { const s = +l.dataset.speed; const dx = mx * s * -120, dy = my * s * -120;
-      l.style.transform = "translate3d("+dx.toFixed(1)+"px,"+(y*s + dy).toFixed(1)+"px,0)"; });
-    fogs.forEach(f => { const r = f.getBoundingClientRect(); f.style.transform = "translate3d("+((r.top - vh)*(+f.dataset.speedX)).toFixed(1)+"px,0,0)"; });
-    // Titel wird beim Scrollen scharf
+    clouds.forEach(l => l.style.transform = "translate3d(0,"+(y * +l.dataset.speed).toFixed(1)+"px,0)");
     const p = Math.min(1, Math.max(0, (y - vh*0.08) / (vh*0.6)));
     title.style.setProperty("--b", (16*p).toFixed(2)+"px");
-    title.style.setProperty("--o", (1 - .55*p).toFixed(2));
+    title.style.setProperty("--o", (1 - .6*p).toFixed(2));
     title.style.setProperty("--ty", (y*0.35).toFixed(1)+"px");
-    // Überschriften: unscharf, bis sie in der Bildmitte ankommen
-    focusH.forEach(h => { const r = h.getBoundingClientRect(); const c = (r.top + r.height/2)/vh; const d = Math.max(0, Math.min(1, (c - .55)/.4));
-      h.style.setProperty("--b", (12*d).toFixed(2)+"px"); });
-    // Blobs atmen
-    const s = t/1000;
-    metas.forEach(m => { m.c.setAttribute("cx", (m.x + Math.sin(s*.35 + m.ph)*34).toFixed(1)); m.c.setAttribute("cy", (m.y + Math.cos(s*.28 + m.ph)*28).toFixed(1)); });
+    focusH.forEach(h => { const r = h.getBoundingClientRect(); const d = Math.max(0, Math.min(1, ((r.top + r.height/2)/vh - .6)/.35));
+      h.style.setProperty("--b", (10*d).toFixed(2)+"px"); });
+    const s = (t||0)/1000;
+    metas.forEach(m => { m.c.setAttribute("cx", (m.x + Math.sin(s*.3 + m.ph)*26).toFixed(1)); m.c.setAttribute("cy", (m.y + Math.cos(s*.24 + m.ph)*22).toFixed(1)); });
     if(!reduce) requestAnimationFrame(frame);
   }
   if(reduce){ frame(0); addEventListener("scroll", () => frame(0), {passive:true}); } else requestAnimationFrame(frame);
-
-  /* Cursor */
-  const cur = document.querySelector(".cur");
-  addEventListener("pointermove", e => { cur.style.opacity = 1; cur.style.transform = "translate("+e.clientX+"px,"+e.clientY+"px)"; });
-  document.addEventListener("pointerover", e => { cur.classList.toggle("big", !!e.target.closest("a,button")); });
 })();
 </script>
 </body>
