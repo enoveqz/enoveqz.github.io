@@ -173,7 +173,7 @@ function project({ site, projects }, slug) {
   const i = Math.max(0, projects.findIndex(p => p.slug === slug));
   const p = projects[i]; if (!p) return nav(site, 'work') + `<p class="loading">${t('Project not found.')}</p>`;
   const nx = projects[(i + 1) % projects.length];
-  document.title = p.title + ' – ' + site.name;
+  document.title = p.title + ' · ' + site.name;
   let secs = '';
   for (const s of p.sections || []) {
     if (s.type === 'question') continue;
@@ -219,7 +219,7 @@ function project({ site, projects }, slug) {
 }
 
 function aboutPage({ site, about, projects }, C) {
-  document.title = t('About') + ' – ' + site.name;
+  document.title = t('About') + ' · ' + site.name;
   return nav(site, 'about') + `<main id="top">
   <section class="wrap a-hero">
     <h1 class="hero-title">${txt(about.title)}</h1>
@@ -254,7 +254,7 @@ function cvBody(C) {
   </div></div>`;
 }
 function cvPage({ site, about }, C) {
-  document.title = t('CV') + ' – ' + site.name;
+  document.title = t('CV') + ' · ' + site.name;
   const rows = [[t('Email'), `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>`], ['Portfolio', `<a href="index.html">${esc(String(site.url || '').replace(/^https?:\/\//, ''))}</a>`]]
     .concat(socials(site).map(([n, u]) => [n, `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>`]));
   return nav(site, 'cv') + `<main id="top" class="wrap cvp">
@@ -267,7 +267,7 @@ function cvPage({ site, about }, C) {
 }
 
 function notFound({ site }) {
-  document.title = '404 – ' + site.name;
+  document.title = '404 · ' + site.name;
   return nav(site, '') + `<main id="top" class="wrap nf">
     <div class="nf-card glass"><p class="meta">404</p><h1>${t('This page fell asleep.')}</h1>
       <p>${t('The link is wrong, or the page is somewhere in REM sleep. Better not wake it.')}</p>
@@ -282,7 +282,7 @@ function legalPage({ site }, kind, L) {
   const mail = `<p>E-Mail: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>`;
   let body;
   if (kind === 'impressum') {
-    document.title = 'Impressum – ' + site.name;
+    document.title = 'Impressum · ' + site.name;
     body = `<h1>Impressum</h1>
       <h2>Angaben gemäß § 5 DDG</h2>${who}
       <h2>Kontakt</h2>${mail}
@@ -290,7 +290,7 @@ function legalPage({ site }, kind, L) {
       <h2>Haftung für Links</h2><p>Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werden entsprechende Links umgehend entfernt.</p>
       <h2>Urheberrecht</h2><p>Die Inhalte dieser Website (Texte, Bilder, Grafiken, Videos) unterliegen dem Urheberrecht. Projekte, die im Team entstanden sind, sind gemeinsame Arbeiten der jeweils genannten Personen. Eine Verwendung außerhalb dieser Website bedarf der Zustimmung.</p>`;
   } else {
-    document.title = 'Datenschutz – ' + site.name;
+    document.title = 'Datenschutz · ' + site.name;
     body = `<h1>Datenschutz</h1>
       <h2>1. Verantwortlicher</h2>${who}${mail}
       <h2>2. Hosting über GitHub Pages</h2><p>Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Datei und Browserinformationen (Server-Logfiles), um die Seite auszuliefern und die Sicherheit zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und stabilen Bereitstellung). Dabei kann eine Übermittlung in die USA stattfinden. Weitere Informationen: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.</p>

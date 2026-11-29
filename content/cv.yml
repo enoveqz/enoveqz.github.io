@@ -4,29 +4,29 @@
 #  z. B. cv.html im Browser öffnen → Drucken → Als PDF speichern)
 # ─────────────────────────────────────────────────────────────
 title: Strategic Designer · IoT · Design Research
-profile: 'Strategic designer with a design background in the Internet of Things. Not a classic designer, not a classic engineer: I work in between, with research, frameworks and prototypes for technology people actually live with. Interests: HCI, futures, sensing and wearables, health and sleep.'
+profile: 'Strategic designer with a background in the Internet of Things. I do research, build frameworks and make prototypes for technology that people use every day. Interests: HCI, futures, sensing and wearables, health and sleep.'
 pdf: assets/cv/Enis-Sentuerk-CV.pdf
 sticker: |
   OPEN
   FOR
   WORK
 education:
-- when: 2025 — 2026
+- when: 2025–2026
   title: M.A. Strategic Design
   where: HfG Schwäbisch Gmünd
-  note: 'Thesis: SOMNIA – a framework for using lucid dreaming as a learning resource without compromising sleep. Supervised by Prof. Dr. Matthias Peissner and Prof. Dr. Julia Duwe.'
-- when: 2020 — 2025
+  note: 'Thesis: SOMNIA, a framework for using lucid dreaming as a learning resource without compromising sleep. Supervised by Prof. Dr. Matthias Peissner and Prof. Dr. Julia Duwe.'
+- when: 2020–2025
   title: B.A. Internet of Things
   where: HfG Schwäbisch Gmünd
-  note: 'Thesis: PathAware – safer hiking through shared, real-time trail information.'
-- when: 2017 — 2019
+  note: 'Thesis: PathAware, safer hiking with shared, real-time trail information.'
+- when: 2017–2019
   title: Fachhochschulreife
   where: IB Berufliche Schulen Reutlingen
-- when: 2003 — 2017
+- when: 2003–2017
   title: School
   where: Freie Georgenschule Reutlingen
 experience:
-- when: 2023 — 2024
+- when: 2023–2024
   title: Exhibition Design · 6 months
   where: Simple GmbH, Cologne
   note: Content creation for BMW and the Schokoladenmuseum Köln, conception for Beiersdorf AG.
@@ -37,8 +37,8 @@ experience:
 - when: Freelance
   title: Social media & content
   where: HfG Schwäbisch Gmünd · Freie Waldorfschule Schwäbisch Gmünd
-  note: Social media concepts and content creation; funnels and newsletters.
-- when: 2019 — 2021
+  note: Social media concepts and content creation, funnels and newsletters.
+- when: 2019–2021
   title: Student jobs · Logistics
   where: Robert Bosch GmbH · Mercedes-Benz
 workshops:
@@ -48,7 +48,7 @@ workshops:
   title: Workshop at Festool on Powertools 2035 (with Lynn Metzner, Meltem Yalaz)
 - when: '2022'
   title: Miele Circular Economy Hackathon, Impact Hub Berlin
-- when: 2011 — 2014
+- when: 2011–2014
   title: 'Early internships: mechatronics (Robert Bosch GmbH), social care, agriculture and surveying'
 skills:
 - - Methods

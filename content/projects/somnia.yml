@@ -1,6 +1,6 @@
 title: SOMNIA
 line: Designing safeguards for sleep technology        # Kurztext auf der Startseite
-subtitle: "A design framework for sleep-based learning in which sleep protection is a technical precondition, not a recommendation."
+subtitle: "A design framework for sleep-based learning that only works when sleep is protected."
 kind: "Master’s thesis · M.A. Strategic Design"
 year: "2026"
 label: ★ M.A. STRATEGIC DESIGN
@@ -13,7 +13,7 @@ tile: assets/img/somnia/tile.jpg          # Kachel auf der Startseite
 tile_bg: "#d2d2d2"
 hover: assets/img/somnia/forms.jpg          # Bild beim Darüberfahren auf der Startseite
 cover: assets/img/somnia/cover.jpg
-cover_caption: The SOMNIA dream object – 3D rendering
+cover_caption: The SOMNIA dream object, 3D rendering
 video: CneyQ2VE3qg                        # YouTube-ID (Teil nach watch?v=)
 links:
   - [HfG exhibition page, "https://ausstellung.hfg-gmuend.de/s-2626/projekte/somnia/studiengang:sg"]
@@ -27,25 +27,25 @@ facts:
 sections:
   - type: card
     label: Abstract
-    lead: "Sleep is not a pause. It is an active process in which the brain consolidates memories, motor skills and what we learn during the day. SOMNIA looks at techniques that act on sleep, from targeted memory reactivation and dream incubation to lucid dreaming."
-    text: "The thesis brings current research on sleep, dreams and learning together into a practical framework of principles and guidelines. Its main contribution is protective gating: no method unlocks until sleep is stable, and the system, not the person, stops when sleep is disturbed. Existing induction and reactivation techniques are mapped onto this condition and explored through a speculative three-phase model."
+    lead: "While we sleep, the brain stores memories, motor skills and what we learned during the day. SOMNIA looks at techniques that work with sleep, from targeted memory reactivation and dream incubation to lucid dreaming."
+    text: "The thesis brings current research on sleep, dreams and learning together into a practical framework of principles and guidelines. Its main contribution is a protective gate. A method only unlocks once sleep is stable, and the system itself stops as soon as sleep is disturbed. Existing induction and reactivation techniques are mapped onto this condition and explored through a speculative three-phase model."
 
   - type: question
     text: How can sleep-induction techniques be translated into a practical framework that enables safe, effective and inclusive use of sleep as a learning resource?
 
   - type: chapter
     heading: Starting point
-    text: Research on targeted memory reactivation, dream incubation and lucid dreaming shows that sleep can be addressed with technology. Existing ethics in dream engineering ask these technologies to minimise their impact on sleep, but none enforces sleep protection as a technical precondition. Recent studies show that cues which disturb sleep can even weaken the memories they target.
+    text: Research on targeted memory reactivation, dream incubation and lucid dreaming shows that sleep can be addressed with technology. Ethical guidelines in dream engineering ask these technologies to disturb sleep as little as possible, but none of them builds sleep protection into the technology itself. Recent studies even show that cues which disturb sleep can weaken the memories they are meant to strengthen.
 
   - type: chapter
     heading: Approach
-    text: I synthesised research from sleep neuroscience and on dream-induction techniques, mapped each method to the sleep phase it works in, and translated the result into a framework. Speculative design let me test that framework against possible futures instead of a single product.
+    text: I synthesised research from sleep neuroscience and on dream-induction techniques, mapped each method to the sleep phase it works in, and translated the result into a framework. With speculative design I could test the framework in several possible futures instead of building one product.
     image: assets/img/somnia/forms.jpg
     caption: "Form studies: one dream object per state"
 
   - type: chapter
     heading: The framework
-    text: "At the centre is the QQRT gate: sleep quality, quantity, regularity and timing. No method unlocks until these are stable. Around it sit the sleep environment and an ethical layer. Sleep protection is a technical precondition, not a recommendation."
+    text: "At the centre is the QQRT gate: sleep quality, quantity, regularity and timing. No method unlocks until these are stable. Around it sit the sleep environment and an ethical layer. Protecting sleep is built into the system, so it can't be skipped."
     image: assets/img/somnia/framework.jpg
     caption: The SOMNIA framework with the QQRT gate
     cards:
@@ -55,27 +55,27 @@ sections:
 
   - type: phases
     heading: Three phases
-    text: SOMNIA grows in three stages, each tied to a realistic technology horizon. The further the phase, the more it becomes a question for debate rather than a product.
+    text: SOMNIA grows in three stages, each tied to a realistic technology horizon. The later the phase, the more it is meant to start a discussion and the less it is a product.
     items:
       - label: PHASE 01
         meta: 2026 · Market launch
         title: App & wearable
-        text: "Works today: an app with existing wearables tracks sleep, opens the gate and guides first techniques."
+        text: "Possible today. An app uses existing wearables to track sleep, opens the gate and guides first techniques."
         image: assets/img/somnia/phase1.jpg
       - label: PHASE 02
         meta: 2036 · Precision phase
         title: EEG headband
-        text: A dedicated headband reads sleep stages directly and places cues precisely, designed as a ritual object rather than a device.
+        text: A dedicated headband reads sleep stages directly and places cues precisely, designed to feel like a bedtime object more than a device.
         image: assets/img/somnia/phase2.jpg
       - label: PHASE 03
         meta: 2046 · Integrative phase
         title: Neural interface
-        text: "Framed as critical design: if technology reaches into the dream itself, who owns the dream space?"
+        text: "Meant as critical design. If technology reaches into the dream itself, who owns the dream space?"
         image: assets/img/somnia/phase3.jpg
 
   - type: chapter
     heading: The app
-    text: The app follows the rhythm of evening, night and morning instead of a classic tab structure. In the morning, a voice-to-text dream journal captures dreams before they fade; the daily overview shows the gate status and tonight's session, deliberately without sleep scores, streaks or rankings.
+    text: The app is built around evening, night and morning instead of tabs. In the morning, a dream journal with voice input records dreams before they fade. The daily overview shows the gate status and tonight's session. There are no sleep scores, streaks or rankings.
     gallery:
       - [assets/img/somnia/app-welcome.jpg, Onboarding]
       - [assets/img/somnia/app-dream.jpg, "Dream recording, voice to text"]
@@ -91,11 +91,11 @@ sections:
 
   - type: chapter
     heading: Fixed conditions
-    text: Three things are not up for negotiation in any phase. They are built into the system as design conditions, so that sleep stays restorative and never becomes one more thing to optimise.
+    text: Three things stay the same in every phase. They are built into the system so that sleep stays restful and doesn't turn into another thing to optimise.
     cards:
       - [Sleep protection, A screening for contraindications that cannot be switched off. Features stay locked while sleep is unstable.]
       - [Autonomy, The dreamer decides what happens in the dream and with the data about it.]
-      - [Inclusion, "Designed for anyone who wants to learn, not only for experienced lucid dreamers."]
+      - [Inclusion, "Designed for anyone who wants to learn, including people who have never had a lucid dream."]
 
   - type: chapter
     heading: Where it could lead
@@ -104,5 +104,5 @@ sections:
 
   - type: chapter
     heading: Limits & next step
-    text: "The framework is grounded in research but not yet tested with people, and many of the studies it builds on use small samples. The next step is a pilot with 15 to 20 participants over several weeks: do people accept a system that withholds features to protect their sleep?"
+    text: "The framework is grounded in research but not yet tested with people, and many of the studies it builds on use small samples. The next step would be a pilot with 15 to 20 participants over several weeks, to find out whether people accept a system that holds back features to protect their sleep."
 

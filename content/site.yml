@@ -11,8 +11,8 @@ nav_tag: "[STRATEGIC DESIGN · IoT · HCI]"
 email: enissentuerk@hotmail.de
 
 # Browser-Tab und Suchmaschinen
-meta_title: Enis Sentürk – Strategic Design & Research
-meta_description: Strategic designer with a background in IoT, working between research, frameworks and prototypes for technology people actually live with.
+meta_title: Enis Sentürk · Strategic Design & Research
+meta_description: Strategic designer with an IoT background. I do research, build frameworks and make prototypes for technology that people use every day.
 
 # Startseite oben
 greeting: Hi, I’m Enis.
@@ -22,10 +22,10 @@ sticker: |
   FOR
   WORK
 intro: |
-  Not a classic designer, not a classic engineer.
-  I work in between: research, frameworks and prototypes for technology people actually live with.
+  I studied Internet of Things and Strategic Design, so I sit somewhere between design and engineering.
+  I do research, build frameworks and make prototypes for technology that people use every day.
 chips: [Strategic Design, IoT, HCI, Futures, Design Research]
-work_label: "01 / Selected work · 2022—2026"
+work_label: "01 / Selected work · 2022–2026"
 
 # Schwarze Karte unter den Projekten
 # leer lassen = Karte wird nicht angezeigt (Text steht jetzt oben im Intro)

@@ -32,7 +32,7 @@ sections:
 
   - type: chapter
     heading: Concept
-    text: "No download: QR codes at trailheads and closures open a web app. Hikers report hazards with a photo, Alpine clubs verify them, and everyone else gets warnings, alternative routes and the fastest way back. A checklist and the T1–T6 difficulty scale help people prepare."
+    text: "There is nothing to download. QR codes at trailheads and closures open a web app. Hikers report hazards with a photo, Alpine clubs verify them, and everyone else gets warnings, alternative routes and the fastest way back. A checklist and the T1 to T6 difficulty scale help people prepare."
     image: assets/img/pathaware/pa-poster1.jpg
     caption: "Trailhead poster: scan the code to start the hike informed"
 

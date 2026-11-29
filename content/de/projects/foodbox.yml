@@ -27,7 +27,7 @@ sections:
 
   - type: chapter
     heading: Konzept
-    text: Eine Station zum Teilen von Lebensmitteln in der Nachbarschaft. Die App zeigt Boxen in der Nähe und ihren Inhalt. Spendende legen Lebensmittel in ein Scanfach; eine Bilderkennung erkennt sie und öffnet das passende Fach. Holt jemand sie ab, bekommt die spendende Person ein Dankeschön.
+    text: Eine Station zum Teilen von Lebensmitteln in der Nachbarschaft. Die App zeigt Boxen in der Nähe und ihren Inhalt. Spendende legen Lebensmittel in ein Scanfach. Eine Bilderkennung erkennt sie und öffnet das passende Fach. Holt jemand sie ab, bekommt die spendende Person ein Dankeschön.
     image: assets/img/foodbox/fb-flow.jpg
     caption: "Ablauf für Spendende: Scanfach, erkannte Spende, Übersicht, Benachrichtigung"
 

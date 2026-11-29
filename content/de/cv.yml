@@ -2,29 +2,29 @@
 #  LEBENSLAUF – DEUTSCHE VERSION (Gegenstück zu content/cv.yml)
 # ─────────────────────────────────────────────────────────────
 title: Strategischer Designer · IoT · Designforschung
-profile: 'Strategischer Designer mit Design-Hintergrund im Internet of Things. Kein klassischer Designer, kein klassischer Ingenieur: Ich arbeite dazwischen, mit Forschung, Frameworks und Prototypen für Technologie, mit der Menschen wirklich leben. Interessen: HCI, Futures, Sensorik und Wearables, Gesundheit und Schlaf.'
+profile: 'Strategischer Designer mit Hintergrund im Internet of Things. Ich forsche, entwickle Frameworks und baue Prototypen für Technologie, die Menschen im Alltag nutzen. Interessen: HCI, Futures, Sensorik und Wearables, Gesundheit und Schlaf.'
 pdf: assets/cv/Enis-Sentuerk-CV.pdf
 sticker: |
   OFFEN
   FÜR
   NEUES
 education:
-- when: 2025 — 2026
+- when: 2025–2026
   title: M.A. Strategic Design
   where: HfG Schwäbisch Gmünd
-  note: 'Thesis: SOMNIA – ein Framework, um Klarträume als Lernressource zu nutzen, ohne den Schlaf zu beeinträchtigen. Betreut von Prof. Dr. Matthias Peissner und Prof. Dr. Julia Duwe.'
-- when: 2020 — 2025
+  note: 'Thesis: SOMNIA, ein Framework, um Klarträume als Lernressource zu nutzen, ohne den Schlaf zu beeinträchtigen. Betreut von Prof. Dr. Matthias Peissner und Prof. Dr. Julia Duwe.'
+- when: 2020–2025
   title: B.A. Internet of Things
   where: HfG Schwäbisch Gmünd
-  note: 'Thesis: PathAware – sichereres Wandern durch geteilte Echtzeit-Informationen zu Wegen.'
-- when: 2017 — 2019
+  note: 'Thesis: PathAware, sichereres Wandern durch geteilte Echtzeit-Informationen zu Wegen.'
+- when: 2017–2019
   title: Fachhochschulreife
   where: IB Berufliche Schulen Reutlingen
-- when: 2003 — 2017
+- when: 2003–2017
   title: Schule
   where: Freie Georgenschule Reutlingen
 experience:
-- when: 2023 — 2024
+- when: 2023–2024
   title: Ausstellungsdesign · 6 Monate
   where: Simple GmbH, Köln
   note: Content Creation für BMW und das Schokoladenmuseum Köln, Konzeption für die Beiersdorf AG.
@@ -35,8 +35,8 @@ experience:
 - when: Freelance
   title: Social Media & Content
   where: HfG Schwäbisch Gmünd · Freie Waldorfschule Schwäbisch Gmünd
-  note: Social-Media-Konzepte und Content Creation; Funnels und Newsletter.
-- when: 2019 — 2021
+  note: Social-Media-Konzepte und Content Creation, Funnels und Newsletter.
+- when: 2019–2021
   title: Werkstudent · Logistik
   where: Robert Bosch GmbH · Mercedes-Benz
 workshops:
@@ -46,7 +46,7 @@ workshops:
   title: Workshop bei Festool zu Powertools 2035 (mit Lynn Metzner, Meltem Yalaz)
 - when: '2022'
   title: Miele Circular Economy Hackathon, Impact Hub Berlin
-- when: 2011 — 2014
+- when: 2011–2014
   title: 'Frühe Praktika: Mechatronik (Robert Bosch GmbH), soziale Arbeit, Landwirtschaft und Vermessung'
 skills:
 - - Methoden

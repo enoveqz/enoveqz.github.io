@@ -23,7 +23,7 @@ facts:
 sections:
   - type: chapter
     heading: Starting point
-    text: "Emergency departments are places where every second counts, and they concern everyone. In Germany they have been under strain for years: overcrowding, long waits, inefficient workflows and staff shortages. Weak digitalisation and unclear structures add safety risks such as patient mix-ups and faulty documentation, and funding programmes like the KHZG have had little effect so far."
+    text: "Anyone can end up in an emergency department. In Germany they have been under strain for years: overcrowding, long waits, inefficient workflows and staff shortages. Weak digitalisation and unclear structures add safety risks such as patient mix-ups and faulty documentation, and funding programmes like the KHZG have had little effect so far."
 
   - type: question
     text: How can an emergency department give patients and relatives orientation and transparent waiting times while relieving its staff?
@@ -37,17 +37,17 @@ sections:
 
   - type: chapter
     heading: Key insight
-    text: No app. Patients are in a stressful situation, installing an app costs staff time and needs connectivity. The customer is the clinic; patients and relatives are the secondary target group.
+    text: We decided against an app. Patients are stressed, and installing an app takes staff time and needs a connection. The clinic is the customer, patients and relatives are the secondary target group.
 
   - type: chapter
     heading: Concept
-    text: OR3 is a smart orientation and organisation system for German emergency departments. At registration, patients receive a wristband that takes over their health-card data. It guides them to the right area, shows the estimated waiting time and vibrates when it is their turn. The system is practical, modular and scalable.
+    text: OR3 is a smart orientation and organisation system for German emergency departments. At registration, patients receive a wristband that takes over their health-card data. It guides them to the right area, shows the estimated waiting time and vibrates when it is their turn. The system is built in modules, so a clinic can start small and add parts later.
     image: assets/img/or3/or3-wristband.jpg
     caption: "Digital navigation via wristband: straight ahead to the waiting room"
 
   - type: figma
     heading: Watch prototype
-    text: "The wristband interface, prototyped as an Apple Watch flow: orientation, waiting time and the call to treatment."
+    text: "The wristband interface as an Apple Watch flow, from orientation and waiting time to the call for treatment."
     device: watch
     items:
       - [Watch prototype, "https://www.figma.com/proto/BKniMd1lYuhPoMUJnm2qFm/OR3?node-id=1-149&viewport=437%2C566%2C0.23&t=0nVMEj6aVf6zJBkV-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A161&page-id=0%3A1"]
@@ -56,22 +56,22 @@ sections:
     heading: The system
     text: Six parts work together, from the moment patients arrive until they leave.
     cards:
-      - [Wristband, "The core of the system. An integrated interface and vibration guide patients through the department: orientation, transparency, safety."]
+      - [Wristband, "The core of the system. A small display and vibration guide patients through the department and show how long they will wait."]
       - [Staff dashboard, "Shows the wristband data and replaces several parallel software systems with one simple, modern tool."]
       - [Orientation system, "Analog and modular wayfinding as a second layer that always works, also in emergencies. A plug-in mechanism keeps it flexible."]
       - [Storage station, "One station per department stores the wristbands, charges and cleans them and clears their data."]
-      - [Return box, "At every exit, patients return the wristband without contact: safer, more hygienic, more efficient."]
+      - [Return box, "At every exit, patients drop the wristband into a box without touching anything, which is more hygienic and saves staff time."]
       - [Waiting-room screen, "Alternates between general information and an explanation of the Manchester Triage System, so prioritisation becomes understandable."]
 
   - type: chapter
     heading: Prototypes
-    text: I built a functional vibration prototype of the wristband and designed the drop-off and storage box, helped in the creation of the concepts and the process. The signage was prototyped at full scale.
+    text: I built a working vibration prototype of the wristband, designed the drop-off and storage box and worked on the concepts and the process. The signage was prototyped at full scale.
     image: assets/img/or3/or3-signs.jpg
     caption: Analog and modular orientation system
     size: half
 
   - type: chapter
     heading: Outcome
-    text: "A complete service for one emergency department: wristband, drop-off box, signage, waiting-room screen and staff dashboard, presented in a video and an exhibition."
+    text: "A complete service for one emergency department with wristband, drop-off box, signage, waiting-room screen and staff dashboard. We presented it in a video and an exhibition."
     image: assets/img/or3/or3-waitscreen.jpg
     caption: Waiting-room screen with capacity and Manchester triage levels

@@ -32,7 +32,7 @@ sections:
 
   - type: chapter
     heading: Konzept
-    text: "Kein Download: QR-Codes an Ausgangspunkten und Sperrungen öffnen eine Web-App. Wandernde melden Gefahren mit einem Foto, Alpenvereine prüfen sie, und alle anderen erhalten Warnungen, Alternativrouten und den schnellsten Weg zurück. Eine Checkliste und die Schwierigkeitsskala T1–T6 helfen bei der Vorbereitung."
+    text: "Man muss nichts herunterladen. QR-Codes an Ausgangspunkten und Sperrungen öffnen eine Web-App. Wandernde melden Gefahren mit einem Foto, Alpenvereine prüfen sie, und alle anderen erhalten Warnungen, Alternativrouten und den schnellsten Weg zurück. Eine Checkliste und die Schwierigkeitsskala T1 bis T6 helfen bei der Vorbereitung."
     image: assets/img/pathaware/pa-poster1.jpg
     caption: "Plakat am Ausgangspunkt: Code scannen und informiert losgehen"
 

@@ -1,6 +1,6 @@
 title: SOMNIA
 line: Schutzmechanismen für Schlaftechnologie gestalten
-subtitle: "Ein Design-Framework für schlafbasiertes Lernen, in dem Schlafschutz eine technische Voraussetzung ist und keine Empfehlung."
+subtitle: "Ein Design-Framework für schlafbasiertes Lernen, das nur funktioniert, wenn der Schlaf geschützt ist."
 kind: "Masterthesis · M.A. Strategic Design"
 year: "2026"
 label: ★ M.A. STRATEGIC DESIGN
@@ -13,7 +13,7 @@ tile: assets/img/somnia/tile.jpg
 tile_bg: "#d2d2d2"
 hover: assets/img/somnia/forms.jpg          # Bild beim Darüberfahren auf der Startseite
 cover: assets/img/somnia/cover.jpg
-cover_caption: Das SOMNIA-Traumobjekt – 3D-Rendering
+cover_caption: Das SOMNIA-Traumobjekt, 3D-Rendering
 video: CneyQ2VE3qg
 links:
   - [HfG-Ausstellungsseite, "https://ausstellung.hfg-gmuend.de/s-2626/projekte/somnia/studiengang:sg"]
@@ -27,25 +27,25 @@ facts:
 sections:
   - type: card
     label: Abstract
-    lead: "Schlaf ist keine Pause. Er ist ein aktiver Prozess, in dem das Gehirn Erinnerungen, motorische Fähigkeiten und das tagsüber Gelernte festigt. SOMNIA betrachtet Techniken, die auf den Schlaf einwirken, von gezielter Gedächtnisreaktivierung und Trauminkubation bis zum Klartraum."
-    text: "Die Arbeit führt aktuelle Forschung zu Schlaf, Träumen und Lernen zu einem praxisnahen Framework aus Prinzipien und Leitlinien zusammen. Ihr zentraler Beitrag ist ein schützendes Gating: Keine Methode wird freigeschaltet, bevor der Schlaf stabil ist, und das System, nicht die Person, stoppt, sobald der Schlaf gestört wird. Bestehende Induktions- und Reaktivierungstechniken werden auf diese Bedingung abgebildet und in einem spekulativen Drei-Phasen-Modell durchgespielt."
+    lead: "Im Schlaf speichert das Gehirn Erinnerungen, motorische Fähigkeiten und das, was wir tagsüber gelernt haben. SOMNIA betrachtet Techniken, die auf den Schlaf einwirken, von gezielter Gedächtnisreaktivierung und Trauminkubation bis zum Klartraum."
+    text: "Die Arbeit führt aktuelle Forschung zu Schlaf, Träumen und Lernen zu einem praxisnahen Framework aus Prinzipien und Leitlinien zusammen. Ihr wichtigster Beitrag ist ein schützendes Gate. Eine Methode wird erst freigeschaltet, wenn der Schlaf stabil ist, und das System hält selbst an, sobald der Schlaf gestört wird. Bestehende Induktions- und Reaktivierungstechniken werden auf diese Bedingung abgebildet und in einem spekulativen Drei-Phasen-Modell durchgespielt."
 
   - type: question
     text: Wie können Schlafinduktions-Techniken in ein praktisches Framework übersetzt werden, das sichere, wirksame und inklusive Nutzung von Schlaf als Lernressource ermöglicht?
 
   - type: chapter
     heading: Ausgangslage
-    text: Forschung zu gezielter Gedächtnisreaktivierung, Trauminkubation und Klarträumen zeigt, dass sich Schlaf mit Technologie ansprechen lässt. Bestehende ethische Leitlinien im Dream Engineering fordern zwar, dass diese Technologien den Schlaf möglichst wenig beeinträchtigen, doch keine setzt Schlafschutz als technische Voraussetzung durch. Neuere Studien zeigen sogar, dass Reize, die den Schlaf stören, genau die Erinnerungen schwächen können, auf die sie abzielen.
+    text: Forschung zu gezielter Gedächtnisreaktivierung, Trauminkubation und Klarträumen zeigt, dass sich Schlaf mit Technologie ansprechen lässt. Ethische Leitlinien im Dream Engineering fordern, dass diese Technologien den Schlaf möglichst wenig stören, aber keine baut den Schlafschutz in die Technik selbst ein. Neuere Studien zeigen sogar, dass Reize, die den Schlaf stören, genau die Erinnerungen schwächen können, die sie stärken sollen.
 
   - type: chapter
     heading: Vorgehen
-    text: Ich habe Forschung aus der Schlafneurowissenschaft und zu Traum-Induktionstechniken zusammengeführt, jede Methode der Schlafphase zugeordnet, in der sie wirkt, und das Ergebnis in ein Framework übersetzt. Mit spekulativem Design konnte ich dieses Framework an möglichen Zukünften testen statt an einem einzelnen Produkt.
+    text: Ich habe Forschung aus der Schlafneurowissenschaft und zu Traum-Induktionstechniken zusammengeführt, jede Methode der Schlafphase zugeordnet, in der sie wirkt, und das Ergebnis in ein Framework übersetzt. Mit spekulativem Design konnte ich das Framework in mehreren möglichen Zukünften testen, statt ein einzelnes Produkt zu bauen.
     image: assets/img/somnia/forms.jpg
     caption: "Formstudien: ein Traumobjekt pro Zustand"
 
   - type: chapter
     heading: Das Framework
-    text: "Im Zentrum steht das QQRT-Gate: Schlafqualität, -menge, -regelmäßigkeit und -timing. Keine Methode wird freigeschaltet, bevor diese stabil sind. Darum liegen die Schlafumgebung und eine ethische Ebene. Schlafschutz ist eine technische Voraussetzung, keine Empfehlung."
+    text: "Im Zentrum steht das QQRT-Gate: Schlafqualität, -menge, -regelmäßigkeit und -timing. Keine Methode wird freigeschaltet, bevor diese stabil sind. Darum liegen die Schlafumgebung und eine ethische Ebene. Der Schlafschutz ist fest ins System eingebaut und lässt sich nicht überspringen."
     image: assets/img/somnia/framework.jpg
     caption: Das SOMNIA-Framework mit dem QQRT-Gate
     cards:
@@ -55,27 +55,27 @@ sections:
 
   - type: phases
     heading: Drei Phasen
-    text: SOMNIA wächst in drei Stufen, jede an einen realistischen Technologiehorizont gebunden. Je weiter die Phase, desto mehr wird sie zur Frage für eine Debatte statt zu einem Produkt.
+    text: SOMNIA wächst in drei Stufen, jede an einen realistischen Technologiehorizont gebunden. Je später die Phase, desto mehr soll sie eine Diskussion anstoßen und desto weniger ist sie ein Produkt.
     items:
       - label: PHASE 01
         meta: 2026 · Markteinführung
         title: App & Wearable
-        text: "Funktioniert heute: Eine App mit bestehenden Wearables misst den Schlaf, öffnet das Gate und begleitet erste Techniken."
+        text: "Heute schon möglich. Eine App misst mit bestehenden Wearables den Schlaf, öffnet das Gate und begleitet erste Techniken."
         image: assets/img/somnia/phase1.jpg
       - label: PHASE 02
         meta: 2036 · Präzisionsphase
         title: EEG-Stirnband
-        text: Ein eigenes Stirnband liest Schlafphasen direkt aus und setzt Reize präzise, gestaltet als Ritualobjekt statt als Gerät.
+        text: Ein eigenes Stirnband liest Schlafphasen direkt aus und setzt Reize präzise, gestaltet eher wie ein Gegenstand für das Zubettgehen als wie ein Gerät.
         image: assets/img/somnia/phase2.jpg
       - label: PHASE 03
         meta: 2046 · Integrative Phase
         title: Neuronales Interface
-        text: "Als Critical Design gedacht: Wenn Technologie bis in den Traum selbst reicht, wem gehört dann der Traumraum?"
+        text: "Als Critical Design gedacht. Wenn Technologie bis in den Traum selbst reicht, wem gehört dann der Traumraum?"
         image: assets/img/somnia/phase3.jpg
 
   - type: chapter
     heading: Die App
-    text: Die App folgt dem Rhythmus von Abend, Nacht und Morgen statt einer klassischen Tab-Struktur. Am Morgen hält ein Traumtagebuch mit Spracheingabe Träume fest, bevor sie verblassen; die Tagesübersicht zeigt den Status des Gates und die Session für die kommende Nacht, bewusst ohne Schlaf-Scores, Streaks oder Rankings.
+    text: Die App ist nach Abend, Nacht und Morgen aufgebaut statt nach Tabs. Am Morgen hält ein Traumtagebuch mit Spracheingabe Träume fest, bevor sie verblassen. Die Tagesübersicht zeigt den Status des Gates und die Session für die kommende Nacht. Schlaf-Scores, Streaks oder Rankings gibt es nicht.
     gallery:
       - [assets/img/somnia/app-welcome.jpg, Onboarding]
       - [assets/img/somnia/app-dream.jpg, "Traumaufnahme, Sprache zu Text"]
@@ -91,11 +91,11 @@ sections:
 
   - type: chapter
     heading: Feste Bedingungen
-    text: Drei Dinge sind in keiner Phase verhandelbar. Sie sind als Gestaltungsbedingungen ins System eingebaut, damit Schlaf erholsam bleibt und nie zu einer weiteren Sache wird, die man optimiert.
+    text: Drei Dinge gelten in jeder Phase. Sie sind fest ins System eingebaut, damit Schlaf erholsam bleibt und nicht zu einer weiteren Sache wird, die man optimiert.
     cards:
       - [Schlafschutz, "Ein Screening auf Kontraindikationen, das sich nicht abschalten lässt. Funktionen bleiben gesperrt, solange der Schlaf instabil ist."]
       - [Autonomie, "Die träumende Person entscheidet, was im Traum passiert und was mit den Daten darüber geschieht."]
-      - [Inklusion, "Gestaltet für alle, die lernen wollen, nicht nur für erfahrene Klarträumer:innen."]
+      - [Inklusion, "Gestaltet für alle, die lernen wollen, auch für Menschen, die noch nie einen Klartraum hatten."]
 
   - type: chapter
     heading: Wohin es führen kann
@@ -104,4 +104,4 @@ sections:
 
   - type: chapter
     heading: Grenzen & nächster Schritt
-    text: "Das Framework ist forschungsbasiert, aber noch nicht mit Menschen getestet, und viele der Studien, auf denen es aufbaut, haben kleine Stichproben. Der nächste Schritt ist ein Pilot mit 15 bis 20 Teilnehmenden über mehrere Wochen: Akzeptieren Menschen ein System, das Funktionen zurückhält, um ihren Schlaf zu schützen?"
+    text: "Das Framework ist forschungsbasiert, aber noch nicht mit Menschen getestet, und viele der Studien, auf denen es aufbaut, haben kleine Stichproben. Der nächste Schritt wäre ein Pilot mit 15 bis 20 Teilnehmenden über mehrere Wochen. Er soll zeigen, ob Menschen ein System annehmen, das Funktionen zurückhält, um ihren Schlaf zu schützen."

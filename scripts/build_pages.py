@@ -121,7 +121,7 @@ def og_image(out, title, kicker, line, img=None, bg='#dddddd'):
     for l in wrap(d, line, font('Inter-Regular.otf', 26), tw_text)[:4]:
         d.text((tx, y), l, font=font('Inter-Regular.otf', 26), fill=(60, 60, 60)); y += 36
     d.rectangle([tx, y1 - 70, tx + 18, y1 - 52], fill=ink)
-    d.text((tx + 30, y1 - 76), (NAME + ' — Portfolio').upper(), font=font('JetBrainsMono-Bold.ttf', 22), fill=ink)
+    d.text((tx + 30, y1 - 76), (NAME + ' · Portfolio').upper(), font=font('JetBrainsMono-Bold.ttf', 22), fill=ink)
     im.save(out, optimize=True)
 
 
@@ -137,12 +137,12 @@ for p in projects:
 mt, md = site.get('meta_title', NAME), site.get('meta_description', '')
 pages = {
     'index.html': shell(mt, md, 'og/home.png', 'home', ''),
-    'about.html': shell('About – ' + NAME, md, 'og/home.png', 'about', 'about.html'),
-    'cv.html': shell('CV – ' + NAME, 'Curriculum vitae of ' + NAME + ': education, experience, projects and skills.', 'og/home.png', 'cv', 'cv.html'),
+    'about.html': shell('About · ' + NAME, md, 'og/home.png', 'about', 'about.html'),
+    'cv.html': shell('CV · ' + NAME, 'Curriculum vitae of ' + NAME + ': education, experience, projects and skills.', 'og/home.png', 'cv', 'cv.html'),
     'project.html': shell(mt, md, 'og/home.png', 'project', 'project.html'),
-    'impressum.html': shell('Impressum – ' + NAME, 'Impressum', 'og/home.png', 'impressum', 'impressum.html'),
-    '404.html': shell('404 – ' + NAME, 'Page not found', 'og/home.png', 'notfound', '404.html', None, '/'),
-    'datenschutz.html': shell('Datenschutz – ' + NAME, 'Datenschutzerklärung', 'og/home.png', 'privacy', 'datenschutz.html'),
+    'impressum.html': shell('Impressum · ' + NAME, 'Impressum', 'og/home.png', 'impressum', 'impressum.html'),
+    '404.html': shell('404 · ' + NAME, 'Page not found', 'og/home.png', 'notfound', '404.html', None, '/'),
+    'datenschutz.html': shell('Datenschutz · ' + NAME, 'Datenschutzerklärung', 'og/home.png', 'privacy', 'datenschutz.html'),
 }
 for f, c in pages.items():
     open(f, 'w', encoding='utf-8').write(c)
@@ -152,7 +152,7 @@ for p in projects:
     d = f"p/{p['slug']}"; os.makedirs(d, exist_ok=True)
     desc = p.get('subtitle') or p.get('line') or md
     open(f'{d}/index.html', 'w', encoding='utf-8').write(
-        shell(f"{p.get('title')} – {NAME}", ' '.join(str(desc).split()), f"og/{p['slug']}.png", 'project', f"p/{p['slug']}/", p['slug'], '../../'))
+        shell(f"{p.get('title')} · {NAME}", ' '.join(str(desc).split()), f"og/{p['slug']}.png", 'project', f"p/{p['slug']}/", p['slug'], '../../'))
 
 urls = ['', 'about.html'] + [f"p/{p['slug']}/" for p in projects] + ['impressum.html', 'datenschutz.html']
 open('sitemap.xml', 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
