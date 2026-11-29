@@ -1018,3 +1018,6 @@ html.on-blue .ch-layout, html.on-blue .facts { opacity: .25; }
 .vloop video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-xl); background: #000; }
 @media (min-width: 861px) { .ch-body > .vloop { margin-left: calc(-50% - var(--chgap)); width: calc(150% + var(--chgap)); max-width: none; margin-top: 48px; } }
 @media (prefers-reduced-motion: reduce) { .vloop video { animation: none; } }
+.a-photos { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; margin-top: clamp(56px, 7vw, 96px); align-items: end; }
+.a-photos img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-xl); }
+@media (max-width: 760px) { .a-photos { grid-template-columns: 1fr; } }

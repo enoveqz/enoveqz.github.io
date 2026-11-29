@@ -250,6 +250,7 @@ function aboutPage({ site, about, projects }, C) {
         </dl></div>
     </div>
   </section>
+  ${(about.photos || []).length ? `<section class="wrap a-photos">${about.photos.map(src => `<figure class="fig reveal"><img class="zoom" src="${esc(src)}" alt="${esc(site.name)}" loading="lazy"></figure>`).join('')}</section>` : ''}
   <section class="wrap block" data-bg="#f4f4f5">${rule(t('Research interests'))}${interests(about)}</section>
   ${C ? `<section class="wrap block a-work" data-bg="#e9edf3">${rule(t('How I work'))}<div class="a-skills">${(C.skills || []).map(pair).filter(([k]) => !/interes/i.test(k)).map(([k, v]) => `<div><h3>${esc(k)}</h3><p>${txt(v)}</p></div>`).join('')}</div>
     <div class="btns"><a class="btn" href="cv.html">${t('View CV')} →</a>${C.pdf ? `<a class="btn ghost" href="${esc(C.pdf)}" download>${t('Download PDF')} ↓</a>` : ''}</div></section>` : ''}
