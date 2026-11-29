@@ -1188,3 +1188,12 @@ html:not(.on-blue) .next-go::before { background: var(--ink); }
 .next:hover .next-go::before { background: var(--accent); }
 html:not(.on-blue) .next:hover .next-go::before { background: var(--accent); }
 .rd-bar button { display: grid; place-items: center; line-height: 1; padding: 0 0 2px; }
+
+/* Pfeil-Knöpfe als Pille (wie vorher), Pfeil exakt mittig */
+.sub-arrow, .pgo, .next-go { border-radius: 63px; }
+.sub-arrow { width: 28px; height: 17px; }
+.sub-arrow::before { width: 11px; height: 11px; }
+.pgo { width: 42px; height: 25px; }
+.pgo::before { width: 14px; height: 14px; }
+.next-go { width: 56px; height: 32px; }
+.next-go::before { width: 17px; height: 17px; }
