@@ -35,7 +35,7 @@ const UI = {
     'Languages': 'Sprachen', 'Looking for': 'Ich suche', 'Profile': 'Profil', 'Email': 'E-Mail',
     'This page fell asleep.': 'Diese Seite ist eingeschlafen.',
     'The link is wrong, or the page is somewhere in REM sleep. Better not wake it.': 'Der Link ist falsch, oder die Seite steckt irgendwo im REM-Schlaf. Besser nicht wecken.',
-    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.'
+    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.', 'Explore projects': 'Projekte ansehen', 'Home': 'Startseite'
   }
 };
 const t = k => (UI[LANG] && UI[LANG][k]) || k;
@@ -58,17 +58,29 @@ async function loadAll() {
   const projects = (await Promise.all(slugs.map(slug => load('content/projects/' + slug + '.yml')
     .then(p => Object.assign(p || {}, { slug }))
     .catch(e => { console.warn('Projekt fehlt oder hat einen Fehler:', slug, e); return null; })))).filter(Boolean);
+  PROJECTS = projects;
   return { site, about, projects };
 }
 
 /* ---------- gemeinsame Teile ---------- */
+let PROJECTS = [];
 function nav(site, active) {
-  const l = (h, label, k) => `<a href="${h}"${active === k ? ' aria-current="page"' : ''}>${label}</a>`;
-  return `<header class="nav"><div class="nav-in glass" data-glass="none">
-    <a class="brand" href="index.html">${esc(site.name)}</a>
-    <nav aria-label="${t('Main navigation')}">${l('index.html#work', t('Work'), 'work')}${l('about.html', t('About'), 'about')}${l(here('#contact'), t('Contact'), 'contact')}</nav>
-    <div class="lang" role="group" aria-label="${t('Switch language')}">${LANGS.map(c => `<button type="button" data-lang="${c}" aria-pressed="${c === LANG}" lang="${c}">${c.toUpperCase()}</button>`).join('')}</div>
-  </div></header>`;
+  const l = (h, label, k) => `<a class="nl" href="${h}"${active === k ? ' aria-current="page"' : ''}>${label}</a>`;
+  const items = PROJECTS.map(p => `<li><a class="sub-link" href="${purl(p.slug)}"><span class="sub-dot" aria-hidden="true"></span><span class="sub-t">${esc(p.title)}</span><span class="sub-k">${esc(String(p.kind || '').split(/·| with | mit /)[0].trim())}</span><span class="sub-arrow" aria-hidden="true">→</span></a></li>`).join('');
+  return `<header class="nav" data-theme="light">
+    <div class="nav-bar">
+      <a class="logo" href="index.html" aria-label="${esc(site.name)}, ${t('Home')}"><img class="b-blue" src="assets/img/blob-blue.png" alt=""><img class="b-white" src="assets/img/blob-white.png" alt=""></a>
+      <div class="nav-pill">
+        <nav aria-label="${t('Main navigation')}"><button class="nl" type="button" data-sub="work" aria-expanded="false" aria-controls="sub-work"${active === 'work' ? ' aria-current="page"' : ''}>${t('Work')}</button>${l('about.html', t('About'), 'about')}${l(here('#contact'), t('Contact'), 'contact')}</nav>
+        <div class="lang" role="group" aria-label="${t('Switch language')}">${LANGS.map(c => `<button type="button" data-lang="${c}" aria-pressed="${c === LANG}" lang="${c}">${c.toUpperCase()}</button>`).join('')}</div>
+        <div class="nav-sub" id="sub-work" hidden>
+          <div class="sub-title">${t('Work')}<button class="sub-close" type="button" aria-label="${t('Close')}">✕</button></div>
+          <p class="sub-label">${t('Explore projects')}</p>
+          <ul class="sub-list">${items}</ul>
+        </div>
+      </div>
+    </div>
+  </header><div class="nav-scrim" aria-hidden="true"></div>`;
 }
 const socials = site => (site.social || []).map(pair).filter(([, u]) => u);
 function contact(site) {
@@ -119,7 +131,7 @@ function home({ site, about, projects }) {
     ${site.greeting ? `<p class="greet">${esc(low(site.greeting))}</p>` : ''}
     <h1 class="hero-title" id="heroTitle">${txt(site.hero)}</h1>
     <p class="hero-intro">${esc(String(site.intro || '').replace(/\s*\n\s*/g, ' ').trim())}</p>
-    ${(site.chips || []).length ? `<p class="hero-disc">${site.chips.map(low).map(esc).join(' · ')}</p>` : ''}
+    ${(site.chips || []).length ? `<p class="hero-disc" data-rotate="${esc(JSON.stringify(site.chips.map(low)))}">${esc(low(site.chips[0]))}</p>` : ''}
   </section>
   <section class="wrap work" id="work" aria-label="${t('Selected work')}">
     <div class="pgrid">${projects.map((p, i) => prow(p, i === 0, i === 0)).join('')}</div>
@@ -454,25 +466,96 @@ document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === 
 /* ---------- Bewegung: Bilder öffnen sich beim Reinscrollen ---------- */
 let io = null, ticking = false;
 function onScroll() {
-  ticking = false; const n = $('.nav'); if (n) n.classList.toggle('scrolled', scrollY > 24);
+  ticking = false; const n = $('.nav'); if (n) n.classList.toggle('scrolled', scrollY > 24); navTheme();
   const h = document.getElementById('heroTitle');
   if (h && !REDUCED) { const k = Math.min(1, Math.max(0, (scrollY - innerHeight * .08) / (innerHeight * .6)));
     h.style.filter = k ? `blur(${(16 * k).toFixed(1)}px)` : ''; h.style.opacity = (1 - .6 * k).toFixed(2); h.style.transform = `translate3d(0,${(scrollY * .35).toFixed(1)}px,0)`; }
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+/* Text baut sich auf: Wörter kommen aus der Unschärfe (wie bei augen.pro) */
+const BLUR_SEL = '.greet, .hero-title, .hero-intro, .sec-label, .sec-h, .pinfo h3, .pkind, .about-teaser .lead, .interest h3, .contact h2, .contact p, .p-head h1, .p-head .meta, .p-side .sub, .p-rq p, .chapter > h2, .ch-head h2, .ch-body > p, .ch-body .lead, .next h2, .a-hero h1, .a-grid .lead, .cv-head h1, .nf h1';
+function splitWords(el) {
+  if (el.dataset.split) return; el.dataset.split = '1';
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) {
+      if (!c.textContent.trim()) return;
+      const frag = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) frag.append(w); else { const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = w; frag.append(sp); } });
+      c.replaceWith(frag);
+    } else if (c.nodeType === 1 && !/^(BR|IMG|SVG|BUTTON)$/.test(c.tagName)) walk(c);
+  });
+  walk(el);
+  const ws = el.querySelectorAll('.w'), step = Math.min(.1, 1.1 / Math.max(1, ws.length));
+  ws.forEach((w, i) => w.style.transitionDelay = (i * step).toFixed(3) + 's');
+  el.classList.add('wr');
+}
+function rotate() {
+  document.querySelectorAll('[data-rotate]').forEach(el => {
+    let list = []; try { list = JSON.parse(el.dataset.rotate); } catch (e) {}
+    if (list.length < 2 || REDUCED) return;
+    let i = 0; clearInterval(el._rot);
+    el._rot = setInterval(() => {
+      if (!document.body.contains(el)) return clearInterval(el._rot);
+      el.classList.add('out');
+      setTimeout(() => { i = (i + 1) % list.length; el.textContent = list[i]; delete el.dataset.split; el.classList.remove('wr', 'in', 'out'); splitWords(el); el.offsetWidth; el.classList.add('in'); }, 500);
+    }, 3500);
+  });
+}
 function motion() {
-  const els = document.querySelectorAll('.reveal');
+  if (!REDUCED) document.querySelectorAll(BLUR_SEL).forEach(splitWords);
+  const els = document.querySelectorAll('.reveal, .wr');
   if (REDUCED || !('IntersectionObserver' in window)) els.forEach(el => el.classList.add('in'));
   else {
     if (io) io.disconnect();
-    io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
     els.forEach(el => io.observe(el));
   }
+  rotate();
   onScroll();
 }
 
+/* Navigation: Untermenü für Projekte, Farbe passt sich dem Hintergrund an */
+function navMenu() {
+  const n = $('.nav'), btn = n && n.querySelector('[data-sub]'), sub = n && n.querySelector('.nav-sub');
+  if (!btn || !sub) return;
+  const set = open => {
+    btn.setAttribute('aria-expanded', String(open));
+    document.documentElement.classList.toggle('sub-open', open);
+    if (open) { const pr = sub.parentElement.getBoundingClientRect(); sub.style.setProperty('--sub-left', (14 - pr.left) + 'px'); sub.hidden = false; requestAnimationFrame(() => n.classList.add('open')); }
+    else { n.classList.remove('open'); setTimeout(() => { if (!n.classList.contains('open')) sub.hidden = true; }, 450); }
+  };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  sub.querySelector('.sub-close').addEventListener('click', () => { set(false); btn.focus(); });
+  $('.nav-scrim')?.addEventListener('click', () => set(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); btn.focus(); } });
+}
+const lumCache = new WeakMap();
+function lumOf(el) {
+  for (let x = el; x && x !== document.body; x = x.parentElement) {
+    if (x.tagName === 'IMG' && x.complete && x.naturalWidth) {
+      if (lumCache.has(x)) return lumCache.get(x);
+      let v = .8; try { const c = document.createElement('canvas'); c.width = c.height = 8; const g = c.getContext('2d'); g.drawImage(x, 0, 0, 8, 8);
+        const d = g.getImageData(0, 0, 8, 8).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += (.3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]) / 255; v = s / 64; } catch (e) {}
+      lumCache.set(x, v); return v;
+    }
+    const bg = getComputedStyle(x).backgroundColor, m = bg.match(/[\d.]+/g);
+    if (m && (m[3] === undefined || +m[3] > .5)) return (.3 * m[0] + .59 * m[1] + .11 * m[2]) / 255;
+  }
+  return .9;
+}
+function navTheme() {
+  const n = $('.nav'), logo = n && n.querySelector('.logo'); if (!logo) return;
+  const r = logo.getBoundingClientRect();
+  n.style.visibility = 'hidden';
+  const under = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+  n.style.visibility = '';
+  const L = under ? lumOf(under) : .9;
+  n.dataset.theme = L < .55 ? 'dark' : 'light';
+}
 function interactions() {
+  navMenu();
   motion();
+  document.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', () => navTheme(), { once: true }); });
   document.querySelectorAll('img.zoom').forEach(i => { i.tabIndex = 0; i.setAttribute('role', 'button'); });
   document.querySelectorAll('[data-yt]').forEach(b => b.addEventListener('click', () => {
     b.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" title="${t('Project video')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
