@@ -35,7 +35,7 @@ const UI = {
     'Languages': 'Sprachen', 'Looking for': 'Ich suche', 'Profile': 'Profil', 'Email': 'E-Mail',
     'This page fell asleep.': 'Diese Seite ist eingeschlafen.',
     'The link is wrong, or the page is somewhere in REM sleep. Better not wake it.': 'Der Link ist falsch, oder die Seite steckt irgendwo im REM-Schlaf. Besser nicht wecken.',
-    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.', 'Explore projects': 'Projekte ansehen', 'Home': 'Startseite', 'Focus': 'Schwerpunkte', 'Chapters': 'Kapitel', 'More details': 'Mehr Details', 'Fewer details': 'Weniger Details', 'Change dream object': 'Traumobjekt wechseln', 'Dream objects from SOMNIA': 'Traumobjekte aus SOMNIA', 'Problem': 'Problem', 'Solution': 'Lösung', 'Result': 'Ergebnis', 'Open to PhD positions and research roles': 'Offen für Promotionsstellen und Forschung', 'How I work': 'Wie ich arbeite', 'View CV': 'Lebenslauf ansehen'
+    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.', 'Explore projects': 'Projekte ansehen', 'Home': 'Startseite', 'Focus': 'Schwerpunkte', 'Chapters': 'Kapitel', 'Pause video': 'Video anhalten', 'Play video loop': 'Video abspielen', 'Pause': 'Pause', 'Play': 'Abspielen', 'More details': 'Mehr Details', 'Fewer details': 'Weniger Details', 'Change dream object': 'Traumobjekt wechseln', 'Dream objects from SOMNIA': 'Traumobjekte aus SOMNIA', 'Problem': 'Problem', 'Solution': 'Lösung', 'Result': 'Ergebnis', 'Open to PhD positions and research roles': 'Offen für Promotionsstellen und Forschung', 'How I work': 'Wie ich arbeite', 'View CV': 'Lebenslauf ansehen'
   }
 };
 const t = k => (UI[LANG] && UI[LANG][k]) || k;
@@ -174,7 +174,7 @@ function sectionHTML(s) {
   }
   let body = s.text ? String(s.text).split(/\n\s*\n/).map(t => `<p>${txt(t)}</p>`).join('') : '';
   if (s.chips) body += `<ul class="tags">${s.chips.map(c => `<li>${esc(c)}</li>`).join('')}</ul>`;
-  if (s.video_loop) body += `<figure class="fig reveal vloop"><video src="${esc(s.video_loop)}" poster="${esc(s.video_poster || '')}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(s.video_caption || '')}"></video>${s.video_caption ? `<figcaption>${esc(s.video_caption)}</figcaption>` : ''}</figure>`;
+  if (s.video_loop) body += `<figure class="fig reveal vloop"><video src="${esc(s.video_loop)}" poster="${esc(s.video_poster || '')}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(s.video_caption || '')}"></video><button class="vl-toggle" type="button" aria-label="${t('Pause video')}" data-vl>${t('Pause')}</button>${s.video_caption ? `<figcaption>${esc(s.video_caption)}</figcaption>` : ''}</figure>`;
   if (s.gallery) body += `<div class="gallery">${s.gallery.map(pair).map(([src, cap]) => `<figure class="fig reveal"><img class="zoom" src="${esc(src)}" alt="${esc(cap)}" loading="lazy">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`).join('')}</div>`;
   if (s.image) body += fig(s.image, s.caption, s.size);
   if (s.cards) body += `<dl class="points">${s.cards.map(pair).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${txt(b)}</dd></div>`).join('')}</dl>`;
@@ -480,7 +480,7 @@ function onScroll() {
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 /* Text baut sich auf: Wörter kommen aus der Unschärfe (wie bei augen.pro) */
-const BLUR_SEL = '.greet, .hero-title, .hero-intro, .sec-label, .sec-h, .pinfo h3, .pkind, .about-teaser .lead, .interest h3, .contact h2, .contact p, .p-head h1, .p-head .meta, .p-side .sub, .p-rq p, .p-sum dd, .chapter > h2, .ch-head h2, .ch-body > p, .ch-body .lead, .next h2, .a-hero h1, .a-grid .lead, .cv-head h1, .nf h1';
+const BLUR_SEL = '.greet, .hero-title, .sec-label, .sec-h, .pinfo h3, .interest h3, .contact h2, .p-head h1, .chapter > h2, .ch-head h2, .next h2, .a-hero h1, .cv-head h1, .nf h1';
 function splitWords(el) {
   if (el.dataset.split) return; el.dataset.split = '1';
   const walk = n => [...n.childNodes].forEach(c => {
@@ -640,6 +640,9 @@ function heroBlob() {
   btn.addEventListener('dragstart', e => e.preventDefault());
 }
 function interactions() {
+  document.querySelectorAll('[data-vl]').forEach(b => { const v = b.previousElementSibling;
+    if (REDUCED) { v.pause(); v.removeAttribute('autoplay'); b.textContent = t('Play'); b.setAttribute('aria-label', t('Play video loop')); }
+    b.addEventListener('click', () => { if (v.paused) { v.play(); b.textContent = t('Pause'); b.setAttribute('aria-label', t('Pause video')); } else { v.pause(); b.textContent = t('Play'); b.setAttribute('aria-label', t('Play video loop')); } }); });
   document.querySelectorAll('.facts-more').forEach(b => b.addEventListener('click', () => {
     const open = b.previousElementSibling.classList.toggle('open'); b.setAttribute('aria-expanded', String(open)); b.textContent = t(open ? 'Fewer details' : 'More details'); }));
   navMenu();

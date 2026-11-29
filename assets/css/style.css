@@ -1021,3 +1021,6 @@ html.on-blue .ch-layout, html.on-blue .facts { opacity: .25; }
 .a-photos { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; margin-top: clamp(56px, 7vw, 96px); align-items: end; }
 .a-photos img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-xl); }
 @media (max-width: 760px) { .a-photos { grid-template-columns: 1fr; } }
+.vloop { position: relative; }
+.vl-toggle { position: absolute; right: 16px; top: 16px; padding: 7px 14px; border: 0; border-radius: 63px; background: rgba(255, 255, 255, .16); color: #fff; font: 400 var(--f-xs) var(--sans); cursor: pointer; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.vl-toggle:hover { background: rgba(255, 255, 255, .28); }
