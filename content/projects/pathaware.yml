@@ -54,6 +54,12 @@ sections:
     image: assets/img/pathaware/pa-poster1.jpg
     caption: 'Trailhead poster: scan the code to start the hike informed'
 
+  - type: chapter
+    heading: Plan, prepare, get warned
+    text: Hikers build their own tour by picking a start, waypoints and a goal, and the app adds up the time. Before setting off, a short checklist covers shoes, food, clothing and gear. On the way, PathAware warns about snowfields, closed huts and strong wind, reminds you when the sun is about to set and shows the fastest way back.
+    gallery:
+      - [assets/img/pathaware/process-flow.jpg, 'Top: putting a tour together. Bottom: checklist, warnings, navigation and the way back']
+
   - type: figma
     heading: The web app to click through
     text: Click through the web app the way a hiker would after scanning a trailhead code.

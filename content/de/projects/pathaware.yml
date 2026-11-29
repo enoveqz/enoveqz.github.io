@@ -54,6 +54,12 @@ sections:
     image: assets/img/pathaware/pa-poster1.jpg
     caption: 'Plakat am Ausgangspunkt: Code scannen und informiert losgehen'
 
+  - type: chapter
+    heading: Planen, vorbereiten, gewarnt werden
+    text: Wandernde stellen ihre Tour selbst zusammen, mit Start, Zwischenzielen und Ziel, und die App rechnet die Zeit zusammen. Vor dem Start geht eine kurze Checkliste Schuhe, Proviant, Kleidung und Ausrüstung durch. Unterwegs warnt PathAware vor Schneefeldern, geschlossenen Hütten und starkem Wind, erinnert an den Sonnenuntergang und zeigt den schnellsten Weg zurück.
+    gallery:
+      - [assets/img/pathaware/process-flow.jpg, 'Oben: eine Tour zusammenstellen. Unten: Checkliste, Warnungen, Navigation und der Weg zurück']
+
   - type: figma
     heading: Die Web-App zum Durchklicken
     text: Klick dich durch die Web-App, so wie Wandernde nach dem Scannen am Ausgangspunkt.

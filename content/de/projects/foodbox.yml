@@ -36,6 +36,8 @@ sections:
     heading: Eine Box, die Lebensmittel erkennt
     text: Eine Station zum Teilen von Lebensmitteln in der Nachbarschaft. Die App zeigt Boxen in der Nähe und ihren Inhalt. Spendende legen Lebensmittel in ein Scanfach. Eine Bilderkennung erkennt sie und öffnet das passende Fach. Holt jemand sie ab, bekommt die spendende Person ein Dankeschön.
     image: assets/img/foodbox/fb-flow.jpg
+    gallery:
+      - [assets/img/foodbox/process-scribbles.jpg, 'Erste Scribbles der Box und der finale Prototyp-Scribble']
     caption: 'Ablauf für Spendende: Scanfach, erkannte Spende, Übersicht, Benachrichtigung'
 
   - type: figma

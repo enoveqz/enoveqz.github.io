@@ -66,6 +66,8 @@ sections:
     heading: One platform for the whole site
     text: 'A platform brings tool and usage data together for the whole construction site: early error detection, theft detection through location anomalies, and building plans that turn into warnings in the AR view.'
     image: assets/img/festool-insight/festool-platform2.jpg
+    gallery:
+      - [assets/img/festool-insight/process-blueprint.jpg, 'Service blueprint: from a sensor noticing misuse to a tip in the app']
     caption: 'Insight platform: upload plans, see warnings per site'
 
   - type: chapter

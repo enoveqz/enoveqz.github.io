@@ -48,6 +48,8 @@ sections:
     heading: Das QQRT-Gate schützt den Schlaf
     text: 'Im Zentrum steht das QQRT-Gate: Schlafqualität, -menge, -regelmäßigkeit und -timing. Keine Methode wird freigeschaltet, bevor diese stabil sind. Darum liegen die Schlafumgebung und eine ethische Ebene. Der Schlafschutz ist fest ins System eingebaut und lässt sich nicht überspringen.'
     image: assets/img/somnia/framework.jpg
+    gallery:
+      - [assets/img/somnia/process-framework-early.jpg, 'Eine frühe Version des Frameworks mit sechs Feldern, von Schlafhygiene bis Reflexion']
     caption: Das SOMNIA-Framework mit dem QQRT-Gate
     cards:
     - [Schlafumgebung, 'Luftfeuchtigkeit, Lautstärke und Helligkeit werden gemessen und angepasst, bevor eine Induktion startet.']

@@ -66,6 +66,8 @@ sections:
     heading: Eine Plattform für die ganze Baustelle
     text: 'Eine Plattform bündelt Werkzeug- und Nutzungsdaten für die ganze Baustelle: frühe Fehlererkennung, Diebstahlerkennung über Standortanomalien und Baupläne, die in der AR-Ansicht zu Warnungen werden.'
     image: assets/img/festool-insight/festool-platform2.jpg
+    gallery:
+      - [assets/img/festool-insight/process-blueprint.jpg, 'Service Blueprint: vom Sensor, der eine Fehlanwendung bemerkt, bis zum Tipp in der App']
     caption: 'Insight-Plattform: Pläne hochladen, Warnungen pro Baustelle sehen'
 
   - type: chapter

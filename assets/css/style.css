@@ -1024,3 +1024,8 @@ html.on-blue .ch-layout, html.on-blue .facts { opacity: .25; }
 .vloop { position: relative; }
 .vl-toggle { position: absolute; right: 16px; top: 16px; padding: 7px 14px; border: 0; border-radius: 63px; background: rgba(255, 255, 255, .16); color: #fff; font: 400 var(--f-xs) var(--sans); cursor: pointer; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .vl-toggle:hover { background: rgba(255, 255, 255, .28); }
+
+/* Runde 10: Prozessbilder, einzelnes Galeriebild in voller Breite und ungeschnitten */
+.gallery .fig:only-child { grid-column: 1 / -1; }
+.gallery .fig:only-child img { aspect-ratio: auto; object-fit: contain; }
+.gallery .fig img[src*="process-blueprint"] { max-height: 80vh; width: auto; margin: 0 auto; display: block; }

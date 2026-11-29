@@ -48,6 +48,8 @@ sections:
     heading: The QQRT gate protects sleep
     text: 'At the centre is the QQRT gate: sleep quality, quantity, regularity and timing. No method unlocks until these are stable. Around it sit the sleep environment and an ethical layer. Protecting sleep is built into the system, so it can''t be skipped.'
     image: assets/img/somnia/framework.jpg
+    gallery:
+      - [assets/img/somnia/process-framework-early.jpg, 'An early version of the framework with six fields, from sleep hygiene to reflection']
     caption: The SOMNIA framework with the QQRT gate
     cards:
     - [Sleep environment, 'Humidity, noise level and brightness are measured and adjusted before any induction starts.']
