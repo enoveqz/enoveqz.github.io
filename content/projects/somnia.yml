@@ -31,11 +31,6 @@ summary:
   - "Master’s thesis with framework, app prototype and 3D objects. The next step would be a pilot with 15 to 20 participants."
 
 sections:
-  - type: card
-    label: Abstract
-    lead: While we sleep, the brain stores memories, motor skills and what we learned during the day. SOMNIA looks at techniques that work with sleep, from targeted memory reactivation and dream incubation to lucid dreaming.
-    text: The thesis brings current research on sleep, dreams and learning together into a practical framework of principles and guidelines. Its main contribution is a protective gate. A method only unlocks once sleep is stable, and the system itself stops as soon as sleep is disturbed. Existing induction and reactivation techniques are mapped onto this condition and explored through a speculative three-phase model.
-
   - type: question
     text: How can sleep-induction techniques be translated into a practical framework that enables safe, effective and inclusive use of sleep as a learning resource?
 

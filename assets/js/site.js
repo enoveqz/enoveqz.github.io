@@ -127,6 +127,7 @@ function home({ site, about, projects }) {
   const tz = site.about_teaser || {};
   return nav(site, 'work') + `<main id="top">
   <section class="wrap hero" data-bg="#efefef">
+    <div class="hero-blob" aria-hidden="true"><img src="assets/img/blob-hero.webp" alt="" width="520" height="520" fetchpriority="high"></div>
     <div class="greet-row">${site.greeting ? `<p class="greet">${esc(site.greeting)}</p>` : ''}<a class="avail" href="#contact"><span class="dot" aria-hidden="true"></span>${t('Open to PhD positions and research roles')}</a></div>
     <h1 class="hero-title" id="heroTitle">${txt(site.hero)}</h1>
     <p class="hero-intro">${esc(String(site.intro || '').replace(/\s*\n\s*/g, ' ').trim())}</p>
@@ -218,9 +219,8 @@ function project({ site, projects }, slug) {
     <header class="p-head" data-bg="#efefef">
       <p class="meta">${kindYear(p)}</p>
       <h1 style="view-transition-name:title-${esc(p.slug)}">${esc(p.title)}</h1>
-      <div class="p-intro">
-        ${rq ? `<div class="p-rq glass"><p class="meta">${t('Research question')}</p><p>${txt(rq)}</p></div>` : ''}
-        <div class="p-side">${sub ? `<p class="sub">${txt(sub)}</p>` : ''}<ul class="tags">${(p.tags || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="p-intro${rq ? ' solo' : ''}">
+        ${rq ? `<div class="p-rq"><p class="meta">${t('Research question')}</p><p>${txt(rq)}</p></div>` : `<div class="p-side">${sub ? `<p class="sub">${txt(sub)}</p>` : ''}</div>`}
       </div>
     </header>
     ${(p.summary || []).length ? `<dl class="p-sum" data-bg="#efefef">${p.summary.slice(0, 3).map((v, j) => `<div><dt>${[t('Problem'), t('Solution'), t('Result')][j]}</dt><dd>${txt(v)}</dd></div>`).join('')}</dl>` : ''}
@@ -472,7 +472,8 @@ function onScroll() {
   ticking = false; const n = $('.nav'); if (n) n.classList.toggle('scrolled', scrollY > 24); navTheme(); pageBg(); tocActive();
   const h = document.getElementById('heroTitle');
   if (h && !REDUCED) { const k = Math.min(1, Math.max(0, (scrollY - innerHeight * .08) / (innerHeight * .6)));
-    h.style.filter = k ? `blur(${(16 * k).toFixed(1)}px)` : ''; h.style.opacity = (1 - .6 * k).toFixed(2); h.style.transform = `translate3d(0,${(scrollY * .35).toFixed(1)}px,0)`; }
+    h.style.filter = k ? `blur(${(16 * k).toFixed(1)}px)` : ''; h.style.opacity = (1 - .6 * k).toFixed(2); h.style.transform = `translate3d(0,${(scrollY * .35).toFixed(1)}px,0)`;
+    const hb = document.querySelector('.hero-blob'); if (hb) { hb.style.transform = `translate3d(0,${(scrollY * .18).toFixed(1)}px,0)`; hb.style.filter = k ? `blur(${(12 * k).toFixed(1)}px)` : ''; } }
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 /* Text baut sich auf: Wörter kommen aus der Unschärfe (wie bei augen.pro) */
