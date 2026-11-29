@@ -35,7 +35,7 @@ const UI = {
     'Languages': 'Sprachen', 'Looking for': 'Ich suche', 'Profile': 'Profil', 'Email': 'E-Mail',
     'This page fell asleep.': 'Diese Seite ist eingeschlafen.',
     'The link is wrong, or the page is somewhere in REM sleep. Better not wake it.': 'Der Link ist falsch, oder die Seite steckt irgendwo im REM-Schlaf. Besser nicht wecken.',
-    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.'
+    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.'
   }
 };
 const t = k => (UI[LANG] && UI[LANG][k]) || k;
@@ -72,7 +72,7 @@ function nav(site, active) {
 }
 const socials = site => (site.social || []).map(pair).filter(([, u]) => u);
 function contact(site) {
-  return `<section class="wrap contact-wrap" id="contact">${rule(t('Contact'), esc(site.email))}<div class="contact glass">
+  return `<section class="wrap contact-wrap" id="contact"><div class="contact">
     <h2>${esc(String(site.contact_title || '').replace(/\s*→\s*$/, ''))}</h2>
     <p>${txt(site.contact_text)}</p>
     <div class="btns">
@@ -91,27 +91,23 @@ function footer(site) {
   </footer>`;
 }
 function interests(about) {
-  const icons = [6, 4, 8];
-  return `<div class="interests">${(about.interests || []).map((it, k) => `<div class="interest"><img src="assets/img/blobs/blob-${icons[k % 3]}.png" alt="" loading="lazy"><h3>${esc(it.title)}</h3><p>${txt(it.text)}</p></div>`).join('')}</div>`;
+  return `<div class="interests">${(about.interests || []).map(it => `<div class="interest"><h3>${esc(it.title)}</h3><p>${txt(it.text)}</p></div>`).join('')}</div>`;
 }
 const tileOf = p => p.tile || p.cover;
 /* Trennlinie: Haarlinie mit Kreuzmarken, optional Beschriftung links/rechts */
-const rule = (label, meta) => `<div class="rule" aria-hidden="${label ? 'false' : 'true'}">${label ? `<span>${label}</span>` : ''}<i></i>${meta ? `<span>${meta}</span>` : ''}</div>`;
+const rule = (label) => label ? `<p class="sec-label">${label}</p>` : '<hr class="hair" aria-hidden="true">';
 const yearSpan = ps => { const ys = ps.flatMap(p => String(p.year || '').match(/\d{4}/g) || []).map(Number); return ys.length ? `${Math.min(...ys)}–${Math.max(...ys)}` : ''; };
 const sentence = s => { const w = String(s || '').trim().split(/\s+/).join(' ').toLowerCase(); return w.charAt(0).toUpperCase() + w.slice(1); };
 const rqOf = p => p.question || ((p.sections || []).find(s => s.type === 'question') || {}).text || '';
 const kindYear = p => [p.kind, p.year].filter(Boolean).map(esc).join(', ');
 
+const low = s => String(s || '').toLowerCase();
 function prow(p, eager, big) {
-  const rq = rqOf(p);
-  return `<a class="prow${big ? ' big' : ''}" href="${purl(p.slug)}">
-    <figure class="pimg reveal" style="--tile-bg:${esc(p.tile_bg || '#dde1e5')}"><img src="${esc(tileOf(p))}" alt="${esc(p.title)}" loading="${eager ? 'eager' : 'lazy'}" style="view-transition-name:tile-${esc(p.slug)}"></figure>
-    <div class="ptext">
-      <p class="meta">${kindYear(p)}</p>
-      <h3>${esc(p.title)}</h3>
-      <p class="prq">${txt(rq || p.line)}</p>
-      <span class="more-link">${t('View project')}</span>
-    </div>
+  const main = tileOf(p), alt = p.cover && p.cover !== main ? p.cover : '';
+  const disc = (p.tags || []).slice(0, 3).map(low).concat(p.year ? [String(p.year)] : []).map(esc).join(' · ');
+  return `<a class="pcard${big ? ' big' : ''}" href="${purl(p.slug)}">
+    <figure class="pframe" style="--tile-bg:${esc(p.tile_bg || '#dde1e5')}"><img src="${esc(main)}" alt="${esc(p.title)}" loading="${eager ? 'eager' : 'lazy'}" style="view-transition-name:tile-${esc(p.slug)}">${alt ? `<img class="alt" src="${esc(alt)}" alt="" loading="lazy">` : ''}</figure>
+    <div class="pinfo"><div><h3>${esc(p.title)}</h3><p class="pdisc">${disc}</p><p class="pline">${txt(p.line)}</p></div><span class="pgo" aria-hidden="true">→</span></div>
   </a>`;
 }
 
@@ -120,38 +116,23 @@ function home({ site, about, projects }) {
   const tz = site.about_teaser || {};
   return nav(site, 'work') + `<main id="top">
   <section class="wrap hero">
-    ${site.greeting ? `<p class="greet">${esc(site.greeting)}</p>` : ''}
-    <h1 class="hero-title">${txt(site.hero)}</h1>
-    ${site.sticker ? `<a class="orb tv" href="#contact" aria-label="${esc(sentence(site.sticker))}">
-      <span class="tv-screen glass" data-glass="orb">
-        <span class="tv-ad" aria-hidden="true"><span class="tv-burst"></span><b>${esc(String(site.sticker).trim().split(/\s+/).join(' '))}!</b></span>
-        <span class="crt-noise" aria-hidden="true"></span>
-      </span>
-      <span class="tv-knobs" aria-hidden="true"><i></i><i></i><em></em></span>
-    </a>` : ''}
-    <div class="hero-foot">
-      <div class="hero-panel glass">
-        ${(site.chips || []).length ? `<p class="focus">${site.chips.map(esc).join(', ')}</p>` : ''}
-        <p>${txt(site.intro)}</p>
-        <div class="btns"><a class="btn" href="#work">${t('See work')} ↓</a><a class="btn ghost" href="about.html">${t('About me')}</a></div>
-      </div>
-    </div>
+    ${site.greeting ? `<p class="greet">${esc(low(site.greeting))}</p>` : ''}
+    <h1 class="hero-title" id="heroTitle">${txt(site.hero)}</h1>
+    <p class="hero-intro">${esc(String(site.intro || '').replace(/\s*\n\s*/g, ' ').trim())}</p>
+    ${(site.chips || []).length ? `<p class="hero-disc">${site.chips.map(low).map(esc).join(' · ')}</p>` : ''}
   </section>
-  <section class="wrap work" id="work">
-    ${rule(t('Selected work'), `${projects.length} ${t('projects')}, ${yearSpan(projects)}`)}
-    ${projects[0] ? prow(projects[0], true, true) : ''}
-    <div class="pgrid">${projects.slice(1).map(p => prow(p, false, false)).join('')}</div>
+  <section class="wrap work" id="work" aria-label="${t('Selected work')}">
+    <div class="pgrid">${projects.map((p, i) => prow(p, i === 0, i === 0)).join('')}</div>
   </section>
   <section class="wrap about-teaser">
-    <figure class="reveal"><img src="${esc(about.portrait)}" alt="${t('Portrait of')} ${esc(site.name)}" loading="lazy"></figure>
+    <h2 class="sec-h">${t('Somewhere between dreaming and building.')}</h2>
     <div>
-      ${rule(t('About'), '')}
       <p class="lead">${txt(tz.text)}</p>
-      <dl class="rows">${(tz.rows || []).map(pair).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${txt(b)}</dd></div>`).join('')}</dl>
+      <dl class="rows">${(tz.rows || []).map(pair).map(([a, b]) => `<div><dt>${esc(low(a))}</dt><dd>${txt(b)}</dd></div>`).join('')}</dl>
       <a class="btn ghost" href="about.html">${t('More about me')}</a>
     </div>
   </section>
-  <section class="wrap block">${rule(t('Research interests'), String((about.interests || []).length))}${interests(about)}</section>
+  <section class="wrap block">${rule(t('Research interests'))}${interests(about)}</section>
   ${contact(site)}</main>${footer(site)}`;
 }
 
@@ -472,7 +453,12 @@ document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === 
 
 /* ---------- Bewegung: Bilder öffnen sich beim Reinscrollen ---------- */
 let io = null, ticking = false;
-function onScroll() { ticking = false; const n = $('.nav'); if (n) n.classList.toggle('scrolled', scrollY > 24); }
+function onScroll() {
+  ticking = false; const n = $('.nav'); if (n) n.classList.toggle('scrolled', scrollY > 24);
+  const h = document.getElementById('heroTitle');
+  if (h && !REDUCED) { const k = Math.min(1, Math.max(0, (scrollY - innerHeight * .08) / (innerHeight * .6)));
+    h.style.filter = k ? `blur(${(16 * k).toFixed(1)}px)` : ''; h.style.opacity = (1 - .6 * k).toFixed(2); h.style.transform = `translate3d(0,${(scrollY * .35).toFixed(1)}px,0)`; }
+}
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 function motion() {
   const els = document.querySelectorAll('.reveal');
@@ -486,7 +472,7 @@ function motion() {
 }
 
 function interactions() {
-  motion(); glassAll(); cursor(); orb();
+  motion();
   document.querySelectorAll('img.zoom').forEach(i => { i.tabIndex = 0; i.setAttribute('role', 'button'); });
   document.querySelectorAll('[data-yt]').forEach(b => b.addEventListener('click', () => {
     b.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" title="${t('Project video')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
