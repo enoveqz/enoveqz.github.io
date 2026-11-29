@@ -33,6 +33,18 @@ sections:
     text: How can the flow of information between hikers be improved to inform inexperienced hikers in particular and make tours safer?
 
   - type: chapter
+    heading: We started with trail maintenance
+    text: |-
+      Our first question was a different one: how can Alpine clubs maintain a growing trail network with their mostly volunteer trail wardens? We prepared interviews with Alpine club sections, spoke with people who look after trails, and wrote a scenario of how a damaged trail is reported, closed and reopened.
+
+      Along the way we explored and dropped several ideas. In the end we moved the focus from the people who maintain trails to the people who walk them, because the information gap was largest for inexperienced hikers.
+    cards:
+      - [Mapping trails with drones, Drones with GPS and 3D scanners to record the trail network and detect damage. Dropped as too far from the hikers themselves.]
+      - [Weather-based difficulty, A difficulty grade that adapts to the current weather. Kept as the idea of live warnings.]
+      - [Counting hikers, 'Turnstiles or beacons at the start and end of a route. Dropped, because hikers often finish somewhere else.']
+      - [Sensors on the trail, 'LoRaWAN and trail-side lights to send data where there is no mobile signal. Replaced by QR codes and a web app.']
+
+  - type: chapter
     heading: Statistics, personas, stakeholders
     text: 'We analysed accident statistics and existing apps, defined two personas (a first-time alpine hiker and an experienced one) and mapped the stakeholders: hikers, Alpine clubs and trail maintainers.'
 

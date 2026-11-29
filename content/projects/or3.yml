@@ -36,6 +36,18 @@ sections:
     text: How can an emergency department give patients and relatives orientation and transparent waiting times while relieving its staff?
 
   - type: chapter
+    heading: Research before the first sketch
+    text: |-
+      Before designing anything, we spent several weeks on research. We read up on how emergency departments are financed, on the DRG system and on the planned emergency care reform, and watched TV documentaries from German emergency departments and took notes on what staff and patients said.
+
+      From this we mapped the stakeholders, clustered the pains of patients and staff, and rewrote our how-might-we question several times until it covered both sides.
+    cards:
+      - [Stakeholder map, 'From patients and relatives to nursing staff, doctors, paramedics, the 112 control centre, IT, cleaning staff, hospital management, insurers and legislators.']
+      - [Pains, 'Long waits without information, feeling forgotten after registration, manual documentation, crowded corridors, language barriers and rising aggression towards staff.']
+      - [User journey, 'From injury and the decision to go to hospital, through arrival, registration, waiting and treatment, to discharge or admission.']
+      - [Two directions, 'A rethought guidance system, analogue and digital, and a shared emergency control centre for patient steering. We continued with the first.']
+
+  - type: chapter
     heading: On site, we decided against an app
     text: |-
       We visited the emergency department of Rems-Murr-Klinik and interviewed staff several times. Our first concept connected every emergency department in the region with the on-call service and ambulances. After feedback we focused on one clinic and its real processes.

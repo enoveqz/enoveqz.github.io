@@ -33,6 +33,18 @@ sections:
     text: Wie lässt sich der Informationsfluss zwischen Wandernden verbessern, um vor allem unerfahrene Wandernde zu informieren und Touren sicherer zu machen?
 
   - type: chapter
+    heading: Angefangen bei der Wegepflege
+    text: |-
+      Unsere erste Frage war eine andere: Wie können Alpenvereine ein wachsendes Wegenetz mit überwiegend ehrenamtlichen Wegewart:innen instand halten? Wir haben Interviews mit Sektionen von Alpenvereinen vorbereitet, mit Leuten gesprochen, die Wege betreuen, und ein Szenario geschrieben, wie ein beschädigter Weg gemeldet, gesperrt und wieder geöffnet wird.
+
+      Unterwegs haben wir mehrere Ideen ausprobiert und verworfen. Am Ende haben wir den Fokus von denen, die Wege pflegen, auf die verschoben, die sie gehen, weil die Informationslücke bei unerfahrenen Wandernden am größten war.
+    cards:
+      - [Wege mit Drohnen erfassen, Drohnen mit GPS und 3D-Scanner sollten das Wegenetz erfassen und Schäden erkennen. Verworfen, weil zu weit weg von den Wandernden.]
+      - [Schwierigkeit nach Wetter, Ein Schwierigkeitsgrad, der sich dem aktuellen Wetter anpasst. Geblieben ist die Idee der Live-Warnungen.]
+      - [Wandernde zählen, 'Drehkreuze oder Beacons am Start und Ziel einer Route. Verworfen, weil viele woanders ankommen.']
+      - [Sensoren am Weg, 'LoRaWAN und Ampeln am Weg, um Daten auch ohne Netz zu senden. Ersetzt durch QR-Codes und eine Web-App.']
+
+  - type: chapter
     heading: Statistiken, Personas, Stakeholder
     text: 'Wir haben Unfallstatistiken und bestehende Apps analysiert, zwei Personas definiert (eine Person, die zum ersten Mal alpin wandert, und eine erfahrene) und die Stakeholder kartiert: Wandernde, Alpenvereine und Wegewarte.'
 

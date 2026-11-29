@@ -36,6 +36,18 @@ sections:
     text: Wie kann eine Notaufnahme Patient:innen und Angehörigen Orientierung und transparente Wartezeiten geben und gleichzeitig ihr Personal entlasten?
 
   - type: chapter
+    heading: Recherche vor der ersten Skizze
+    text: |-
+      Bevor wir irgendetwas gestaltet haben, haben wir mehrere Wochen recherchiert. Wir haben uns eingelesen, wie Notaufnahmen finanziert werden, ins DRG-System und in die geplante Notfallreform, und Fernsehreportagen aus deutschen Notaufnahmen geschaut und mitgeschrieben, was Personal und Patient:innen erzählen.
+
+      Daraus haben wir die Stakeholder kartiert, die Pains von Patient:innen und Personal geclustert und unsere How-might-we-Frage mehrmals umgeschrieben, bis sie beide Seiten abdeckt.
+    cards:
+      - [Stakeholder-Map, 'Von Patient:innen und Angehörigen über Pflege, Ärzt:innen, Rettungsdienst und Leitstelle 112 bis zu IT, Reinigung, Krankenhausmanagement, Versicherungen und Gesetzgeber.']
+      - [Pains, 'Lange Wartezeiten ohne Information, das Gefühl, nach der Anmeldung vergessen zu werden, analoge Dokumentation, volle Flure, Sprachbarrieren und zunehmende Aggression gegenüber dem Personal.']
+      - [User Journey, 'Von der Verletzung und der Entscheidung für das Krankenhaus über Ankunft, Anmeldung, Warten und Behandlung bis zur Entlassung oder Aufnahme.']
+      - [Zwei Richtungen, 'Ein neu gedachtes Leitsystem, analog und digital, und eine gemeinsame Notfallleitstelle zur Patientensteuerung. Weiterverfolgt haben wir das Leitsystem.']
+
+  - type: chapter
     heading: Vor Ort gegen eine App entschieden
     text: |-
       Wir haben die Notaufnahme der Rems-Murr-Klinik besucht und das Personal mehrfach interviewt. Unser erstes Konzept verband alle Notaufnahmen der Region mit dem Bereitschaftsdienst und den Rettungswagen. Nach Feedback haben wir uns auf eine Klinik und ihre realen Abläufe konzentriert.
