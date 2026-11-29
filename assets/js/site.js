@@ -35,7 +35,7 @@ const UI = {
     'Languages': 'Sprachen', 'Looking for': 'Ich suche', 'Profile': 'Profil', 'Email': 'E-Mail',
     'This page fell asleep.': 'Diese Seite ist eingeschlafen.',
     'The link is wrong, or the page is somewhere in REM sleep. Better not wake it.': 'Der Link ist falsch, oder die Seite steckt irgendwo im REM-Schlaf. Besser nicht wecken.',
-    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.', 'Explore projects': 'Projekte ansehen', 'Home': 'Startseite', 'Focus': 'Schwerpunkte', 'Chapters': 'Kapitel', 'Pause video': 'Video anhalten', 'Play video loop': 'Video abspielen', 'Pause': 'Pause', 'Play': 'Abspielen', 'More details': 'Mehr Details', 'Fewer details': 'Weniger Details', 'Change dream object': 'Traumobjekt wechseln', 'Dream objects from SOMNIA': 'Traumobjekte aus SOMNIA', 'Problem': 'Problem', 'Solution': 'Lösung', 'Result': 'Ergebnis', 'Open to PhD positions and research roles': 'Offen für Promotionsstellen und Forschung', 'How I work': 'Wie ich arbeite', 'View CV': 'Lebenslauf ansehen', 'Open the booklet': 'Heft aufschlagen', 'Close the booklet': 'Heft zuklappen', 'Show back cover': 'Rückseite zeigen', 'Show front cover': 'Vorderseite zeigen', 'Download thesis': 'Thesis herunterladen', 'Click to open': 'Klicken zum Aufschlagen'
+    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.', 'Explore projects': 'Projekte ansehen', 'Home': 'Startseite', 'Focus': 'Schwerpunkte', 'Chapters': 'Kapitel', 'Pause video': 'Video anhalten', 'Play video loop': 'Video abspielen', 'Pause': 'Pause', 'Play': 'Abspielen', 'More details': 'Mehr Details', 'Fewer details': 'Weniger Details', 'Change dream object': 'Traumobjekt wechseln', 'Dream objects from SOMNIA': 'Traumobjekte aus SOMNIA', 'Problem': 'Problem', 'Solution': 'Lösung', 'Result': 'Ergebnis', 'Open to PhD positions and research roles': 'Offen für Promotionsstellen und Forschung', 'How I work': 'Wie ich arbeite', 'View CV': 'Lebenslauf ansehen', 'Open the booklet': 'Heft aufschlagen', 'Close the booklet': 'Heft zuklappen', 'Show back cover': 'Rückseite zeigen', 'Show front cover': 'Vorderseite zeigen', 'Download thesis': 'Thesis herunterladen', 'Click to open': 'Klicken zum Aufschlagen', 'Drag to turn, click to read': 'Ziehen zum Drehen, klicken zum Lesen', 'Page': 'Seite', 'Previous page': 'Vorherige Seite', 'Next page': 'Nächste Seite', 'Go to page': 'Zu Seite springen', 'Read the thesis': 'Thesis lesen'
   }
 };
 const t = k => (UI[LANG] && UI[LANG][k]) || k;
@@ -161,14 +161,14 @@ function sectionHTML(s) {
     const paras = s.text ? String(s.text).split(/\n\s*\n/).map(x => `<p>${txt(x)}</p>`).join('') : '';
     return `${rule('', '')}<section class="chapter book-sec"><h2>${esc(s.heading)}</h2><div class="ch-body">${paras}
       <div class="book-stage reveal">
-        <button class="book" type="button" data-book aria-label="${t('Open the booklet')}">
+        <button class="book" type="button" data-book data-pages="${esc(s.pages || '')}" data-count="${+s.count || 0}" data-pdf="${esc(s.pdf)}" aria-label="${t('Read the thesis')}">
           <span class="b-back"><img src="${esc(s.back)}" alt="" loading="lazy"></span>
           <span class="b-page"><img src="${esc(s.page)}" alt="" loading="lazy"></span>
           <span class="b-cover"><img class="b-front" src="${esc(s.front)}" alt="${esc(s.heading)}" loading="lazy"><img class="b-inside" src="${esc(s.inside)}" alt="" loading="lazy"></span>
         </button>
-        <p class="book-hint meta">${t('Click to open')}</p>
+        <p class="book-hint meta">${t('Drag to turn, click to read')}</p>
       </div>
-      <div class="btns book-btns"><a class="btn" href="${esc(s.pdf)}" download>${t('Download thesis')} ↓</a><button class="btn ghost" type="button" data-book-turn>${t('Show back cover')}</button>${s.size ? `<span class="meta">${esc(s.size)}</span>` : ''}</div>
+      <div class="btns book-btns"><a class="btn" href="${esc(s.pdf)}" download>${t('Download thesis')} ↓</a>${s.size ? `<span class="meta">${esc(s.size)}</span>` : ''}</div>
     </div></section>`;
   }
   if (s.type === 'figma') {
@@ -667,15 +667,56 @@ function heroBlob() {
   btn.addEventListener('click', e => { if (e.detail === 0) next(); });   // Tastatur
   btn.addEventListener('dragstart', e => e.preventDefault());
 }
+/* Thesis-Leser: Vollbild wie die Lightbox, Doppelseiten, Seitenzahlen, Pfeile und Tastatur */
+function reader(bk, onClose) {
+  const base = bk.dataset.pages, N = +bk.dataset.count; if (!base || !N) { location.href = bk.dataset.pdf; return; }
+  const one = matchMedia('(max-width: 800px)').matches;
+  const src = n => base + String(n).padStart(3, '0') + '.jpg';
+  // Doppelseiten wie im gedruckten Heft: Seite 1 allein rechts, dann 2–3, 4–5 …
+  const spreads = one ? Array.from({ length: N }, (_, k) => [k + 1]) : [[0, 1]].concat(Array.from({ length: Math.ceil((N - 1) / 2) }, (_, k) => [2 + 2 * k, 3 + 2 * k <= N ? 3 + 2 * k : 0]));
+  let i = 0;
+  const el = document.createElement('div'); el.className = 'reader'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', t('Read the thesis'));
+  el.innerHTML = `<div class="rd-spread"></div>
+    <div class="rd-bar glass"><button type="button" class="rd-prev" aria-label="${t('Previous page')}">←</button><span class="rd-num"></span><button type="button" class="rd-next" aria-label="${t('Next page')}">→</button>
+    <input class="rd-range" type="range" min="0" max="${spreads.length - 1}" value="0" aria-label="${t('Go to page')}"><a class="rd-dl" href="${esc(bk.dataset.pdf)}" download>PDF ↓</a></div>
+    <button class="lb-close glass" type="button" aria-label="${t('Close')}">✕</button>`;
+  const sp = el.querySelector('.rd-spread'), num = el.querySelector('.rd-num'), range = el.querySelector('.rd-range');
+  const show = (k, dir) => {
+    i = Math.max(0, Math.min(spreads.length - 1, k)); const pg = spreads[i];
+    sp.dataset.dir = dir || ''; sp.classList.remove('turn'); void sp.offsetWidth; sp.classList.add('turn');
+    sp.innerHTML = pg.map(n => n ? `<img src="${src(n)}" alt="${t('Page')} ${n}" draggable="false">` : `<span class="rd-blank"></span>`).join('');
+    const real = pg.filter(Boolean); num.textContent = `${t('Page')} ${real.join('–')} / ${N}`; range.value = i;
+    spreads[i + 1] && spreads[i + 1].filter(Boolean).forEach(n => { const im = new Image(); im.src = src(n); });
+  };
+  const close = () => { el.classList.remove('in'); document.removeEventListener('keydown', key); setTimeout(() => { el.remove(); document.documentElement.classList.remove('lb-open'); onClose && onClose(); bk.focus(); }, REDUCED ? 0 : 350); };
+  const key = e => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(i + 1, 'next'); else if (e.key === 'ArrowLeft') show(i - 1, 'prev'); };
+  el.querySelector('.rd-prev').onclick = () => show(i - 1, 'prev');
+  el.querySelector('.rd-next').onclick = () => show(i + 1, 'next');
+  el.querySelector('.lb-close').onclick = close;
+  range.oninput = () => show(+range.value);
+  sp.addEventListener('click', e => { const r = sp.getBoundingClientRect(); show(e.clientX > r.left + r.width / 2 ? i + 1 : i - 1, e.clientX > r.left + r.width / 2 ? 'next' : 'prev'); });
+  let tx = 0; sp.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  sp.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) show(d < 0 ? i + 1 : i - 1, d < 0 ? 'next' : 'prev'); });
+  el.addEventListener('click', e => { if (e.target === el) close(); });
+  document.addEventListener('keydown', key);
+  document.body.appendChild(el); document.documentElement.classList.add('lb-open');
+  show(0); requestAnimationFrame(() => el.classList.add('in')); el.querySelector('.rd-next').focus();
+}
 function interactions() {
-  document.querySelectorAll('[data-book]').forEach(bk => { const st = bk.parentElement, turn = st.parentElement.querySelector('[data-book-turn]');
-    const lab = () => { bk.setAttribute('aria-label', t(bk.classList.contains('open') ? 'Close the booklet' : 'Open the booklet')); if (turn) turn.textContent = t(bk.classList.contains('turned') ? 'Show front cover' : 'Show back cover'); };
-    bk.addEventListener('click', () => { bk.classList.remove('turned'); bk.classList.toggle('open'); st.classList.add('touched'); lab(); });
-    if (turn) turn.addEventListener('click', () => { bk.classList.remove('open'); bk.classList.toggle('turned'); st.classList.add('touched'); lab(); });
-    if (!REDUCED && matchMedia('(hover:hover)').matches) {
-      st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(); bk.style.setProperty('--tx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); bk.style.setProperty('--ty', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
-      st.addEventListener('pointerleave', () => { bk.style.setProperty('--tx', 0); bk.style.setProperty('--ty', 0); });
-    } });
+  document.querySelectorAll('[data-book]').forEach(bk => {
+    const st = bk.parentElement; let ry = 0, rx = 0, drag = false, moved = false, x0 = 0, y0 = 0, ry0 = 0;
+    const set = () => bk.style.setProperty('--ry', ry.toFixed(1) + 'deg') || bk.style.setProperty('--rx', rx.toFixed(1) + 'deg');
+    bk.addEventListener('pointerdown', e => { if (e.button) return; drag = true; moved = false; x0 = e.clientX; y0 = e.clientY; ry0 = ry; bk.setPointerCapture(e.pointerId); bk.classList.add('spin'); });
+    bk.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - x0; if (Math.abs(dx) + Math.abs(e.clientY - y0) > 5) moved = true; ry = ry0 + dx * .6; rx = Math.max(-20, Math.min(20, -(e.clientY - y0) * .15)); set(); });
+    const up = () => { if (!drag) return; drag = false; bk.classList.remove('spin'); st.classList.add('touched');
+      if (moved) { ry = Math.round(ry / 180) * 180; rx = 0; set(); } };
+    bk.addEventListener('pointerup', up); bk.addEventListener('pointercancel', up);
+    bk.addEventListener('click', e => { if (moved) { moved = false; e.preventDefault(); return; }
+      const back = Math.round(ry / 180) % 2 !== 0;
+      if (back) { ry = Math.round(ry / 180) * 180 + 180; set(); }
+      bk.classList.add('open'); st.classList.add('touched');
+      setTimeout(() => reader(bk, () => bk.classList.remove('open')), REDUCED ? 0 : 520); });
+  });
   document.querySelectorAll('[data-vl]').forEach(b => { const v = b.previousElementSibling;
     if (REDUCED) { v.pause(); v.removeAttribute('autoplay'); b.textContent = t('Play'); b.setAttribute('aria-label', t('Play video loop')); }
     b.addEventListener('click', () => { if (v.paused) { v.play(); b.textContent = t('Pause'); b.setAttribute('aria-label', t('Pause video')); } else { v.pause(); b.textContent = t('Play'); b.setAttribute('aria-label', t('Play video loop')); } }); });

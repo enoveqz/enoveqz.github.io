@@ -127,10 +127,12 @@ sections:
 
   - type: book
     heading: Read the thesis
-    text: 'The full master’s thesis: 196 pages on sleep, lucid dreaming and learning in sleep, the research behind the framework and the SOMNIA concept. Open the booklet or download the PDF.'
+    text: 'The full master’s thesis: 196 pages on sleep, lucid dreaming and learning in sleep, the research behind the framework and the SOMNIA concept. Turn the booklet, open it to read right here, or download the PDF.'
     front: assets/img/somnia/book-front.jpg
     back: assets/img/somnia/book-back.jpg
     inside: assets/img/somnia/book-p1.jpg
     page: assets/img/somnia/book-p4.jpg
     pdf: assets/docs/Enis-Sentuerk-SOMNIA-Masterthesis.pdf
     size: 'PDF, German, 50 MB'
+    pages: assets/docs/thesis/
+    count: 196

@@ -127,10 +127,12 @@ sections:
 
   - type: book
     heading: Die Thesis lesen
-    text: 'Die ganze Masterarbeit: 196 Seiten über Schlaf, Klarträume und Lernen im Schlaf, die Recherche hinter dem Framework und das SOMNIA-Konzept. Schlag das Heft auf oder lade das PDF herunter.'
+    text: 'Die ganze Masterarbeit: 196 Seiten über Schlaf, Klarträume und Lernen im Schlaf, die Recherche hinter dem Framework und das SOMNIA-Konzept. Dreh das Heft, schlag es auf und lies direkt hier, oder lade das PDF herunter.'
     front: assets/img/somnia/book-front.jpg
     back: assets/img/somnia/book-back.jpg
     inside: assets/img/somnia/book-p1.jpg
     page: assets/img/somnia/book-p4.jpg
     pdf: assets/docs/Enis-Sentuerk-SOMNIA-Masterthesis.pdf
     size: 'PDF, Deutsch, 50 MB'
+    pages: assets/docs/thesis/
+    count: 196
