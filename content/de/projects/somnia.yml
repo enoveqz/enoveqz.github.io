@@ -9,9 +9,10 @@ sticker: |
   KOMMT
   ZUERST
 tags: [Design Futuring, Spekulatives Design, Framework, Schlafbasiertes Lernen, Schlaf]
+card: assets/img/somnia/card.jpg          # Hauptbild der Karte auf der Startseite
 tile: assets/img/somnia/tile.jpg
 tile_bg: "#d2d2d2"
-hover: assets/img/somnia/forms.jpg          # Bild beim Darüberfahren auf der Startseite
+hover: assets/img/somnia/forms-v2.jpg          # Bild beim Darüberfahren auf der Startseite
 cover: assets/img/somnia/cover.jpg
 cover_caption: Das SOMNIA-Traumobjekt, 3D-Rendering
 video: CneyQ2VE3qg
@@ -40,7 +41,7 @@ sections:
       Forschung zu gezielter Gedächtnisreaktivierung, Trauminkubation und Klarträumen zeigt, dass sich Schlaf mit Technologie ansprechen lässt. Ethische Leitlinien im Dream Engineering fordern, dass diese Technologien den Schlaf möglichst wenig stören, aber keine baut den Schlafschutz in die Technik selbst ein. Neuere Studien zeigen sogar, dass Reize, die den Schlaf stören, genau die Erinnerungen schwächen können, die sie stärken sollen.
 
       Ich habe Forschung aus der Schlafneurowissenschaft und zu Traum-Induktionstechniken zusammengeführt, jede Methode der Schlafphase zugeordnet, in der sie wirkt, und das Ergebnis in ein Framework übersetzt. Mit spekulativem Design konnte ich das Framework in mehreren möglichen Zukünften testen, statt ein einzelnes Produkt zu bauen.
-    image: assets/img/somnia/forms.jpg
+    image: assets/img/somnia/forms-v2.jpg
     caption: 'Formstudien: ein Traumobjekt pro Zustand'
 
   - type: chapter

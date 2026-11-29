@@ -35,7 +35,7 @@ const UI = {
     'Languages': 'Sprachen', 'Looking for': 'Ich suche', 'Profile': 'Profil', 'Email': 'E-Mail',
     'This page fell asleep.': 'Diese Seite ist eingeschlafen.',
     'The link is wrong, or the page is somewhere in REM sleep. Better not wake it.': 'Der Link ist falsch, oder die Seite steckt irgendwo im REM-Schlaf. Besser nicht wecken.',
-    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.', 'Explore projects': 'Projekte ansehen', 'Home': 'Startseite', 'Focus': 'Schwerpunkte', 'Chapters': 'Kapitel', 'Change dream object': 'Traumobjekt wechseln', 'Dream objects from SOMNIA': 'Traumobjekte aus SOMNIA', 'Problem': 'Problem', 'Solution': 'Lösung', 'Result': 'Ergebnis', 'Open to PhD positions and research roles': 'Offen für Promotionsstellen und Forschung', 'How I work': 'Wie ich arbeite', 'View CV': 'Lebenslauf ansehen'
+    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.', 'Explore projects': 'Projekte ansehen', 'Home': 'Startseite', 'Focus': 'Schwerpunkte', 'Chapters': 'Kapitel', 'More details': 'Mehr Details', 'Fewer details': 'Weniger Details', 'Change dream object': 'Traumobjekt wechseln', 'Dream objects from SOMNIA': 'Traumobjekte aus SOMNIA', 'Problem': 'Problem', 'Solution': 'Lösung', 'Result': 'Ergebnis', 'Open to PhD positions and research roles': 'Offen für Promotionsstellen und Forschung', 'How I work': 'Wie ich arbeite', 'View CV': 'Lebenslauf ansehen'
   }
 };
 const t = k => (UI[LANG] && UI[LANG][k]) || k;
@@ -225,7 +225,7 @@ function project({ site, projects }, slug) {
     </header>
     ${(p.summary || []).length ? `<dl class="p-sum" data-bg="#efefef">${p.summary.slice(0, 3).map((v, j) => `<div><dt>${[t('Problem'), t('Solution'), t('Result')][j]}</dt><dd>${txt(v)}</dd></div>`).join('')}</dl>` : ''}
     ${video}
-    <dl class="facts">${facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${txt(b)}</dd></div>`).join('')}</dl>
+    <dl class="facts">${facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${txt(b)}</dd></div>`).join('')}</dl>${facts.length > 1 ? `<button class="facts-more" type="button" aria-expanded="false">${t('More details')}</button>` : ''}
     ${cover}
     <div class="ch-layout">${toc.length > 2 ? `<nav class="toc" aria-label="${t('Chapters')}"><p class="toc-title">${t('Chapters')}</p><ol>${toc.join('')}</ol></nav>` : ''}<div class="chapters">${secs}</div></div>
     ${au}
@@ -241,7 +241,7 @@ function aboutPage({ site, about, projects }, C) {
     <h1 class="hero-title">${txt(about.title)}</h1>
     <div class="a-grid">
       <figure class="reveal portrait"><img src="${esc(about.portrait)}" alt="${t('Portrait of')} ${esc(site.name)}"></figure>
-      <div><p class="lead">${txt(about.lead)}</p>
+      <div>${String(about.lead || '').trim().split(/\n+/).map(p => `<p class="lead">${esc(p)}</p>`).join('')}
         <dl class="rows">
           <div><dt>${t('Email')}</dt><dd><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></dd></div>
           ${socials(site).map(([n, u]) => `<div><dt>${esc(n)}</dt><dd><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))} ↗</a></dd></div>`).join('')}
@@ -586,44 +586,60 @@ function heroBlob() {
   const next = () => {
     if (busy) return; busy = true;
     pop.classList.remove('pop'); pop.offsetWidth; pop.classList.add('pop');
-    setTimeout(() => { i = (i + 1) % srcs.length; img.src = srcs[i]; if (n) n.textContent = (i + 1) + ' / ' + srcs.length; }, 260);
+    setTimeout(() => { i = (i + 1) % srcs.length; img.src = srcs[i]; r = rBase = rv = 0; pop.style.transform = ''; if (n) n.textContent = (i + 1) + ' / ' + srcs.length; }, 260);
     setTimeout(() => { busy = false; }, 700);
     if (tag) { tag.classList.add('on'); tag.tabIndex = 0; }
   };
-  /* Ziehen: der Blob dehnt sich in Zugrichtung, wird bei Tempo unscharf und federt zurück. Schnell werfen wechselt das Objekt. */
-  let x = 0, y = 0, vx = 0, vy = 0, sx = 0, sy = 0, drag = false, moved = false, raf = 0;
+  /* Ziehen: jede Form bewegt sich anders.
+     Noppen-Kugel rollt, Zahnrad dreht und rastet ein, Stachel-Form ist schwer und zittert kurz, die weiche gelbe Form schwebt langsam zurück. */
+  const KIND = [
+    { follow: 1, k: .06, d: .86, roll: .55 },                      // Kugel: rollt mit der Bewegung
+    { follow: 1, k: .07, d: .84, gear: .45, snap: 45 },            // Zahnrad: dreht, rastet beim Loslassen ein
+    { follow: .35, k: .2, d: .68, roll: .08, shake: 1 },           // Stacheln: schwer, schnappt zurück
+    { follow: .85, k: .025, d: .92, roll: .15 }                    // weich: schwebt langsam zurück
+  ];
+  let x = 0, y = 0, vx = 0, vy = 0, sx = 0, sy = 0, r = 0, rv = 0, rBase = 0, drag = false, moved = false, raf = 0, shake = 0, g0 = 0;
+  const kind = () => KIND[i] || KIND[0];
+  const rotTarget = () => { const c = kind(); return c.gear ? (drag ? rBase + (x - y - g0) * c.gear : rBase) : x * (c.roll || 0); };
   const apply = () => {
-    btn.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
-    const sp = Math.hypot(vx, vy), st = Math.min(.24, sp * .012), a = Math.atan2(vy, vx);
-    pop.style.transform = sp > .2 ? `rotate(${a}rad) scale(${1 + st}, ${1 - st * .7}) rotate(${-a}rad)` : '';
-    img.style.filter = sp > 2 ? `blur(${Math.min(5, (sp - 2) * .25).toFixed(1)}px)` : '';
+    const j = shake > 0 ? Math.sin(shake * 2.2) * shake * .35 : 0;
+    btn.style.translate = `${(x + j).toFixed(1)}px ${y.toFixed(1)}px`;
+    pop.style.transform = `rotate(${(r + j * .6).toFixed(2)}deg)`;
   };
-  const spring = () => {
-    vx = (vx - x * .07) * .84; vy = (vy - y * .07) * .84; x += vx; y += vy; apply();
-    if (Math.abs(x) + Math.abs(y) + Math.abs(vx) + Math.abs(vy) > .3) raf = requestAnimationFrame(spring);
+  const loop = () => {
+    const c = kind();
+    if (!drag) { vx = (vx - x * c.k) * c.d; vy = (vy - y * c.k) * c.d; x += vx; y += vy; }
+    rv = (rv + (rotTarget() - r) * .12) * .78; r += rv; if (shake > 0) shake -= 1;
+    apply();
+    if (drag || Math.abs(x) + Math.abs(y) + Math.abs(vx) + Math.abs(vy) + Math.abs(rotTarget() - r) + shake > .3) raf = requestAnimationFrame(loop);
     else { x = y = vx = vy = 0; apply(); box.classList.remove('dragging'); }
   };
   btn.addEventListener('pointerdown', e => {
     if (e.button) return; cancelAnimationFrame(raf); drag = true; moved = false;
-    btn.setPointerCapture(e.pointerId); sx = e.clientX - x; sy = e.clientY - y; box.classList.add('dragging');
+    const c = kind(); btn.setPointerCapture(e.pointerId); sx = e.clientX - x / c.follow; sy = e.clientY - y / c.follow; box.classList.add('dragging'); if (c.gear) { rBase = r; g0 = x - y; }
+    raf = requestAnimationFrame(loop);
   });
   btn.addEventListener('pointermove', e => {
     if (!drag) return;
-    const nx = e.clientX - sx, ny = e.clientY - sy;
+    const c = kind(), nx = (e.clientX - sx) * c.follow, ny = (e.clientY - sy) * c.follow;
     vx = vx * .5 + (nx - x) * .5; vy = vy * .5 + (ny - y) * .5; x = nx; y = ny;
-    if (Math.hypot(x, y) > 6) moved = true; apply();
+    if (Math.hypot(x, y) > 6) moved = true;
   });
   const end = () => {
     if (!drag) return; drag = false;
-    if (!moved) { box.classList.remove('dragging'); next(); return; }
-    if (Math.hypot(vx, vy) > 14) next();
-    raf = requestAnimationFrame(spring);
+    if (!moved) { cancelAnimationFrame(raf); x = y = vx = vy = 0; box.classList.remove('dragging'); next(); return; }
+    const c = kind();
+    if (c.gear) rBase = Math.round((rBase + (x - y - g0) * c.gear) / c.snap) * c.snap;
+    if (c.shake) shake = 18;
+    if (Math.hypot(vx, vy) > 14 / (c.follow || 1)) next();
   };
   btn.addEventListener('pointerup', end); btn.addEventListener('pointercancel', end);
   btn.addEventListener('click', e => { if (e.detail === 0) next(); });   // Tastatur
   btn.addEventListener('dragstart', e => e.preventDefault());
 }
 function interactions() {
+  document.querySelectorAll('.facts-more').forEach(b => b.addEventListener('click', () => {
+    const open = b.previousElementSibling.classList.toggle('open'); b.setAttribute('aria-expanded', String(open)); b.textContent = t(open ? 'Fewer details' : 'More details'); }));
   navMenu();
   heroBlob();
   document.querySelectorAll('[data-toc]').forEach(a => {

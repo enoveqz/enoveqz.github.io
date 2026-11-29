@@ -9,9 +9,10 @@ sticker: |
   COMES
   FIRST
 tags: [Design Futuring, Speculative Design, Framework, Sleep-Based Learning, Sleep]
+card: assets/img/somnia/card.jpg          # Hauptbild der Karte auf der Startseite
 tile: assets/img/somnia/tile.jpg          # Kachel auf der Startseite
 tile_bg: "#d2d2d2"
-hover: assets/img/somnia/forms.jpg          # Bild beim Darüberfahren auf der Startseite
+hover: assets/img/somnia/forms-v2.jpg          # Bild beim Darüberfahren auf der Startseite
 cover: assets/img/somnia/cover.jpg
 cover_caption: The SOMNIA dream object, 3D rendering
 video: CneyQ2VE3qg                        # YouTube-ID (Teil nach watch?v=)
@@ -40,7 +41,7 @@ sections:
       Research on targeted memory reactivation, dream incubation and lucid dreaming shows that sleep can be addressed with technology. Ethical guidelines in dream engineering ask these technologies to disturb sleep as little as possible, but none of them builds sleep protection into the technology itself. Recent studies even show that cues which disturb sleep can weaken the memories they are meant to strengthen.
 
       I synthesised research from sleep neuroscience and on dream-induction techniques, mapped each method to the sleep phase it works in, and translated the result into a framework. With speculative design I could test the framework in several possible futures instead of building one product.
-    image: assets/img/somnia/forms.jpg
+    image: assets/img/somnia/forms-v2.jpg
     caption: 'Form studies: one dream object per state'
 
   - type: chapter

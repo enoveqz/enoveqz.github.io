@@ -925,7 +925,7 @@ html:not(.on-blue) .next-go { border-color: var(--ink); color: var(--ink); }
 /* Über mich: kompakter */
 .a-hero { padding-bottom: 20px; }
 .portrait { aspect-ratio: 4 / 5; max-height: 560px; }
-.portrait img { object-position: 50% 80%; scale: 1.7; transform-origin: 50% 78%; }
+.portrait img { object-position: 50% 100%; }
 .a-skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 56px; margin-bottom: 36px; }
 .a-skills h3 { font: 400 var(--f-l)/1.2 var(--display); margin-bottom: 8px; }
 .a-skills p { margin: 0; font-size: var(--f-m); color: var(--text); }
@@ -1001,3 +1001,17 @@ html.on-blue .ch-layout, html.on-blue .facts { opacity: .25; }
 .blob-pop { transition: none; }
 .blob-btn img { -webkit-user-drag: none; pointer-events: none; }
 .hero-blob.dragging img { animation-play-state: paused; }
+
+/* Runde 9 */
+.a-grid .lead + .lead { margin-top: 14px; }
+.about-teaser .rows dt { font-size: var(--f-s); }
+.about-teaser .rows dd { font-size: 15px; line-height: 1.45; }
+.fig img[src*="fb-flow"] { mix-blend-mode: multiply; }
+.facts-more { display: none; }
+@media (max-width: 760px) {
+  .facts > div:nth-child(n+2) { display: none; }
+  .facts.open > div { display: block; }
+  .facts { margin-bottom: 12px; }
+  .facts-more { display: inline-flex; margin: 0 0 48px; padding: 8px 14px; border-radius: 63px; border: 0; background: rgba(120, 120, 120, .1); color: var(--ink); font: 400 var(--f-s) var(--sans); cursor: pointer; }
+}
+.a-work { margin-bottom: 0; }
