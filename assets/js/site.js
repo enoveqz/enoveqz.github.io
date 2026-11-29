@@ -453,7 +453,8 @@ function lightbox(img) {
   document.body.appendChild(lb); document.body.classList.add('lb-on');
   const big = lb.querySelector('img'), btn = lb.querySelector('.lb-close');
   const flip = () => { const b = big.getBoundingClientRect(); if (!b.width) return ''; return `translate(${r.left - b.left}px, ${r.top - b.top}px) scale(${r.width / b.width}, ${r.height / b.height})`; };
-  const show = () => { if (!REDUCED) { big.style.transition = 'none'; big.style.transform = flip(); big.offsetWidth; big.style.transition = ''; } big.style.transform = ''; lb.classList.add('open'); btn.focus({ preventScroll: true }); };
+  const fit = () => { const nw = big.naturalWidth || 1, nh = big.naturalHeight || 1, k = Math.min(innerWidth * .9 / nw, (innerHeight - 140) / nh, 1400 / nw); big.style.width = Math.round(nw * k) + 'px'; big.style.maxWidth = 'none'; };
+  const show = () => { fit(); if (!REDUCED) { big.style.transition = 'none'; big.style.transform = flip(); big.offsetWidth; big.style.transition = ''; } big.style.transform = ''; lb.classList.add('open'); btn.focus({ preventScroll: true }); };
   if (big.complete) requestAnimationFrame(show); else big.onload = show;
   const close = () => {
     document.removeEventListener('keydown', key);

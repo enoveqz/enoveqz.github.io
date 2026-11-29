@@ -439,6 +439,8 @@ p { margin: 0 0 1em; }
 .lightbox figure { margin: 0; display: grid; gap: 14px; justify-items: center; max-width: min(1400px, 100%); }
 .lightbox img { max-width: 100%; max-height: calc(100svh - 120px); width: auto; height: auto; border-radius: var(--r-lg); box-shadow: 0 40px 80px -30px rgba(20, 30, 50, .45); transform-origin: top left; transition: transform .5s var(--ease); }
 .lightbox figcaption { color: var(--ink-2); font-size: 15px; text-align: center; }
+.lightbox img { height: auto !important; max-height: none; }
+.lightbox { background: rgba(239, 239, 239, .55); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
 .lb-close { position: fixed; top: max(18px, env(safe-area-inset-top, 0px)); right: max(18px, env(safe-area-inset-right, 0px)); width: 48px; height: 48px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; color: var(--ink); font: 400 22px/1 var(--sans); }
 body.lb-on { overflow: hidden; }
 
