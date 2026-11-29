@@ -46,6 +46,10 @@ sections:
       - [Pains, 'Lange Wartezeiten ohne Information, das Gefühl, nach der Anmeldung vergessen zu werden, analoge Dokumentation, volle Flure, Sprachbarrieren und zunehmende Aggression gegenüber dem Personal.']
       - [User Journey, 'Von der Verletzung und der Entscheidung für das Krankenhaus über Ankunft, Anmeldung, Warten und Behandlung bis zur Entlassung oder Aufnahme.']
       - [Zwei Richtungen, 'Ein neu gedachtes Leitsystem, analog und digital, und eine gemeinsame Notfallleitstelle zur Patientensteuerung. Weiterverfolgt haben wir das Leitsystem.']
+    gallery:
+      - [assets/img/or3/process-stakeholders.jpg, 'Stakeholder-Map rund um die Notaufnahme']
+      - [assets/img/or3/process-journey.jpg, 'Ist-User-Journey, aufgeteilt auf die zwei Konzeptrichtungen']
+      - [assets/img/or3/process-ideas.jpg, 'Lösungsansätze: links Patientensteuerung, rechts strukturelle Ansätze']
 
   - type: chapter
     heading: Vor Ort gegen eine App entschieden

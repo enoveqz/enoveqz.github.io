@@ -1029,3 +1029,6 @@ html.on-blue .ch-layout, html.on-blue .facts { opacity: .25; }
 .gallery .fig:only-child { grid-column: 1 / -1; }
 .gallery .fig:only-child img { aspect-ratio: auto; object-fit: contain; }
 .gallery .fig img[src*="process-blueprint"] { max-height: 80vh; width: auto; margin: 0 auto; display: block; }
+.gallery:has(img[src*="/process-"]) { grid-template-columns: 1fr; }
+.gallery .fig img[src*="/process-"] { aspect-ratio: auto; object-fit: contain; }
+.gallery .fig img[src*="process-stakeholders"] { max-height: 75vh; width: auto; margin: 0 auto; display: block; }

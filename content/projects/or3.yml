@@ -46,6 +46,10 @@ sections:
       - [Pains, 'Long waits without information, feeling forgotten after registration, manual documentation, crowded corridors, language barriers and rising aggression towards staff.']
       - [User journey, 'From injury and the decision to go to hospital, through arrival, registration, waiting and treatment, to discharge or admission.']
       - [Two directions, 'A rethought guidance system, analogue and digital, and a shared emergency control centre for patient steering. We continued with the first.']
+    gallery:
+      - [assets/img/or3/process-stakeholders.jpg, 'Stakeholder map around the emergency department']
+      - [assets/img/or3/process-journey.jpg, 'Current user journey, split into the two concept directions']
+      - [assets/img/or3/process-ideas.jpg, 'Possible solutions: patient guidance on the left, structural changes on the right']
 
   - type: chapter
     heading: On site, we decided against an app
