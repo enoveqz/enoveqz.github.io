@@ -827,9 +827,9 @@ body { background: var(--page-bg); transition: background-color 1.4s cubic-bezie
 .fig, .yt { overflow: hidden; }
 
 /* Linien ziehen sich von links auf */
-.js .grow.hair, .js .facts > div.grow, .js .sec-label.grow { background-image: linear-gradient(rgba(15, 16, 18, .2), rgba(15, 16, 18, .2)); background-repeat: no-repeat; background-position: 0 0; background-size: 0 1px; transition: background-size 1.6s cubic-bezier(.2, .7, .1, 1); }
+.js .grow.hair, .js .facts > div.grow, .js .p-sum > div.grow, .js .sec-label.grow { background-image: linear-gradient(rgba(15, 16, 18, .2), rgba(15, 16, 18, .2)); background-repeat: no-repeat; background-position: 0 0; background-size: 0 1px; transition: background-size 1.6s cubic-bezier(.2, .7, .1, 1); }
 .js .grow.hair { background-color: transparent; height: 1px; }
-.js .facts > div.grow, .js .sec-label.grow { border-top-color: transparent !important; }
+.js .facts > div.grow, .js .p-sum > div.grow, .js .sec-label.grow { border-top-color: transparent !important; }
 .js .grow.in { background-size: 100% 1px; }
 
 /* Nächstes Projekt: blaue Fläche, die weich einblendet */
@@ -948,3 +948,11 @@ html:not(.on-blue) .next-go { border-color: var(--ink); color: var(--ink); }
 .toc a { line-height: 1.3; }
 .ch-layout, .p-head, .facts { transition: opacity 1s; }
 html.on-blue .ch-layout, html.on-blue .facts { opacity: .25; }
+
+/* Kurzfassung: Problem, Lösung, Ergebnis */
+.p-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin: clamp(40px, 5vw, 64px) 0 clamp(40px, 5vw, 64px); }
+.p-sum > div { padding-top: 16px; border-top: 1px solid rgba(15, 16, 18, .2); }
+.p-sum dt { font-size: var(--f-s); color: var(--ink-3); margin-bottom: 10px; }
+.p-sum dd { margin: 0; font: 400 var(--f-l)/1.4 var(--display); letter-spacing: var(--track); color: var(--ink); }
+@media (max-width: 860px) { .p-sum { grid-template-columns: 1fr; gap: 24px; } }
+.js .grow.in { background-size: 100% 1px !important; }

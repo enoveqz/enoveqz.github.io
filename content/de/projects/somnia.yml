@@ -24,6 +24,12 @@ facts:
   - [Meine Rolle, "Einzelprojekt: Recherche, Strategie, Framework, Produkt- und Interface-Design, 3D"]
   - [Methoden, "Literatursynthese (~55 Quellen), spekulatives Design, Framework-Entwicklung, Wettbewerbs- und SWOT-Analyse, Szenarien, UX-, UI- und Produktdesign"]
 
+# Kurzfassung oben auf der Projektseite: Problem, Lösung, Ergebnis (je ein Satz)
+summary:
+  - "Techniken für Lernen im Schlaf funktionieren, aber keine baut den Schlafschutz in die Technik selbst ein."
+  - "Ein Framework mit dem QQRT-Gate: Eine Methode wird erst freigeschaltet, wenn der Schlaf stabil ist, gezeigt an einer App und drei Zukunftsphasen."
+  - "Masterthesis mit Framework, App-Prototyp und 3D-Objekten. Der nächste Schritt wäre ein Pilot mit 15 bis 20 Teilnehmenden."
+
 sections:
   - type: card
     label: Abstract

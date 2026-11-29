@@ -24,6 +24,12 @@ facts:
   - [My role, "Solo project: research, strategy, framework, product and interface design, 3D"]
   - [Methods, "Literature synthesis (~55 sources), speculative design, framework development, competitive and SWOT analysis, scenarios, UX, UI and product design"]
 
+# Kurzfassung oben auf der Projektseite: Problem, Lösung, Ergebnis (je ein Satz)
+summary:
+  - "Sleep-learning techniques work, but none of them builds sleep protection into the technology itself."
+  - "A framework with the QQRT gate: a method only unlocks once sleep is stable, shown through an app and three future phases."
+  - "Master’s thesis with framework, app prototype and 3D objects. The next step would be a pilot with 15 to 20 participants."
+
 sections:
   - type: card
     label: Abstract

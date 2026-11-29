@@ -35,7 +35,7 @@ const UI = {
     'Languages': 'Sprachen', 'Looking for': 'Ich suche', 'Profile': 'Profil', 'Email': 'E-Mail',
     'This page fell asleep.': 'Diese Seite ist eingeschlafen.',
     'The link is wrong, or the page is somewhere in REM sleep. Better not wake it.': 'Der Link ist falsch, oder die Seite steckt irgendwo im REM-Schlaf. Besser nicht wecken.',
-    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.', 'Explore projects': 'Projekte ansehen', 'Home': 'Startseite', 'Focus': 'Schwerpunkte', 'Chapters': 'Kapitel', 'Open to PhD positions and research roles': 'Offen für Promotionsstellen und Forschung', 'How I work': 'Wie ich arbeite', 'View CV': 'Lebenslauf ansehen'
+    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.', 'Explore projects': 'Projekte ansehen', 'Home': 'Startseite', 'Focus': 'Schwerpunkte', 'Chapters': 'Kapitel', 'Problem': 'Problem', 'Solution': 'Lösung', 'Result': 'Ergebnis', 'Open to PhD positions and research roles': 'Offen für Promotionsstellen und Forschung', 'How I work': 'Wie ich arbeite', 'View CV': 'Lebenslauf ansehen'
   }
 };
 const t = k => (UI[LANG] && UI[LANG][k]) || k;
@@ -223,6 +223,7 @@ function project({ site, projects }, slug) {
         <div class="p-side">${sub ? `<p class="sub">${txt(sub)}</p>` : ''}<ul class="tags">${(p.tags || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
       </div>
     </header>
+    ${(p.summary || []).length ? `<dl class="p-sum" data-bg="#efefef">${p.summary.slice(0, 3).map((v, j) => `<div><dt>${[t('Problem'), t('Solution'), t('Result')][j]}</dt><dd>${txt(v)}</dd></div>`).join('')}</dl>` : ''}
     ${video}
     <dl class="facts">${facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${txt(b)}</dd></div>`).join('')}</dl>
     ${cover}
@@ -475,7 +476,7 @@ function onScroll() {
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 /* Text baut sich auf: Wörter kommen aus der Unschärfe (wie bei augen.pro) */
-const BLUR_SEL = '.greet, .hero-title, .hero-intro, .sec-label, .sec-h, .pinfo h3, .pkind, .about-teaser .lead, .interest h3, .contact h2, .contact p, .p-head h1, .p-head .meta, .p-side .sub, .p-rq p, .chapter > h2, .ch-head h2, .ch-body > p, .ch-body .lead, .next h2, .a-hero h1, .a-grid .lead, .cv-head h1, .nf h1';
+const BLUR_SEL = '.greet, .hero-title, .hero-intro, .sec-label, .sec-h, .pinfo h3, .pkind, .about-teaser .lead, .interest h3, .contact h2, .contact p, .p-head h1, .p-head .meta, .p-side .sub, .p-rq p, .p-sum dd, .chapter > h2, .ch-head h2, .ch-body > p, .ch-body .lead, .next h2, .a-hero h1, .a-grid .lead, .cv-head h1, .nf h1';
 function splitWords(el) {
   if (el.dataset.split) return; el.dataset.split = '1';
   const walk = n => [...n.childNodes].forEach(c => {
@@ -505,7 +506,7 @@ function rotate() {
 }
 function motion() {
   if (!REDUCED) document.querySelectorAll(BLUR_SEL).forEach(splitWords);
-  document.querySelectorAll('.chapters .hair, .facts > div, .sec-label').forEach(h => h.classList.add('grow'));
+  document.querySelectorAll('.chapters .hair, .facts > div, .p-sum > div, .sec-label').forEach(h => h.classList.add('grow'));
   const els = document.querySelectorAll('.reveal, .wr, .grow');
   if (REDUCED || !('IntersectionObserver' in window)) els.forEach(el => el.classList.add('in'));
   else {

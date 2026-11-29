@@ -27,6 +27,12 @@ facts:
   - [Team, "Namen"]
   - [My role, "Was du gemacht hast"]
 
+# Kurzfassung oben auf der Projektseite (optional): Problem, Lösung, Ergebnis, je ein Satz
+# summary:
+#   - "Problem in einem Satz"
+#   - "Lösung in einem Satz"
+#   - "Ergebnis in einem Satz"
+
 sections:
   # Text-Kapitel (Bild, Galerie, Karten und Chips sind optional)
   - type: chapter

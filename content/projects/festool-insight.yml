@@ -24,6 +24,12 @@ facts:
   - [My role, "Whole design process, with a focus on the concept idea and the design of sensor pack, AR glasses and interface"]
   - [Methods, "Technology research, future scenario (2027 to 2035), product and interface design, 3D visualisation"]
 
+# Kurzfassung oben auf der Projektseite: Problem, Lösung, Ergebnis (je ein Satz)
+summary:
+  - "Power tools give no feedback, and what people learn on the job stays in their heads."
+  - "A sensor pack between battery and tool, AR glasses and a platform for the whole construction site."
+  - "A future scenario in three stages up to 2035, developed together with Festool."
+
 sections:
   - type: chapter
     heading: Power tools that tell you nothing

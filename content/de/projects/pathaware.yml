@@ -17,7 +17,12 @@ facts:
   - [Team, "Paul Bense, Enis Sentürk"]
   - [Meine Rolle, "Gesamter Designprozess als Hälfte eines Duos: Recherche, Konzept, App-Design und Kampagne"]
   - [Rahmen, "Schweiz, auf Basis öffentlicher Schweizer Geodaten"]
-  - [Ergebnis, "Mobile-First-Web-App, QR-Code-Plakate, Flyer und eine Online-Kampagne"]
+
+# Kurzfassung oben auf der Projektseite: Problem, Lösung, Ergebnis (je ein Satz)
+summary:
+  - "Wander- und Bergunfälle in der Schweiz haben sich seit Anfang der 2000er mehr als verdoppelt, und gängige Apps zeigen Sperrungen oder Gefahren selten an."
+  - "QR-Codes an Ausgangspunkten öffnen eine Web-App, in der Wandernde Gefahren melden und Warnungen und Alternativrouten bekommen."
+  - "Bachelorthesis: eine Mobile-First-Web-App, QR-Code-Plakate, Flyer und eine Online-Kampagne."
 
 sections:
   - type: chapter

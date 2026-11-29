@@ -21,6 +21,12 @@ facts:
   - [My role, "Whole project, with a focus on the IoT prototype: all of the code for box, image recognition and server, plus the app design in Figma"]
   - [Tech, "Arduino, NFC reader, light barrier and photoresistor, camera, Edge Impulse / Teachable Machine, Node, Socket.IO, Vue.js"]
 
+# Kurzfassung oben auf der Projektseite: Problem, Lösung, Ergebnis (je ein Satz)
+summary:
+  - "Good food gets thrown away while people in the same neighbourhood rely on donations."
+  - "A sharing box that recognises donated food by image and opens the matching compartment, with an app for donors and recipients."
+  - "A working MDF prototype with app, shown at the HfG exhibition with a product video."
+
 sections:
   - type: chapter
     heading: Good food in the bin

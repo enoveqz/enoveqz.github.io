@@ -21,6 +21,12 @@ facts:
   - [My role, "Research (interviews, on-site visits, stakeholder map, user journeys), wristband materials and functions, vibration prototype, drop-off box"]
   - [Methods, "Design sprint, interviews with clinic staff, site visits, journey mapping, crazy 8s, functional prototyping"]
 
+# Kurzfassung oben auf der Projektseite: Problem, Lösung, Ergebnis (je ein Satz)
+summary:
+  - "Emergency departments are overcrowded, and patients don’t know where to go or how long they will wait."
+  - "A wristband that guides patients, shows the waiting time and vibrates when it is their turn, plus signage, a waiting-room screen and a staff dashboard."
+  - "A complete service with Rems-Murr-Klinik as partner and a working vibration prototype, presented in a video and an exhibition."
+
 sections:
   - type: chapter
     heading: Emergency departments under pressure

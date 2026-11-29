@@ -21,6 +21,12 @@ facts:
   - [Meine Rolle, "Recherche (Interviews, Besuche vor Ort, Stakeholder-Map, User Journeys), Materialien und Funktionen des Armbands, Vibrationsprototyp, Rückgabebox"]
   - [Methoden, "Design Sprint, Interviews mit Klinikpersonal, Vor-Ort-Besuche, Journey Mapping, Crazy 8s, funktionales Prototyping"]
 
+# Kurzfassung oben auf der Projektseite: Problem, Lösung, Ergebnis (je ein Satz)
+summary:
+  - "Notaufnahmen sind überfüllt, und Patient:innen wissen nicht, wohin sie sollen und wie lange sie warten."
+  - "Ein Armband, das Patient:innen leitet, die Wartezeit zeigt und vibriert, wenn sie dran sind, dazu Leitsystem, Wartebereich-Screen und Personal-Dashboard."
+  - "Ein vollständiger Service mit der Rems-Murr-Klinik als Partner und funktionierendem Vibrationsprototyp, gezeigt in einem Video und einer Ausstellung."
+
 sections:
   - type: chapter
     heading: Notaufnahmen unter Druck

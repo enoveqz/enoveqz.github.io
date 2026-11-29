@@ -21,6 +21,12 @@ facts:
   - [Meine Rolle, "Gesamtes Projekt, mit Fokus auf dem IoT-Prototyp: der komplette Code für Box, Bilderkennung und Server sowie das App-Design in Figma"]
   - [Technik, "Arduino, NFC-Leser, Lichtschranke und Fotowiderstand, Kamera, Edge Impulse / Teachable Machine, Node, Socket.IO, Vue.js"]
 
+# Kurzfassung oben auf der Projektseite: Problem, Lösung, Ergebnis (je ein Satz)
+summary:
+  - "Gute Lebensmittel landen im Müll, während Menschen in derselben Nachbarschaft auf Spenden angewiesen sind."
+  - "Eine Box, die gespendete Lebensmittel per Bilderkennung erkennt und das passende Fach öffnet, mit einer App für Spendende und Empfangende."
+  - "Ein funktionierender MDF-Prototyp mit App, gezeigt in der HfG-Ausstellung mit einem Produktvideo."
+
 sections:
   - type: chapter
     heading: Gute Lebensmittel im Müll

@@ -24,6 +24,12 @@ facts:
   - [Meine Rolle, "Gesamter Designprozess, mit Fokus auf der Konzeptidee und der Gestaltung von Sensor-Pack, AR-Brille und Interface"]
   - [Methoden, "Technologierecherche, Zukunftsszenario (2027 bis 2035), Produkt- und Interface-Design, 3D-Visualisierung"]
 
+# Kurzfassung oben auf der Projektseite: Problem, Lösung, Ergebnis (je ein Satz)
+summary:
+  - "Elektrowerkzeuge geben kein Feedback, und was die Leute bei der Arbeit lernen, bleibt in ihren Köpfen."
+  - "Ein Sensor-Pack zwischen Akku und Werkzeug, eine AR-Brille und eine Plattform für die ganze Baustelle."
+  - "Ein Zukunftsszenario in drei Stufen bis 2035, gemeinsam mit Festool entwickelt."
+
 sections:
   - type: chapter
     heading: Werkzeuge, die nichts sagen
