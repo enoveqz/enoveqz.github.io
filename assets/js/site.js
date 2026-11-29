@@ -84,7 +84,7 @@ function nav(site, active) {
 }
 const socials = site => (site.social || []).map(pair).filter(([, u]) => u);
 function contact(site) {
-  return `<section class="wrap contact-wrap" id="contact"><div class="contact">
+  return `<section class="wrap contact-wrap" id="contact" data-bg="blue"><div class="contact" data-par="-50">
     <h2>${esc(String(site.contact_title || '').replace(/\s*→\s*$/, ''))}</h2>
     <p>${txt(site.contact_text)}</p>
     <div class="btns">
@@ -231,7 +231,7 @@ function project({ site, projects }, slug) {
     <div class="ch-layout">${toc.length > 2 ? `<nav class="toc" aria-label="${t('Chapters')}"><p class="toc-title">${t('Chapters')}</p><ol>${toc.join('')}</ol></nav>` : ''}<div class="chapters">${secs}</div></div>
     ${au}
   </main>
-  ${nx && nx !== p ? `<section class="next-band"><div class="wrap"><a class="next" href="${purl(nx.slug)}"><div><p class="meta">${t('Next project')}</p><h2>${esc(nx.title)}</h2><p>${txt(nx.line)}</p><span class="next-go" aria-hidden="true">→</span></div><figure style="--tile-bg:${esc(nx.tile_bg || '#dde1e5')}"><img src="${esc(tileOf(nx))}" alt="" loading="lazy"></figure></a></div></section>` : ''}
+  ${nx && nx !== p ? `<section class="next-band" data-bg="blue"><div class="wrap"><a class="next" data-par="-90" href="${purl(nx.slug)}"><div><p class="meta">${t('Next project')}</p><h2>${esc(nx.title)}</h2><p>${txt(nx.line)}</p><span class="next-go" aria-hidden="true">→</span></div><figure style="--tile-bg:${esc(nx.tile_bg || '#dde1e5')}"><img data-par="40" src="${esc(tileOf(nx))}" alt="" loading="lazy"></figure></a></div></section>` : ''}
   ${contact(site)}${footer(site)}`;
 }
 
@@ -524,9 +524,12 @@ function motion() {
 let bgNow = '';
 function pageBg() {
   const mid = innerHeight * .5; let c = '';
-  document.querySelectorAll('[data-bg]').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < mid && r.bottom > mid - 80) c = el.dataset.bg; });
+  document.querySelectorAll('[data-bg]').forEach(el => { const r = el.getBoundingClientRect(), line = el.dataset.bg === 'blue' ? innerHeight * .72 : mid; if (r.top < line && r.bottom > mid - 80) c = el.dataset.bg; });
   if (!c) c = '#efefef';
-  if (c !== bgNow) { bgNow = c; document.documentElement.style.setProperty('--page-bg', c); }
+  if (c !== bgNow) { bgNow = c; const blue = c === 'blue'; document.documentElement.classList.toggle('on-blue', blue); document.documentElement.style.setProperty('--page-bg', blue ? 'var(--accent)' : c); setTimeout(navTheme, 700); setTimeout(navTheme, 1500); }
+  /* Parallax */
+  if (!REDUCED) document.querySelectorAll('[data-par]').forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
+    const k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; el.style.transform = `translate3d(0,${(k * +el.dataset.par).toFixed(1)}px,0)`; });
 }
 /* Kapitel-Übersicht: aktuelles Kapitel markieren */
 function tocActive() {
@@ -553,7 +556,6 @@ function navMenu() {
 const lumCache = new WeakMap();
 function lumOf(el, py) {
   for (let x = el; x && x !== document.body; x = x.parentElement) {
-    if (x.matches('.next-band, .contact-wrap')) { const t = py - x.getBoundingClientRect().top; if (!x.matches('.next-band + .contact-wrap') && t < 110) return .9; return .3; }
     if (x.tagName === 'IMG' && x.complete && x.naturalWidth) {
       if (lumCache.has(x)) return lumCache.get(x);
       let v = .8; try { const c = document.createElement('canvas'); c.width = c.height = 8; const g = c.getContext('2d'); g.drawImage(x, 0, 0, 8, 8);
@@ -563,7 +565,7 @@ function lumOf(el, py) {
     const bg = getComputedStyle(x).backgroundColor, m = bg.match(/[\d.]+/g);
     if (m && (m[3] === undefined || +m[3] > .5)) return (.3 * m[0] + .59 * m[1] + .11 * m[2]) / 255;
   }
-  return .9;
+  return document.documentElement.classList.contains('on-blue') ? .3 : .9;
 }
 function navTheme() {
   const n = $('.nav'), logo = n && n.querySelector('.logo'); if (!logo) return;
@@ -576,6 +578,11 @@ function navTheme() {
 }
 function interactions() {
   navMenu();
+  document.querySelectorAll('[data-toc]').forEach(a => {
+    a.href = here('#' + a.dataset.toc);
+    a.addEventListener('click', e => { const el = document.getElementById(a.dataset.toc); if (!el) return; e.preventDefault();
+      el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); history.replaceState(null, '', here('#' + a.dataset.toc)); });
+  });
   motion();
   document.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', () => navTheme(), { once: true }); });
   document.querySelectorAll('img.zoom').forEach(i => { i.tabIndex = 0; i.setAttribute('role', 'button'); });

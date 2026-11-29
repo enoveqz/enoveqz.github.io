@@ -845,3 +845,34 @@ body { background: var(--page-bg); transition: background-color 1.4s cubic-bezie
 .next:hover .next-go { background: #fff; color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { body { transition: none; } .js .reveal img { filter: none; opacity: 1; transform: none; } .js .grow { background-size: 100% 1px; } }
 .next-band + .contact-wrap { margin-top: 0; }
+
+/* Runde 6: Blau entsteht nahtlos aus dem Seitenhintergrund, ruhigere Kapitel-Liste */
+.next-band, .contact-wrap, .next-band + .contact-wrap { background: transparent; }
+.next-band { margin-top: clamp(120px, 14vw, 200px); padding: 40px 0 0; }
+.contact-wrap { transition: color 1s; }
+html:not(.on-blue) .contact-wrap { color: var(--ink); }
+html:not(.on-blue) .contact h2 { color: var(--ink); }
+.contact h2, .contact p, .next, .next h2, .next p, .next .meta, .footer, .footer a, .f-name span, .f-bottom { transition: color 1s, background-color 1s, border-color 1s, opacity 1s; }
+html:not(.on-blue) .contact p { color: var(--ink-2); }
+html:not(.on-blue) .next-band { opacity: .35; }
+.next-band { transition: opacity 1.2s; }
+.next figure { overflow: hidden; }
+.next figure img { scale: 1.12; will-change: transform; }
+[data-par] { transition: none !important; }
+.next[data-par], .contact[data-par] { will-change: transform; }
+html.on-blue .footer, html.on-blue .footer a, html.on-blue .f-name { color: #fff; }
+html.on-blue .f-name span, html.on-blue .f-bottom, html.on-blue .f-bottom a { color: rgba(255, 255, 255, .7); }
+html.on-blue .footer { border-color: rgba(255, 255, 255, .2); }
+html.on-blue ::selection { background: #fff; color: var(--accent); }
+
+/* Kapitel-Liste dezenter */
+.toc-title { opacity: .7; }
+.toc ol { gap: 0; border-left-color: rgba(15, 16, 18, .12); }
+.toc a { padding: 4px 0 4px 12px; font-size: var(--f-xs); color: var(--ink-3); }
+.toc a span:last-child { opacity: .55; transition: opacity .3s; }
+.toc:hover a span:last-child, .toc a.on span:last-child { opacity: 1; }
+.toc-n { width: 24px; opacity: .45; }
+.toc a.on { color: var(--ink); }
+.toc a::before { top: 4px; bottom: 4px; width: 1px; }
+@media (min-width: 1100px) { .ch-layout { grid-template-columns: 160px minmax(0, 1fr); gap: 56px; } }
+.ch-num { font-size: var(--f-xs); margin-bottom: 8px; }
