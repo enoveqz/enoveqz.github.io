@@ -583,19 +583,45 @@ function heroBlob() {
   const srcs = ['hero', 'green', 'red', 'yellow'].map(k => `assets/img/blob-${k}-v3.webp`);
   srcs.slice(1).forEach(u => { const i = new Image(); i.src = u; });
   let i = 0, busy = false;
-  btn.addEventListener('click', () => {
+  const next = () => {
     if (busy) return; busy = true;
     pop.classList.remove('pop'); pop.offsetWidth; pop.classList.add('pop');
     setTimeout(() => { i = (i + 1) % srcs.length; img.src = srcs[i]; if (n) n.textContent = (i + 1) + ' / ' + srcs.length; }, 260);
     setTimeout(() => { busy = false; }, 700);
     if (tag) { tag.classList.add('on'); tag.tabIndex = 0; }
+  };
+  /* Ziehen: der Blob dehnt sich in Zugrichtung, wird bei Tempo unscharf und federt zurück. Schnell werfen wechselt das Objekt. */
+  let x = 0, y = 0, vx = 0, vy = 0, sx = 0, sy = 0, drag = false, moved = false, raf = 0;
+  const apply = () => {
+    btn.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+    const sp = Math.hypot(vx, vy), st = Math.min(.24, sp * .012), a = Math.atan2(vy, vx);
+    pop.style.transform = sp > .2 ? `rotate(${a}rad) scale(${1 + st}, ${1 - st * .7}) rotate(${-a}rad)` : '';
+    img.style.filter = sp > 2 ? `blur(${Math.min(5, (sp - 2) * .25).toFixed(1)}px)` : '';
+  };
+  const spring = () => {
+    vx = (vx - x * .07) * .84; vy = (vy - y * .07) * .84; x += vx; y += vy; apply();
+    if (Math.abs(x) + Math.abs(y) + Math.abs(vx) + Math.abs(vy) > .3) raf = requestAnimationFrame(spring);
+    else { x = y = vx = vy = 0; apply(); box.classList.remove('dragging'); }
+  };
+  btn.addEventListener('pointerdown', e => {
+    if (e.button) return; cancelAnimationFrame(raf); drag = true; moved = false;
+    btn.setPointerCapture(e.pointerId); sx = e.clientX - x; sy = e.clientY - y; box.classList.add('dragging');
   });
-  if (FINE && !REDUCED) {
-    const hero = box.closest('.hero');
-    hero.addEventListener('pointermove', e => { const r = btn.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / innerWidth, y = (e.clientY - r.top - r.height / 2) / innerHeight;
-      btn.style.translate = `${(x * 28).toFixed(1)}px ${(y * 28).toFixed(1)}px`; });
-    hero.addEventListener('pointerleave', () => { btn.style.translate = ''; });
-  }
+  btn.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const nx = e.clientX - sx, ny = e.clientY - sy;
+    vx = vx * .5 + (nx - x) * .5; vy = vy * .5 + (ny - y) * .5; x = nx; y = ny;
+    if (Math.hypot(x, y) > 6) moved = true; apply();
+  });
+  const end = () => {
+    if (!drag) return; drag = false;
+    if (!moved) { box.classList.remove('dragging'); next(); return; }
+    if (Math.hypot(vx, vy) > 14) next();
+    raf = requestAnimationFrame(spring);
+  };
+  btn.addEventListener('pointerup', end); btn.addEventListener('pointercancel', end);
+  btn.addEventListener('click', e => { if (e.detail === 0) next(); });   // Tastatur
+  btn.addEventListener('dragstart', e => e.preventDefault());
 }
 function interactions() {
   navMenu();

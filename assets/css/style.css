@@ -995,3 +995,9 @@ html.on-blue .ch-layout, html.on-blue .facts { opacity: .25; }
 /* Blob kleiner und mit mehr Abstand zum Text */
 .hero-blob { width: clamp(200px, 25vw, 380px); right: max(24px, 7vw); margin-top: 20px; }
 @media (max-width: 900px) { .hero-blob { width: 30vw; right: -2vw; top: 90px; margin-top: 0; } }
+/* Blob ziehen */
+.blob-btn { touch-action: none; cursor: grab; transition: none; user-select: none; }
+.hero-blob.dragging .blob-btn { cursor: grabbing; }
+.blob-pop { transition: none; }
+.blob-btn img { -webkit-user-drag: none; pointer-events: none; }
+.hero-blob.dragging img { animation-play-state: paused; }
