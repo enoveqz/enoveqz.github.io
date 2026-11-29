@@ -230,7 +230,7 @@ function project({ site, projects }, slug) {
     <div class="ch-layout">${toc.length > 2 ? `<nav class="toc" aria-label="${t('Chapters')}"><p class="toc-title">${t('Chapters')}</p><ol>${toc.join('')}</ol></nav>` : ''}<div class="chapters">${secs}</div></div>
     ${au}
   </main>
-  ${nx && nx !== p ? `<section class="next-band" data-bg="blue"><div class="wrap"><a class="next" data-par="-90" href="${purl(nx.slug)}"><div><p class="meta">${t('Next project')}</p><h2>${esc(nx.title)}</h2><p>${txt(nx.line)}</p><span class="next-go" aria-hidden="true">→</span></div><figure style="--tile-bg:${esc(nx.tile_bg || '#dde1e5')}"><img data-par="40" src="${esc(tileOf(nx))}" alt="" loading="lazy"></figure></a></div></section>` : ''}
+  ${nx && nx !== p ? `<section class="next-band" data-bg="blue"><div class="wrap"><a class="next" data-par="-90" href="${purl(nx.slug)}"><div><p class="meta">${t('Next project')}</p><h2>${esc(nx.title)}</h2><p>${txt(nx.line)}</p><span class="next-go" aria-hidden="true">→</span></div><figure style="--tile-bg:${esc(nx.tile_bg || '#dde1e5')}"><img data-par="40" src="${esc(nx.card || tileOf(nx))}" alt="" loading="lazy"></figure></a></div></section>` : ''}
   ${contact(site)}${footer(site)}`;
 }
 
