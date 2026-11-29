@@ -30,7 +30,7 @@ const UI = {
     'Portrait of': 'Porträt von', 'Project not found.': 'Projekt nicht gefunden.', 'All projects': 'Alle Projekte',
     'Play project video': 'Projektvideo abspielen', 'Play video': 'Video abspielen', 'Loads from YouTube after the click.': 'Lädt erst nach dem Klick von YouTube.',
     'Watch on YouTube': 'Auf YouTube ansehen', 'Project video': 'Projektvideo', 'Next project': 'Nächstes Projekt', 'Thesis by': 'Thesis von',
-    'CV as PDF': 'Lebenslauf als PDF', 'Download PDF': 'PDF herunterladen', 'Print': 'Drucken', 'CV': 'Lebenslauf',
+    'CV as PDF': 'Lebenslauf als PDF', 'Master’s thesis': 'Masterarbeit', 'Read SOMNIA online': 'SOMNIA online lesen', 'Download PDF': 'PDF herunterladen', 'Print': 'Drucken', 'CV': 'Lebenslauf',
     'Education': 'Ausbildung', 'Experience': 'Erfahrung', 'Skills': 'Fähigkeiten', 'Workshops & more': 'Workshops & mehr',
     'Languages': 'Sprachen', 'Looking for': 'Ich suche', 'Profile': 'Profil', 'Email': 'E-Mail',
     'This page fell asleep.': 'Diese Seite ist eingeschlafen.',
@@ -160,7 +160,7 @@ function sectionHTML(s) {
   }
   if (s.type === 'book') {
     const paras = s.text ? String(s.text).split(/\n\s*\n/).map(x => `<p>${txt(x)}</p>`).join('') : '';
-    return `${rule('', '')}<section class="chapter book-sec"><h2>${esc(s.heading)}</h2><div class="ch-body">${paras}
+    return `${rule('', '')}<section class="chapter book-sec"><h2 id="thesis">${esc(s.heading)}</h2><div class="ch-body">${paras}
       <div class="book-stage reveal">
         <button class="book" type="button" data-book data-pages="${esc(s.pages || '')}" data-count="${+s.count || 0}" data-pdf="${esc(s.pdf)}" aria-label="${t('Read the thesis')}">
           <span class="b-back"><img src="${esc(s.back)}" alt="" loading="lazy"></span>
@@ -261,6 +261,7 @@ function aboutPage({ site, about, projects }, C) {
         <dl class="rows">
           <div><dt>${t('Email')}</dt><dd><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></dd></div>
           ${socials(site).map(([n, u]) => `<div><dt>${esc(n)}</dt><dd><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))} ↗</a></dd></div>`).join('')}
+          ${projects.some(p => p.slug === 'somnia') ? `<div><dt>${t('Master’s thesis')}</dt><dd><a href="${purl('somnia')}#thesis">${t('Read SOMNIA online')} →</a></dd></div>` : ''}
           ${C && C.pdf ? `<div><dt>${t('CV')}</dt><dd><a href="${esc(C.pdf)}" download>${t('CV as PDF')} ↓</a></dd></div>` : ''}
         </dl></div>
     </div>
@@ -774,7 +775,7 @@ function interactions() {
     if (u.searchParams.has('lang')) { u.searchParams.set('lang', LANG); history.replaceState(null, '', u); }
     const y = scrollY; render().then(() => scrollTo(0, y));
   }));
-  if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView(), 50); }
+  if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) { const go = () => { if (Math.abs(el.getBoundingClientRect().top) > 120) el.scrollIntoView(); }; setTimeout(go, 60); setTimeout(go, 500); setTimeout(go, 1100); } }
 }
 
 async function render() {
