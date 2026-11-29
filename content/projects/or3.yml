@@ -41,11 +41,6 @@ sections:
       Before designing anything, we spent several weeks on research. We read up on how emergency departments are financed, on the DRG system and on the planned emergency care reform, and watched TV documentaries from German emergency departments and took notes on what staff and patients said.
 
       From this we mapped the stakeholders, clustered the pains of patients and staff, and rewrote our how-might-we question several times until it covered both sides.
-    cards:
-      - [Stakeholder map, 'From patients and relatives to nursing staff, doctors, paramedics, the 112 control centre, IT, cleaning staff, hospital management, insurers and legislators.']
-      - [Pains, 'Long waits without information, feeling forgotten after registration, manual documentation, crowded corridors, language barriers and rising aggression towards staff.']
-      - [User journey, 'From injury and the decision to go to hospital, through arrival, registration, waiting and treatment, to discharge or admission.']
-      - [Two directions, 'A rethought guidance system, analogue and digital, and a shared emergency control centre for patient steering. We continued with the first.']
     gallery:
       - [assets/img/or3/process-stakeholders.jpg, 'Stakeholder map. The clinic is the customer, patients and relatives are the secondary target group']
       - [assets/img/or3/process-journey.jpg, 'Current journey, split into getting to the hospital and everything inside it. OR3 covers the second part']

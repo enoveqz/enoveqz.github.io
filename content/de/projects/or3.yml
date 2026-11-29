@@ -41,11 +41,6 @@ sections:
       Bevor wir irgendetwas gestaltet haben, haben wir mehrere Wochen recherchiert. Wir haben uns eingelesen, wie Notaufnahmen finanziert werden, ins DRG-System und in die geplante Notfallreform, und Fernsehreportagen aus deutschen Notaufnahmen geschaut und mitgeschrieben, was Personal und Patient:innen erzählen.
 
       Daraus haben wir die Stakeholder kartiert, die Pains von Patient:innen und Personal geclustert und unsere How-might-we-Frage mehrmals umgeschrieben, bis sie beide Seiten abdeckt.
-    cards:
-      - [Stakeholder-Map, 'Von Patient:innen und Angehörigen über Pflege, Ärzt:innen, Rettungsdienst und Leitstelle 112 bis zu IT, Reinigung, Krankenhausmanagement, Versicherungen und Gesetzgeber.']
-      - [Pains, 'Lange Wartezeiten ohne Information, das Gefühl, nach der Anmeldung vergessen zu werden, analoge Dokumentation, volle Flure, Sprachbarrieren und zunehmende Aggression gegenüber dem Personal.']
-      - [User Journey, 'Von der Verletzung und der Entscheidung für das Krankenhaus über Ankunft, Anmeldung, Warten und Behandlung bis zur Entlassung oder Aufnahme.']
-      - [Zwei Richtungen, 'Ein neu gedachtes Leitsystem, analog und digital, und eine gemeinsame Notfallleitstelle zur Patientensteuerung. Weiterverfolgt haben wir das Leitsystem.']
     gallery:
       - [assets/img/or3/process-stakeholders.jpg, 'Stakeholder-Map. Kundin ist die Klinik, Patient:innen und Angehörige sind die zweite Zielgruppe']
       - [assets/img/or3/process-journey.jpg, 'Ist-Journey, aufgeteilt in den Weg ins Krankenhaus und alles danach. OR3 setzt im zweiten Teil an']
