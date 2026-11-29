@@ -3,6 +3,7 @@ line: Orientierung und transparente Wartezeiten für die Notaufnahme
 kind: "Semesterprojekt · M.A. Strategic Design"
 year: "2025"
 tags: [Service Design, Gesundheitswesen, UX Design, Wearables]
+card: assets/img/or3/or3-wristband.jpg          # Hauptbild der Karte auf der Startseite (echte Arbeit), das Logo kommt beim Darüberfahren
 tile: assets/img/or3/tile.jpg
 tile_bg: "#c0c0c0"
 hover: assets/img/or3/or3-wristband.jpg          # Bild beim Darüberfahren auf der Startseite
@@ -22,56 +23,51 @@ facts:
 
 sections:
   - type: chapter
-    heading: Ausgangslage
-    text: "In der Notaufnahme kann jede und jeder landen. In Deutschland stehen sie seit Jahren unter Druck: Überfüllung, lange Wartezeiten, ineffiziente Abläufe und Personalmangel. Schwache Digitalisierung und unklare Strukturen bringen zusätzliche Sicherheitsrisiken wie Patientenverwechslungen und fehlerhafte Dokumentation, und Förderprogramme wie das KHZG haben bisher wenig bewirkt."
+    heading: Notaufnahmen unter Druck
+    text: 'In der Notaufnahme kann jede und jeder landen. In Deutschland stehen sie seit Jahren unter Druck: Überfüllung, lange Wartezeiten, ineffiziente Abläufe und Personalmangel. Schwache Digitalisierung und unklare Strukturen bringen zusätzliche Sicherheitsrisiken wie Patientenverwechslungen und fehlerhafte Dokumentation, und Förderprogramme wie das KHZG haben bisher wenig bewirkt.'
 
   - type: question
     text: Wie kann eine Notaufnahme Patient:innen und Angehörigen Orientierung und transparente Wartezeiten geben und gleichzeitig ihr Personal entlasten?
 
   - type: chapter
-    heading: Vorgehen
-    text: Wir haben die Notaufnahme der Rems-Murr-Klinik besucht und das Personal mehrfach interviewt. Unser erstes Konzept verband alle Notaufnahmen der Region mit dem Bereitschaftsdienst und den Rettungswagen. Nach Feedback haben wir uns auf eine Klinik und ihre realen Abläufe konzentriert.
+    heading: Vor Ort gegen eine App entschieden
+    text: |-
+      Wir haben die Notaufnahme der Rems-Murr-Klinik besucht und das Personal mehrfach interviewt. Unser erstes Konzept verband alle Notaufnahmen der Region mit dem Bereitschaftsdienst und den Rettungswagen. Nach Feedback haben wir uns auf eine Klinik und ihre realen Abläufe konzentriert.
+
+      Wir haben uns gegen eine App entschieden. Patient:innen stehen unter Stress, und eine App zu installieren kostet das Personal Zeit und braucht Netz. Die Kundin ist die Klinik, Patient:innen und Angehörige sind die sekundäre Zielgruppe.
     image: assets/img/or3/or3-handover.jpg
     caption: Das Armband wird bei der Anmeldung ausgegeben
-    size: half
 
   - type: chapter
-    heading: Zentrale Erkenntnis
-    text: Wir haben uns gegen eine App entschieden. Patient:innen stehen unter Stress, und eine App zu installieren kostet das Personal Zeit und braucht Netz. Die Kundin ist die Klinik, Patient:innen und Angehörige sind die sekundäre Zielgruppe.
-
-  - type: chapter
-    heading: Konzept
+    heading: Ein Armband, das leitet und aufruft
     text: OR3 ist ein smartes Orientierungs- und Organisationssystem für deutsche Notaufnahmen. Bei der Anmeldung erhalten Patient:innen ein Armband, das die Daten ihrer Gesundheitskarte übernimmt. Es leitet sie in den richtigen Bereich, zeigt die voraussichtliche Wartezeit und vibriert, wenn sie an der Reihe sind. Das System besteht aus Modulen, eine Klinik kann also klein anfangen und später Teile ergänzen.
     image: assets/img/or3/or3-wristband.jpg
-    caption: "Digitale Navigation per Armband: geradeaus zum Wartebereich"
+    caption: 'Digitale Navigation per Armband: geradeaus zum Wartebereich'
 
   - type: figma
-    heading: Watch-Prototyp
-    text: "Das Armband-Interface als Apple-Watch-Flow, von der Orientierung über die Wartezeit bis zum Aufruf zur Behandlung."
+    heading: Das Armband-Interface zum Durchklicken
+    text: Das Armband-Interface als Apple-Watch-Flow, von der Orientierung über die Wartezeit bis zum Aufruf zur Behandlung.
     device: watch
     items:
-      - [Watch-Prototyp, "https://www.figma.com/proto/BKniMd1lYuhPoMUJnm2qFm/OR3?node-id=1-149&viewport=437%2C566%2C0.23&t=0nVMEj6aVf6zJBkV-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A161&page-id=0%3A1"]
+    - [Watch-Prototyp, 'https://www.figma.com/proto/BKniMd1lYuhPoMUJnm2qFm/OR3?node-id=1-149&viewport=437%2C566%2C0.23&t=0nVMEj6aVf6zJBkV-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A161&page-id=0%3A1']
 
   - type: chapter
-    heading: Das System
+    heading: Sechs Teile, ein Service
     text: Sechs Teile greifen ineinander, von der Ankunft bis zum Verlassen der Notaufnahme.
     cards:
-      - [Armband, "Das Herzstück des Systems. Ein kleines Display und Vibration leiten Patient:innen durch die Notaufnahme und zeigen, wie lange sie noch warten."]
-      - [Personal-Dashboard, "Zeigt die Daten der Armbänder und ersetzt mehrere parallele Softwaresysteme durch ein einfaches, modernes Werkzeug."]
-      - [Leitsystem, "Analoge und modulare Wegeführung als zweite Ebene, die immer funktioniert, auch im Notfall. Ein Stecksystem hält sie flexibel."]
-      - [Ladestation, "Eine Station pro Abteilung bewahrt die Armbänder auf, lädt und reinigt sie und löscht ihre Daten."]
-      - [Rückgabebox, "An jedem Ausgang werfen Patient:innen das Armband kontaktlos in eine Box. Das ist hygienischer und spart dem Personal Zeit."]
-      - [Wartebereich-Screen, "Wechselt zwischen allgemeinen Infos und einer Erklärung des Manchester-Triage-Systems, damit die Priorisierung nachvollziehbar wird."]
+    - [Armband, 'Das Herzstück des Systems. Ein kleines Display und Vibration leiten Patient:innen durch die Notaufnahme und zeigen, wie lange sie noch warten.']
+    - [Personal-Dashboard, 'Zeigt die Daten der Armbänder und ersetzt mehrere parallele Softwaresysteme durch ein einfaches, modernes Werkzeug.']
+    - [Leitsystem, 'Analoge und modulare Wegeführung als zweite Ebene, die immer funktioniert, auch im Notfall. Ein Stecksystem hält sie flexibel.']
+    - [Ladestation, 'Eine Station pro Abteilung bewahrt die Armbänder auf, lädt und reinigt sie und löscht ihre Daten.']
+    - [Rückgabebox, 'An jedem Ausgang werfen Patient:innen das Armband kontaktlos in eine Box. Das ist hygienischer und spart dem Personal Zeit.']
+    - [Wartebereich-Screen, 'Wechselt zwischen allgemeinen Infos und einer Erklärung des Manchester-Triage-Systems, damit die Priorisierung nachvollziehbar wird.']
 
   - type: chapter
-    heading: Prototypen
-    text: Ich habe einen funktionsfähigen Vibrationsprototyp des Armbands gebaut, die Rückgabe- und Aufbewahrungsbox gestaltet und an den Konzepten und am Prozess mitgearbeitet. Die Beschilderung wurde im Maßstab 1:1 prototypisch umgesetzt.
-    image: assets/img/or3/or3-signs.jpg
-    caption: Analoges und modulares Leitsystem
-    size: half
+    heading: Im Maßstab 1:1 prototypisch umgesetzt
+    text: |-
+      Ich habe einen funktionsfähigen Vibrationsprototyp des Armbands gebaut, die Rückgabe- und Aufbewahrungsbox gestaltet und an den Konzepten und am Prozess mitgearbeitet. Die Beschilderung wurde im Maßstab 1:1 prototypisch umgesetzt.
 
-  - type: chapter
-    heading: Ergebnis
-    text: "Ein vollständiger Service für eine Notaufnahme mit Armband, Rückgabebox, Beschilderung, Wartebereich-Screen und Personal-Dashboard. Gezeigt haben wir ihn in einem Video und einer Ausstellung."
-    image: assets/img/or3/or3-waitscreen.jpg
-    caption: Wartebereich-Screen mit Auslastung und Manchester-Triage-Stufen
+      Ein vollständiger Service für eine Notaufnahme mit Armband, Rückgabebox, Beschilderung, Wartebereich-Screen und Personal-Dashboard. Gezeigt haben wir ihn in einem Video und einer Ausstellung.
+    gallery:
+    - [assets/img/or3/or3-signs.jpg, Analoges und modulares Leitsystem]
+    - [assets/img/or3/or3-waitscreen.jpg, Wartebereich-Screen mit Auslastung und Manchester-Triage-Stufen]

@@ -35,7 +35,7 @@ const UI = {
     'Languages': 'Sprachen', 'Looking for': 'Ich suche', 'Profile': 'Profil', 'Email': 'E-Mail',
     'This page fell asleep.': 'Diese Seite ist eingeschlafen.',
     'The link is wrong, or the page is somewhere in REM sleep. Better not wake it.': 'Der Link ist falsch, oder die Seite steckt irgendwo im REM-Schlaf. Besser nicht wecken.',
-    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.', 'Explore projects': 'Projekte ansehen', 'Home': 'Startseite', 'Focus': 'Schwerpunkte', 'Chapters': 'Kapitel'
+    'Back to work': 'Zurück zu den Arbeiten',  'Start prototype': 'Prototyp starten', 'Loads from Figma after the click.': 'Lädt erst nach dem Klick von Figma.', 'in Figma': 'in Figma', 'Figma prototype': 'Figma-Prototyp', 'projects': 'Projekte', 'Close': 'Schließen', 'Content could not be loaded:': 'Inhalte konnten nicht geladen werden:', 'Check the YAML files in /content.': 'Bitte die YAML-Dateien in /content prüfen.', 'Somewhere between dreaming and building.': 'Irgendwo zwischen Träumen und Bauen.', 'Explore projects': 'Projekte ansehen', 'Home': 'Startseite', 'Focus': 'Schwerpunkte', 'Chapters': 'Kapitel', 'Open to PhD positions and research roles': 'Offen für Promotionsstellen und Forschung', 'How I work': 'Wie ich arbeite', 'View CV': 'Lebenslauf ansehen'
   }
 };
 const t = k => (UI[LANG] && UI[LANG][k]) || k;
@@ -115,11 +115,10 @@ const kindYear = p => [p.kind, p.year].filter(Boolean).map(esc).join(', ');
 
 const low = s => String(s || '').toLowerCase();
 function prow(p, eager, big) {
-  const main = tileOf(p), alt = p.hover || '';
-  const disc = (p.tags || []).slice(0, 3).concat(p.year ? [String(p.year)] : []).map(esc).join(' · ');
+  const main = p.card || tileOf(p), alt = p.card ? tileOf(p) : (p.hover || '');
   return `<a class="pcard${big ? ' big' : ''}" href="${purl(p.slug)}">
-    <figure class="pframe" style="--tile-bg:${esc(p.tile_bg || '#dde1e5')}"><img src="${esc(main)}" alt="${esc(p.title)}" loading="${eager ? 'eager' : 'lazy'}" style="view-transition-name:tile-${esc(p.slug)}">${alt ? `<img class="alt" src="${esc(alt)}" alt="" loading="lazy">` : ''}</figure>
-    <div class="pinfo"><div>${p.kind ? `<p class="pkind">${esc(p.kind)}</p>` : ''}<h3>${esc(p.title)}</h3><p class="pdisc">${disc}</p><p class="pline">${txt(p.line)}</p></div><span class="pgo" aria-hidden="true">→</span></div>
+    <figure class="pframe${p.card ? ' photo' : ''}" style="--tile-bg:${esc(p.tile_bg || '#dde1e5')}"><img src="${esc(main)}" alt="${esc(p.title)}" loading="${eager ? 'eager' : 'lazy'}" style="view-transition-name:tile-${esc(p.slug)}">${alt ? `<img class="alt" src="${esc(alt)}" alt="" loading="lazy">` : ''}</figure>
+    <div class="pinfo"><div>${p.kind ? `<p class="pkind">${esc(p.kind)}</p>` : ''}<h3>${esc(p.title)}</h3><p class="pline">${txt(p.line)}</p></div><span class="pgo" aria-hidden="true">→</span></div>
   </a>`;
 }
 
@@ -128,7 +127,7 @@ function home({ site, about, projects }) {
   const tz = site.about_teaser || {};
   return nav(site, 'work') + `<main id="top">
   <section class="wrap hero" data-bg="#efefef">
-    ${site.greeting ? `<p class="greet">${esc(site.greeting)}</p>` : ''}
+    <div class="greet-row">${site.greeting ? `<p class="greet">${esc(site.greeting)}</p>` : ''}<a class="avail" href="#contact"><span class="dot" aria-hidden="true"></span>${t('Open to PhD positions and research roles')}</a></div>
     <h1 class="hero-title" id="heroTitle">${txt(site.hero)}</h1>
     <p class="hero-intro">${esc(String(site.intro || '').replace(/\s*\n\s*/g, ' ').trim())}</p>
     ${(site.chips || []).length ? `<p class="hero-disc"><span class="hd-label">${t('Focus')}</span><span class="hd-word" data-rotate="${esc(JSON.stringify(site.chips))}">${esc(site.chips[0])}</span><span class="hd-count" aria-hidden="true">01 / ${String(site.chips.length).padStart(2, '0')}</span></p>` : ''}
@@ -144,7 +143,6 @@ function home({ site, about, projects }) {
       <a class="btn ghost" href="about.html">${t('More about me')}</a>
     </div>
   </section>
-  <section class="wrap block" data-bg="#e9edf3">${rule(t('Research interests'))}${interests(about)}</section>
   ${contact(site)}</main>${footer(site)}`;
 }
 
@@ -173,7 +171,7 @@ function sectionHTML(s) {
         <div class="btns proto-links">${items.map(([n, u]) => `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ${t('in Figma')} ↗</a>`).join('')}</div>
       </div></div></section>`;
   }
-  let body = s.text ? `<p>${txt(s.text)}</p>` : '';
+  let body = s.text ? String(s.text).split(/\n\s*\n/).map(t => `<p>${txt(t)}</p>`).join('') : '';
   if (s.chips) body += `<ul class="tags">${s.chips.map(c => `<li>${esc(c)}</li>`).join('')}</ul>`;
   if (s.gallery) body += `<div class="gallery">${s.gallery.map(pair).map(([src, cap]) => `<figure class="fig reveal"><img class="zoom" src="${esc(src)}" alt="${esc(cap)}" loading="lazy">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`).join('')}</div>`;
   if (s.image) body += fig(s.image, s.caption, s.size);
@@ -250,10 +248,9 @@ function aboutPage({ site, about, projects }, C) {
         </dl></div>
     </div>
   </section>
-  <section class="wrap block">${rule(t('Research interests'), String((about.interests || []).length))}${interests(about)}</section>
-  ${C ? `<section class="wrap block cv-about" id="cv">${rule(t('CV'), '')}${C.pdf ? `<div class="cv-title"><a class="btn ghost" href="${esc(C.pdf)}" download>${t('Download PDF')} ↓</a></div>` : ''}${cvBody(C)}</section>` : ''}
-  <section class="wrap block">${rule(t('Selected work'), `${projects.length} ${t('projects')}, ${yearSpan(projects)}`)}<ul class="wlist">
-    ${projects.map(p => `<li><a href="${purl(p.slug)}"><span class="w-img" style="--tile-bg:${esc(p.tile_bg || '#dde1e5')}"><img src="${esc(tileOf(p))}" alt="" loading="lazy"></span><b>${esc(p.title)}</b><span>${kindYear(p)}</span></a></li>`).join('')}</ul></section>
+  <section class="wrap block" data-bg="#f4f4f5">${rule(t('Research interests'))}${interests(about)}</section>
+  ${C ? `<section class="wrap block a-work" data-bg="#e9edf3">${rule(t('How I work'))}<div class="a-skills">${(C.skills || []).map(pair).filter(([k]) => !/interes/i.test(k)).map(([k, v]) => `<div><h3>${esc(k)}</h3><p>${txt(v)}</p></div>`).join('')}</div>
+    <div class="btns"><a class="btn" href="cv.html">${t('View CV')} →</a>${C.pdf ? `<a class="btn ghost" href="${esc(C.pdf)}" download>${t('Download PDF')} ↓</a>` : ''}</div></section>` : ''}
   ${contact(site)}</main>${footer(site)}`;
 }
 
@@ -267,7 +264,7 @@ function cvBody(C) {
     ${cvSec(t('Workshops & more'), (C.workshops || []).map(cvEnt).join(''))}
   </div><div class="cv-side">
     <div class="cv-lang"><h3>${t('Languages')}</h3>${(C.languages || []).map(pair).map(([l, v]) => `<div><b>${esc(l)}</b><span>${esc(v)}</span></div>`).join('')}</div>
-    ${C.looking ? `<div class="cv-look glass"><h3>${t('Looking for')}</h3><p>${txt(C.looking)}</p></div>` : ''}
+    ${C.looking ? `<div class="cv-look"><h3>${t('Looking for')}</h3><p>${txt(C.looking)}</p></div>` : ''}
   </div></div>`;
 }
 function cvPage({ site, about }, C) {
@@ -275,7 +272,7 @@ function cvPage({ site, about }, C) {
   const rows = [[t('Email'), `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>`], ['Portfolio', `<a href="index.html">${esc(String(site.url || '').replace(/^https?:\/\//, ''))}</a>`]]
     .concat(socials(site).map(([n, u]) => [n, `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>`]));
   return nav(site, 'cv') + `<main id="top" class="wrap cvp">
-  <div class="cv-actions no-print">${C.pdf ? `<a class="btn ghost" href="${esc(C.pdf)}" download>${t('Download PDF')} ↓</a>` : ''}<button class="btn ghost" type="button" onclick="window.print()">${t('Print')}</button></div>
+  <div class="cv-actions no-print">${C.pdf ? `<a class="btn ghost" href="${esc(C.pdf)}" download>${t('Download PDF')} ↓</a>` : ''}</div>
   <header class="cv-head"><img src="${esc(about.portrait)}" alt="${t('Portrait of')} ${esc(site.name)}">
     <div><h1>${esc(site.name)}</h1><p class="ttl">${esc(C.title)}</p><dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl></div></header>
   ${cvSec(t('Profile'), `<p class="cv-prof">${txt(C.profile)}</p>`)}
@@ -524,7 +521,7 @@ function motion() {
 let bgNow = '';
 function pageBg() {
   const mid = innerHeight * .5; let c = '';
-  document.querySelectorAll('[data-bg]').forEach(el => { const r = el.getBoundingClientRect(), line = el.dataset.bg === 'blue' ? innerHeight * .72 : mid; if (r.top < line && r.bottom > mid - 80) c = el.dataset.bg; });
+  document.querySelectorAll('[data-bg]').forEach(el => { const r = el.getBoundingClientRect(), line = el.dataset.bg === 'blue' ? innerHeight * .38 : mid; if (r.top < line && r.bottom > mid - 80) c = el.dataset.bg; });
   if (!c) c = '#efefef';
   if (c !== bgNow) { bgNow = c; const blue = c === 'blue'; document.documentElement.classList.toggle('on-blue', blue); document.documentElement.style.setProperty('--page-bg', blue ? 'var(--accent)' : c); setTimeout(navTheme, 700); setTimeout(navTheme, 1500); }
   /* Parallax */

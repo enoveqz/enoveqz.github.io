@@ -4,6 +4,7 @@ subtitle: What if tools could understand, not just react? Data-driven efficiency
 kind: "Semester project with Festool · M.A. Strategic Design"
 year: "2025/26"
 tags: [Future of Work, Emerging Technologies, Design Research, IoT]
+card: assets/img/festool-insight/sensor-pack.jpg          # Hauptbild der Karte auf der Startseite (echte Arbeit), das Logo kommt beim Darüberfahren
 tile: assets/img/festool-insight/tile.jpg
 tile_bg: "#2a2340"
 hover: assets/img/festool-insight/cover.jpg          # Bild beim Darüberfahren auf der Startseite
@@ -25,49 +26,47 @@ facts:
 
 sections:
   - type: chapter
-    heading: Context
-    text: The trades are facing a big technological shift. In our scenario, sensors start in 2027 as retrofit add-ons and are an integral part of every tool by 2035. AR glasses connect machines, materials and craftspeople in real time.
+    heading: Power tools that tell you nothing
+    text: |-
+      The trades are facing a big technological shift. In our scenario, sensors start in 2027 as retrofit add-ons and are an integral part of every tool by 2035. AR glasses connect machines, materials and craftspeople in real time.
 
-  - type: chapter
-    heading: Starting point
-    text: Power tools are strong, but they tell you nothing. There is no feedback when they are misused or overloaded, and problems only show up when a tool breaks. What people learn stays in their heads and never reaches the system. At the same time, the trades face a shortage of skilled workers, rising complexity and pressure on quality.
+      Power tools are strong, but they tell you nothing. There is no feedback when they are misused or overloaded, and problems only show up when a tool breaks. What people learn stays in their heads and never reaches the system. At the same time, the trades face a shortage of skilled workers, rising complexity and pressure on quality.
 
   - type: question
     text: What if tools could understand, not just react?
 
   - type: chapter
-    heading: Sensor pack
+    heading: A sensor pack between battery and tool
     text: The first step is for tools to sense what happens. A sensor pack between battery and tool combines an edge-AI microcontroller, an IMU, Bluetooth, UWB and temperature sensing. It measures forces, vibration and material condition, enables predictive maintenance, safety warnings and documented work quality, and upgrades existing Festool tools.
     image: assets/img/festool-insight/festool-board.jpg
     caption: The sensor board between battery and tool
 
   - type: chapter
-    heading: AR glasses
+    heading: Glasses that only show what is relevant
     text: Data on its own doesn’t change how people work, so we designed a new interface for it. The glasses use head tracking, a camera and UWB to show step-by-step guidance and real-time feedback in the field of view, with minimal overlays that only appear when they are relevant.
     image: assets/img/festool-insight/festool-arview.jpg
-    caption: "AR view during drywall work: task progress and recommendations"
+    caption: 'AR view during drywall work: task progress and recommendations'
 
   - type: chapter
-    heading: Augmented craftsmanship
+    heading: Four principles
     text: The technology should help in the background and stay out of the way. Four principles shape the system.
     cards:
-      - [Sensing, "Retrofit solution in 2027, integrated into the tool by 2035."]
-      - [AR design, "Minimal overlays with context-dependent data, directly in the work area."]
-      - [Edge AI, "Data is processed on the tool itself, so there is no waiting for the cloud."]
-      - [Craftspeople in the loop, "The technology learns from real use; the person stays in control."]
+    - [Sensing, 'Retrofit solution in 2027, integrated into the tool by 2035.']
+    - [AR design, 'Minimal overlays with context-dependent data, directly in the work area.']
+    - [Edge AI, 'Data is processed on the tool itself, so there is no waiting for the cloud.']
+    - [Craftspeople in the loop, The technology learns from real use; the person stays in control.]
 
   - type: chapter
-    heading: Platform
-    text: "A platform brings tool and usage data together for the whole construction site: early error detection, theft detection through location anomalies, and building plans that turn into warnings in the AR view."
+    heading: One platform for the whole site
+    text: 'A platform brings tool and usage data together for the whole construction site: early error detection, theft detection through location anomalies, and building plans that turn into warnings in the AR view.'
     image: assets/img/festool-insight/festool-platform2.jpg
-    caption: "Insight platform: upload plans, see warnings per site"
+    caption: 'Insight platform: upload plans, see warnings per site'
 
   - type: chapter
-    heading: Why it matters
-    text: The goal is to keep craft knowledge in the trade. The scenario aims at efficiency gains of more than 30 percent, consistent quality and AR-supported learning paths for the next generation of craftspeople.
+    heading: Keeping knowledge in the trade
+    text: |-
+      The goal is to keep craft knowledge in the trade. The scenario aims at efficiency gains of more than 30 percent, consistent quality and AR-supported learning paths for the next generation of craftspeople.
 
-  - type: chapter
-    heading: Outcome
-    text: A future scenario in three stages up to 2035, developed together with Festool.
+      A future scenario in three stages up to 2035, developed together with Festool.
     image: assets/img/festool-insight/festool-ar.jpg
-    caption: "Festool Insight AR glasses: documentation, guidance, real-time feedback"
+    caption: 'Festool Insight AR glasses: documentation, guidance, real-time feedback'

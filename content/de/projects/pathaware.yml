@@ -3,6 +3,7 @@ line: Sichereres Wandern durch geteilte Echtzeit-Informationen zu Wegen
 kind: "Bachelorthesis · B.A. Internet of Things"
 year: "2024/25"
 tags: [Service Design, UX/UI, Kampagne]
+card: assets/img/pathaware/pa-screens.jpg          # Hauptbild der Karte auf der Startseite (echte Arbeit), das Logo kommt beim Darüberfahren
 tile: assets/img/pathaware/tile.jpg
 tile_bg: "#5b3045"
 hover: assets/img/pathaware/pa-poster1.jpg          # Bild beim Darüberfahren auf der Startseite
@@ -20,31 +21,31 @@ facts:
 
 sections:
   - type: chapter
-    heading: Ausgangslage
+    heading: Mehr Wandernde, mehr Unfälle
     text: Immer mehr Menschen wandern in den Alpen. In der Schweiz stiegen die Wander- und Bergunfälle von rund 17.700 pro Jahr Anfang der 2000er auf heute etwa 40.000. Der Klimawandel bringt mehr Ausspülungen und Steinschläge, doch gängige Apps zeigen aktuelle Sperrungen oder Gefahren selten an.
 
   - type: question
     text: Wie lässt sich der Informationsfluss zwischen Wandernden verbessern, um vor allem unerfahrene Wandernde zu informieren und Touren sicherer zu machen?
 
   - type: chapter
-    heading: Vorgehen
-    text: "Wir haben Unfallstatistiken und bestehende Apps analysiert, zwei Personas definiert (eine Person, die zum ersten Mal alpin wandert, und eine erfahrene) und die Stakeholder kartiert: Wandernde, Alpenvereine und Wegewarte."
+    heading: Statistiken, Personas, Stakeholder
+    text: 'Wir haben Unfallstatistiken und bestehende Apps analysiert, zwei Personas definiert (eine Person, die zum ersten Mal alpin wandert, und eine erfahrene) und die Stakeholder kartiert: Wandernde, Alpenvereine und Wegewarte.'
 
   - type: chapter
-    heading: Konzept
-    text: "Man muss nichts herunterladen. QR-Codes an Ausgangspunkten und Sperrungen öffnen eine Web-App. Wandernde melden Gefahren mit einem Foto, Alpenvereine prüfen sie, und alle anderen erhalten Warnungen, Alternativrouten und den schnellsten Weg zurück. Eine Checkliste und die Schwierigkeitsskala T1 bis T6 helfen bei der Vorbereitung."
+    heading: Ein QR-Code statt einer App
+    text: Man muss nichts herunterladen. QR-Codes an Ausgangspunkten und Sperrungen öffnen eine Web-App. Wandernde melden Gefahren mit einem Foto, Alpenvereine prüfen sie, und alle anderen erhalten Warnungen, Alternativrouten und den schnellsten Weg zurück. Eine Checkliste und die Schwierigkeitsskala T1 bis T6 helfen bei der Vorbereitung.
     image: assets/img/pathaware/pa-poster1.jpg
-    caption: "Plakat am Ausgangspunkt: Code scannen und informiert losgehen"
+    caption: 'Plakat am Ausgangspunkt: Code scannen und informiert losgehen'
 
   - type: figma
-    heading: Prototyp
+    heading: Die Web-App zum Durchklicken
     text: Klick dich durch die Web-App, so wie Wandernde nach dem Scannen am Ausgangspunkt.
     device: phone
     items:
-      - [Web-App-Prototyp, "https://www.figma.com/proto/HzVms3B03ILMdbSRUkLdXV/Bachleor?node-id=1-16234&viewport=1566%2C421%2C0.11&t=jEsAiyLYqBXuDVGC-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A15711&show-proto-sidebar=1&page-id=1%3A6"]
+    - [Web-App-Prototyp, 'https://www.figma.com/proto/HzVms3B03ILMdbSRUkLdXV/Bachleor?node-id=1-16234&viewport=1566%2C421%2C0.11&t=jEsAiyLYqBXuDVGC-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A15711&show-proto-sidebar=1&page-id=1%3A6']
 
   - type: chapter
-    heading: Kampagne
+    heading: Plakate am Ausgangspunkt
     text: Plakate an den Ausgangspunkten sind der Einstieg in den Service, unterstützt durch Flyer und Online-Marketing.
     image: assets/img/pathaware/pa-poster2.jpg
-    caption: "Kampagnenplakat: Echtzeit-Infos für deine nächste Tour"
+    caption: 'Kampagnenplakat: Echtzeit-Infos für deine nächste Tour'

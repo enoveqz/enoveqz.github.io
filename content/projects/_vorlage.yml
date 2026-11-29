@@ -12,6 +12,7 @@ subtitle:                  # optional: längerer Text im Kopf der Projektseite
 kind: M.A. project, Strategic Design
 year: "2026"
 tags: [Tag 1, Tag 2, Tag 3]
+card: assets/img/mein-projekt/bild-1.jpg     # Hauptbild der Karte auf der Startseite (optional, echte Arbeit statt Logo; dann erscheint die Kachel beim Darüberfahren)
 tile: assets/img/mein-projekt/tile.jpg       # Kachel auf der Startseite (z. B. Logo auf Farbe), sonst wird das Cover genommen
 tile_bg: "#dddddd"                          # Hintergrundfarbe hinter der Kachel
 hover: assets/img/mein-projekt/bild-2.jpg    # Bild, das beim Darüberfahren auf der Startseite eingeblendet wird (optional)

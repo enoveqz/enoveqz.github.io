@@ -27,82 +27,77 @@ facts:
 sections:
   - type: card
     label: Abstract
-    lead: "While we sleep, the brain stores memories, motor skills and what we learned during the day. SOMNIA looks at techniques that work with sleep, from targeted memory reactivation and dream incubation to lucid dreaming."
-    text: "The thesis brings current research on sleep, dreams and learning together into a practical framework of principles and guidelines. Its main contribution is a protective gate. A method only unlocks once sleep is stable, and the system itself stops as soon as sleep is disturbed. Existing induction and reactivation techniques are mapped onto this condition and explored through a speculative three-phase model."
+    lead: While we sleep, the brain stores memories, motor skills and what we learned during the day. SOMNIA looks at techniques that work with sleep, from targeted memory reactivation and dream incubation to lucid dreaming.
+    text: The thesis brings current research on sleep, dreams and learning together into a practical framework of principles and guidelines. Its main contribution is a protective gate. A method only unlocks once sleep is stable, and the system itself stops as soon as sleep is disturbed. Existing induction and reactivation techniques are mapped onto this condition and explored through a speculative three-phase model.
 
   - type: question
     text: How can sleep-induction techniques be translated into a practical framework that enables safe, effective and inclusive use of sleep as a learning resource?
 
   - type: chapter
-    heading: Starting point
-    text: Research on targeted memory reactivation, dream incubation and lucid dreaming shows that sleep can be addressed with technology. Ethical guidelines in dream engineering ask these technologies to disturb sleep as little as possible, but none of them builds sleep protection into the technology itself. Recent studies even show that cues which disturb sleep can weaken the memories they are meant to strengthen.
+    heading: Sleep protection is not built in yet
+    text: |-
+      Research on targeted memory reactivation, dream incubation and lucid dreaming shows that sleep can be addressed with technology. Ethical guidelines in dream engineering ask these technologies to disturb sleep as little as possible, but none of them builds sleep protection into the technology itself. Recent studies even show that cues which disturb sleep can weaken the memories they are meant to strengthen.
 
-  - type: chapter
-    heading: Approach
-    text: I synthesised research from sleep neuroscience and on dream-induction techniques, mapped each method to the sleep phase it works in, and translated the result into a framework. With speculative design I could test the framework in several possible futures instead of building one product.
+      I synthesised research from sleep neuroscience and on dream-induction techniques, mapped each method to the sleep phase it works in, and translated the result into a framework. With speculative design I could test the framework in several possible futures instead of building one product.
     image: assets/img/somnia/forms.jpg
-    caption: "Form studies: one dream object per state"
+    caption: 'Form studies: one dream object per state'
 
   - type: chapter
-    heading: The framework
-    text: "At the centre is the QQRT gate: sleep quality, quantity, regularity and timing. No method unlocks until these are stable. Around it sit the sleep environment and an ethical layer. Protecting sleep is built into the system, so it can't be skipped."
+    heading: The QQRT gate protects sleep
+    text: 'At the centre is the QQRT gate: sleep quality, quantity, regularity and timing. No method unlocks until these are stable. Around it sit the sleep environment and an ethical layer. Protecting sleep is built into the system, so it can''t be skipped.'
     image: assets/img/somnia/framework.jpg
     caption: The SOMNIA framework with the QQRT gate
     cards:
-      - [Sleep environment, "Humidity, noise level and brightness are measured and adjusted before any induction starts."]
-      - [Sleep quality · QQRT, "Quality, Quantity, Regularity, Timing. The gate stays closed until all four are stable."]
-      - [Ethics, "Psychological safety, limits for induction, sleep as a right, no manipulation."]
+    - [Sleep environment, 'Humidity, noise level and brightness are measured and adjusted before any induction starts.']
+    - [Sleep quality · QQRT, 'Quality, Quantity, Regularity, Timing. The gate stays closed until all four are stable.']
+    - [Ethics, 'Psychological safety, limits for induction, sleep as a right, no manipulation.']
 
   - type: phases
-    heading: Three phases
+    heading: From app to neural interface in three phases
     text: SOMNIA grows in three stages, each tied to a realistic technology horizon. The later the phase, the more it is meant to start a discussion and the less it is a product.
     items:
-      - label: PHASE 01
-        meta: 2026 · Market launch
-        title: App & wearable
-        text: "Possible today. An app uses existing wearables to track sleep, opens the gate and guides first techniques."
-        image: assets/img/somnia/phase1.jpg
-      - label: PHASE 02
-        meta: 2036 · Precision phase
-        title: EEG headband
-        text: A dedicated headband reads sleep stages directly and places cues precisely, designed to feel like a bedtime object more than a device.
-        image: assets/img/somnia/phase2.jpg
-      - label: PHASE 03
-        meta: 2046 · Integrative phase
-        title: Neural interface
-        text: "Meant as critical design. If technology reaches into the dream itself, who owns the dream space?"
-        image: assets/img/somnia/phase3.jpg
+    - label: PHASE 01
+      meta: 2026 · Market launch
+      title: App & wearable
+      text: Possible today. An app uses existing wearables to track sleep, opens the gate and guides first techniques.
+      image: assets/img/somnia/phase1.jpg
+    - label: PHASE 02
+      meta: 2036 · Precision phase
+      title: EEG headband
+      text: A dedicated headband reads sleep stages directly and places cues precisely, designed to feel like a bedtime object more than a device.
+      image: assets/img/somnia/phase2.jpg
+    - label: PHASE 03
+      meta: 2046 · Integrative phase
+      title: Neural interface
+      text: Meant as critical design. If technology reaches into the dream itself, who owns the dream space?
+      image: assets/img/somnia/phase3.jpg
 
   - type: chapter
-    heading: The app
+    heading: An app without sleep scores
     text: The app is built around evening, night and morning instead of tabs. In the morning, a dream journal with voice input records dreams before they fade. The daily overview shows the gate status and tonight's session. There are no sleep scores, streaks or rankings.
     gallery:
-      - [assets/img/somnia/app-welcome.jpg, Onboarding]
-      - [assets/img/somnia/app-dream.jpg, "Dream recording, voice to text"]
+    - [assets/img/somnia/app-welcome.jpg, Onboarding]
+    - [assets/img/somnia/app-dream.jpg, 'Dream recording, voice to text']
     image: assets/img/somnia/app-hand.jpg
     caption: “Welcome to Somnia”
 
   - type: figma
-    heading: Prototype
+    heading: Click through the app
     text: Click through the app flow, from onboarding to recording a dream.
     device: phone
     items:
-      - [App prototype, "https://www.figma.com/proto/IjysZVcd79makfch4dHjHi/SOMNIA?node-id=1849-129303&viewport=45347%2C-5423%2C1&t=PDceDc65HDuxeJfO-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1849%3A129303&show-proto-sidebar=1&page-id=1840%3A128144"]
+    - [App prototype, 'https://www.figma.com/proto/IjysZVcd79makfch4dHjHi/SOMNIA?node-id=1849-129303&viewport=45347%2C-5423%2C1&t=PDceDc65HDuxeJfO-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1849%3A129303&show-proto-sidebar=1&page-id=1840%3A128144']
 
   - type: chapter
-    heading: Fixed conditions
-    text: Three things stay the same in every phase. They are built into the system so that sleep stays restful and doesn't turn into another thing to optimise.
-    cards:
-      - [Sleep protection, A screening for contraindications that cannot be switched off. Features stay locked while sleep is unstable.]
-      - [Autonomy, The dreamer decides what happens in the dream and with the data about it.]
-      - [Inclusion, "Designed for anyone who wants to learn, including people who have never had a lucid dream."]
+    heading: What stays fixed, and what comes next
+    text: |-
+      Three things stay the same in every phase. They are built into the system so that sleep stays restful and doesn't turn into another thing to optimise.
 
-  - type: chapter
-    heading: Where it could lead
-    text: SOMNIA is aimed at anyone who wants to learn. The framework points to applications in sport and education, and to questions for the ethical design of neurotechnology. Therapeutic use would require clinical supervision and is outside its scope.
+      SOMNIA is aimed at anyone who wants to learn. The framework points to applications in sport and education, and to questions for the ethical design of neurotechnology. Therapeutic use would require clinical supervision and is outside its scope.
+
+      The framework is grounded in research but not yet tested with people, and many of the studies it builds on use small samples. The next step would be a pilot with 15 to 20 participants over several weeks, to find out whether people accept a system that holds back features to protect their sleep.
     chips: [Sport & motor learning, Education, Ethical neurotech design]
-
-  - type: chapter
-    heading: Limits & next step
-    text: "The framework is grounded in research but not yet tested with people, and many of the studies it builds on use small samples. The next step would be a pilot with 15 to 20 participants over several weeks, to find out whether people accept a system that holds back features to protect their sleep."
-
+    cards:
+    - [Sleep protection, A screening for contraindications that cannot be switched off. Features stay locked while sleep is unstable.]
+    - [Autonomy, The dreamer decides what happens in the dream and with the data about it.]
+    - [Inclusion, 'Designed for anyone who wants to learn, including people who have never had a lucid dream.']
