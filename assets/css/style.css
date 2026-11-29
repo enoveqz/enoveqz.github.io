@@ -1131,3 +1131,26 @@ html.lb-open { overflow: hidden; }
 /* Handy: Blob und Verfügbarkeits-Pille nur in der Desktop-Ansicht */
 @media (max-width: 700px) { .hero-blob, .avail { display: none; } .hero { padding-top: 104px; } }
 .pgo { font-size: 13px; }
+
+/* Runde 13: übersichtlicher bei viel Info */
+/* Fakten als zweispaltige Tabelle: Label links, Inhalt rechts, Zeilen gleich hoch */
+.facts { grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 4vw, 64px); }
+.facts > div { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 16px 0 18px; align-items: baseline; }
+.facts dt { margin: 0; }
+.facts dd { font-size: var(--f-s); line-height: 1.5; }
+@media (max-width: 860px) { .facts { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .facts > div { grid-template-columns: 1fr; gap: 4px; } }
+
+/* Karten unter großen Bildern nutzen die volle Breite, in festen Spalten */
+@media (min-width: 861px) {
+  .ch-body > .points { margin-left: calc(-50% - var(--chgap)); width: calc(150% + var(--chgap)); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 40px); margin-top: 40px; }
+  .ch-body > .points:has(> div:nth-child(7)), .ch-body > .points:has(> div:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ch-body > .points:has(> div:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.points > div { padding: 16px 0 20px; }
+.points dt { margin-bottom: 6px; }
+.points dd { line-height: 1.5; }
+/* Figma-Telefon kompakter, damit es nicht den ganzen Bildschirm füllt */
+.device.phone { width: min(280px, 72vw); padding: 9px; border-radius: 42px; }
+.device.phone .device-screen { border-radius: 34px; background: linear-gradient(160deg, #eef0f3, #dfe3e8); }
+.device.watch { width: min(220px, 60vw); }
