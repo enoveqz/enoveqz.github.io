@@ -30,7 +30,7 @@ const UI = {
     'Portrait of': 'Porträt von', 'Project not found.': 'Projekt nicht gefunden.', 'All projects': 'Alle Projekte',
     'Play project video': 'Projektvideo abspielen', 'Play video': 'Video abspielen', 'Loads from YouTube after the click.': 'Lädt erst nach dem Klick von YouTube.',
     'Watch on YouTube': 'Auf YouTube ansehen', 'Project video': 'Projektvideo', 'Next project': 'Nächstes Projekt', 'Thesis by': 'Thesis von',
-    'CV as PDF': 'Lebenslauf als PDF', 'Master’s thesis': 'Masterarbeit', 'Read SOMNIA online': 'SOMNIA online lesen', 'Download PDF': 'PDF herunterladen', 'Print': 'Drucken', 'CV': 'Lebenslauf',
+    'CV as PDF': 'Lebenslauf als PDF', 'Portfolio': 'Portfolio', 'Portfolio as PDF': 'Portfolio als PDF (12 Seiten)', 'Master’s thesis': 'Masterarbeit', 'Read SOMNIA online': 'SOMNIA online lesen', 'Download PDF': 'PDF herunterladen', 'Print': 'Drucken', 'CV': 'Lebenslauf',
     'Education': 'Ausbildung', 'Experience': 'Erfahrung', 'Skills': 'Fähigkeiten', 'Workshops & more': 'Workshops & mehr',
     'Languages': 'Sprachen', 'Looking for': 'Ich suche', 'Profile': 'Profil', 'Email': 'E-Mail',
     'This page fell asleep.': 'Diese Seite ist eingeschlafen.',
@@ -263,6 +263,7 @@ function aboutPage({ site, about, projects }, C) {
           ${socials(site).map(([n, u]) => `<div><dt>${esc(n)}</dt><dd><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))} ↗</a></dd></div>`).join('')}
           ${projects.some(p => p.slug === 'somnia') ? `<div><dt>${t('Master’s thesis')}</dt><dd><a href="${purl('somnia')}#thesis">${t('Read SOMNIA online')} →</a></dd></div>` : ''}
           ${C && C.pdf ? `<div><dt>${t('CV')}</dt><dd><a href="${esc(C.pdf)}" download>${t('CV as PDF')} ↓</a></dd></div>` : ''}
+          <div><dt>${t('Portfolio')}</dt><dd><a href="assets/cv/Enis-Sentuerk-Portfolio.pdf" download>${t('Portfolio as PDF')} ↓</a></dd></div>
         </dl></div>
     </div>
   </section>

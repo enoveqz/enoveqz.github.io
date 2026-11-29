@@ -1,0 +1,90 @@
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter-400.woff"); font-weight: 400; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter-500.woff"); font-weight: 500; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter-600.woff"); font-weight: 600 700; }
+@font-face { font-family: "Inter Display"; src: url("assets/fonts/inter-display-light.woff"); font-weight: 300; }
+@font-face { font-family: "Inter Display"; src: url("assets/fonts/inter-display-regular.woff"); font-weight: 400; }
+@page { size: 297mm 210mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 400 10.5pt/1.5 "Inter", sans-serif; color: #111; background: #efefef; }
+.page { width: 297mm; height: 210mm; padding: 16mm 18mm 18mm; position: relative; overflow: hidden; page-break-after: always; background: #efefef; }
+.page:last-child { page-break-after: auto; }
+h1, h2, h3 { font-family: "Inter Display", sans-serif; font-weight: 400; letter-spacing: -.02em; line-height: 1.05; }
+h1 { font-size: 44pt; }
+h2 { font-size: 19pt; margin: 0 0 4mm; }
+h2 + p, p + h2 { }
+p + h2 { margin-top: 6mm; }
+h3 { font-size: 14pt; margin: 1.5mm 0 1.5mm; }
+h4 { font: 500 8pt/1.2 "Inter"; text-transform: uppercase; letter-spacing: .06em; color: #6e6e73; margin: 5mm 0 2mm; }
+p { margin: 0 0 2.6mm; }
+.kind { font-size: 8.5pt; color: #6e6e73; margin-bottom: 2mm; }
+.more { color: #0071e3; font-size: 9pt; margin-top: 3mm; }
+.small { font-size: 8.5pt; color: #555; }
+figure { margin: 0; }
+figure img { width: 100%; height: 100%; object-fit: cover; border-radius: 3mm; display: block; background: #e2e2e2; }
+figcaption { font-size: 7.5pt; color: #6e6e73; margin-top: 1.6mm; line-height: 1.35; }
+.ph { position: absolute; top: 9mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: #6e6e73; }
+.pf { position: absolute; bottom: 8mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: #8a8a8f; }
+
+/* Titel */
+.cover { display: grid; grid-template-columns: 1.15fr .85fr; gap: 10mm; align-items: center; }
+.cover .logo { width: 11mm; margin-bottom: 8mm; }
+.cover h1 { font-size: 38pt; margin: 3mm 0 6mm; }
+.cover .lead { font-size: 12pt; max-width: 135mm; color: #333; }
+.cover .who { margin-top: 10mm; font-size: 10pt; color: #444; }
+.cover .contact { margin-top: 5mm; color: #0071e3; }
+.cover .cv-r img { width: 100%; filter: drop-shadow(0 12mm 14mm rgba(0, 60, 150, .16)); }
+
+/* Über mich */
+.about { display: grid; grid-template-columns: 78mm 1fr; gap: 14mm; }
+.ab-img figure { height: 100%; } .ab-img img { height: 168mm; object-position: 50% 20%; }
+.ab-txt { font-size: 9.5pt; }
+.ab-txt p { color: #333; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.tl { list-style: none; font-size: 8.5pt; } .tl li { margin-bottom: 1.4mm; } .tl span { display: inline-block; width: 18mm; color: #6e6e73; }
+.ints { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; font-size: 8.5pt; } .ints h3 { font-size: 11pt; } .ints p { color: #444; }
+.toc { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; font-size: 10pt; }
+.toc li { border-top: .3mm solid #c9c9cc; padding-top: 2mm; } .toc span { display: block; font-size: 8pt; color: #6e6e73; }
+
+/* Projekt-Einstieg */
+.opener { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12mm; }
+.op-img figure, .op-img { height: 176mm; }
+.op-txt h1 { margin: 1mm 0 2mm; }
+.op-txt .line { font-size: 12.5pt; color: #333; margin-bottom: 5mm; }
+.q { background: #fff; border-radius: 3mm; padding: 4mm 5mm; font-size: 10.5pt; line-height: 1.4; }
+.q span { display: block; font-size: 7.5pt; color: #6e6e73; margin-bottom: 1mm; }
+.sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 5mm 0 2mm; font-size: 8.3pt; line-height: 1.4; }
+.sum b { font-weight: 500; font-size: 8pt; display: block; margin-bottom: 1mm; color: #0071e3; }
+.facts { font-size: 8.3pt; line-height: 1.4; }
+.facts div { display: grid; grid-template-columns: 22mm 1fr; gap: 3mm; padding: 1.6mm 0; border-top: .3mm solid #d4d4d7; }
+.facts dt { color: #6e6e73; }
+
+/* Inhaltsseiten */
+.two { display: grid; grid-template-columns: 92mm 1fr; gap: 12mm; padding-top: 20mm; }
+.t { font-size: 9.6pt; } .t p { color: #2a2a2d; }
+.stack { display: grid; grid-template-rows: 1fr 1fr; gap: 6mm; height: 160mm; }
+.stack figure { display: grid; grid-template-rows: 1fr auto; min-height: 0; } .stack img { object-fit: contain; background: #e6e6e6; min-height: 0; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.duo figure img { height: 62mm; }
+.duo.tall figure img { height: 150mm; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 5mm 5mm; height: 160mm; }
+.grid4 figure { display: grid; grid-template-rows: 1fr auto; min-height: 0; } .grid4 img { min-height: 0; }
+.mods { list-style: none; font-size: 8.3pt; margin-top: 4mm; } .mods li { padding: 1.4mm 0; border-top: .3mm solid #d4d4d7; color: #444; } .mods b { font-weight: 500; color: #111; display: block; }
+.page:not(.two):not(.opener):not(.cover):not(.about):not(.last) { padding-top: 20mm; }
+.phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; font-size: 8.5pt; }
+.phases figure img { height: 48mm; } .phases .kind { margin-top: 2.5mm; } .phases p { color: #444; }
+.row2 { display: grid; grid-template-columns: 1fr 1.25fr; gap: 10mm; margin-top: 6mm; }
+.research { display: grid; grid-template-columns: 1fr 84mm; gap: 10mm; }
+.research .sq img { height: 78mm; object-fit: contain; background: #fff; }
+.wide { margin-top: 4mm; } .wide img { height: 40mm; object-fit: contain; background: #fff; }
+
+/* Schluss */
+.last { padding-top: 18mm; }
+.mws { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 3mm; }
+.mw figure img { height: 66mm; } .mw h3 { margin-top: 3mm; }
+.talk { position: absolute; left: 18mm; right: 18mm; bottom: 22mm; border-top: .3mm solid #c9c9cc; padding-top: 6mm; display: grid; grid-template-columns: 1fr 1.4fr; gap: 10mm; align-items: end; }
+.talk h2 { font-size: 34pt; margin: 0; } .talk p { font-size: 10pt; color: #333; } .talk .contact { color: #0071e3; margin-top: 2mm; }
+
+.op-img.contain img { object-fit: contain; background: rgb(210,210,210); }
+.phases figure img { height: auto; aspect-ratio: auto; object-fit: initial; }
+.t p.more, .more { color: #0071e3; }
