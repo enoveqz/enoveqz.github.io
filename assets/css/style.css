@@ -593,3 +593,48 @@ h1, h2, h3 { font-weight: 500; }
 .next figure { border-radius: 16px; }
 .a-hero .hero-title { color: var(--accent); }
 .wlist b { font-weight: 500; }
+
+/* Runde 2: ruhigere Navigation, weicher Bildwechsel, Studiengang auf den Karten */
+.nav nav a[href$="#contact"] { background: none; color: var(--ink-3); margin-left: 0; }
+.nav nav a[href$="#contact"]:hover { background: rgba(255, 255, 255, .7); color: var(--ink); }
+.nav nav a { color: var(--ink-3); }
+.nav nav a:hover { color: var(--ink); background: rgba(255, 255, 255, .7); }
+.nav nav a[aria-current] { color: var(--ink); background: rgba(255, 255, 255, .85); }
+.lang { background: none; gap: 2px; }
+.lang button { color: var(--ink-3); background: none; box-shadow: none; }
+.lang button[aria-pressed="true"] { color: var(--ink); background: rgba(255, 255, 255, .85); box-shadow: none; }
+.pcard, .pcard:hover { transform: none; }
+.pframe img { transition: transform 1.4s cubic-bezier(.2, .7, .1, 1); }
+.pframe .alt { transition: opacity .9s cubic-bezier(.4, 0, .2, 1), transform 1.4s cubic-bezier(.2, .7, .1, 1); transform: scale(1.04); }
+.pcard:hover .pframe img { transform: scale(1.02); }
+.pcard:hover .pframe .alt { transform: scale(1); }
+.pkind { margin: 0 0 6px; font-size: 13px; color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .pframe img, .pframe .alt { transition: opacity .2s; transform: none !important; } }
+
+/* Lebenslauf als PDF im neuen Stil */
+@page { size: A4; margin: 16mm 16mm 18mm; }
+@media print {
+  html, body { background: #fff !important; }
+  body::after { content: none; }
+  .wrap { padding-inline: 0; max-width: none; }
+  .cvp { padding-top: 0; }
+  .cv-head { grid-template-columns: 120px 1fr; gap: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .cv-head img { width: 120px; border-radius: 14px; }
+  .cv-head h1 { font: 500 44px/.95 var(--display); letter-spacing: -.04em; color: var(--accent); }
+  .cv-head .ttl { font-size: 14px; margin: 8px 0 12px; }
+  .cv-head dl div { font-size: 11.5px; grid-template-columns: 80px 1fr; }
+  .cv-head a { text-decoration: none; color: var(--ink); }
+  .cv-sec { margin-top: 22px; }
+  .cv-sec h3, .cv-lang h3, .cv-look h3 { font: 500 11px var(--sans); text-transform: lowercase; color: var(--accent); margin-bottom: 4px; }
+  .cv-prof { font: 400 14px/1.5 var(--display); }
+  .cv-e { grid-template-columns: 100px 1fr; gap: 16px; padding: 9px 0; }
+  .cv-e .when { font-size: 11px; }
+  .cv-e b { font: 500 13.5px/1.3 var(--display); }
+  .cv-e .where, .cv-e p { font-size: 11.5px; }
+  .cv-two { grid-template-columns: minmax(0, 1fr) 200px; gap: 28px; }
+  .cv-side { margin-top: 22px; gap: 16px; }
+  .cv-sk { padding: 9px 0; } .cv-sk b { font-size: 12.5px; } .cv-sk p { font-size: 11.5px; }
+  .cv-lang div { padding: 6px 0; font-size: 11.5px; }
+  .cv-look { padding: 12px 14px; border-radius: 12px; background: #f3f4f8 !important; border: 0; box-shadow: none; }
+  .cv-look p { font-size: 11.5px; }
+}

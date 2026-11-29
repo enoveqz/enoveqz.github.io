@@ -1,7 +1,7 @@
 title: SOMNIA
 line: Schutzmechanismen für Schlaftechnologie gestalten
 subtitle: "Ein Design-Framework für schlafbasiertes Lernen, in dem Schlafschutz eine technische Voraussetzung ist und keine Empfehlung."
-kind: Masterthesis
+kind: "Masterthesis · M.A. Strategic Design"
 year: "2026"
 label: ★ M.A. STRATEGIC DESIGN
 sticker: |
@@ -11,6 +11,7 @@ sticker: |
 tags: [Design Futuring, Spekulatives Design, Framework, Schlafbasiertes Lernen, Schlaf]
 tile: assets/img/somnia/tile.jpg
 tile_bg: "#d2d2d2"
+hover: assets/img/somnia/forms.jpg          # Bild beim Darüberfahren auf der Startseite
 cover: assets/img/somnia/cover.jpg
 cover_caption: Das SOMNIA-Traumobjekt – 3D-Rendering
 video: CneyQ2VE3qg

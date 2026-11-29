@@ -1,10 +1,11 @@
 title: PathAware
 line: Safer hiking through shared, real-time trail information
-kind: B.A. thesis
+kind: "Bachelor’s thesis · B.A. Internet of Things"
 year: "2024/25"
 tags: [Service Design, UX/UI, Campaign]
 tile: assets/img/pathaware/tile.jpg
 tile_bg: "#5b3045"
+hover: assets/img/pathaware/pa-poster1.jpg          # Bild beim Darüberfahren auf der Startseite
 cover: assets/img/pathaware/pa-screens.jpg
 cover_caption: "PathAware web app: tour overview, hazard report and fastest way back"
 video:                                   # leer = kein Video

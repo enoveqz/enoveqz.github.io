@@ -1,10 +1,11 @@
 title: PathAware
 line: Sichereres Wandern durch geteilte Echtzeit-Informationen zu Wegen
-kind: B.A.-Thesis
+kind: "Bachelorthesis · B.A. Internet of Things"
 year: "2024/25"
 tags: [Service Design, UX/UI, Kampagne]
 tile: assets/img/pathaware/tile.jpg
 tile_bg: "#5b3045"
+hover: assets/img/pathaware/pa-poster1.jpg          # Bild beim Darüberfahren auf der Startseite
 cover: assets/img/pathaware/pa-screens.jpg
 cover_caption: "PathAware-Web-App: Tourübersicht, Gefahrenmeldung und schnellster Weg zurück"
 video:

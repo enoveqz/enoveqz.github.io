@@ -1,11 +1,12 @@
 title: Festool Insight
 line: What if tools could understand, not just react?
 subtitle: What if tools could understand, not just react? Data-driven efficiency in craft, 2035.
-kind: M.A. project with Festool
+kind: "Semester project with Festool · M.A. Strategic Design"
 year: "2025/26"
 tags: [Future of Work, Emerging Technologies, Design Research, IoT]
 tile: assets/img/festool-insight/tile.jpg
 tile_bg: "#2a2340"
+hover: assets/img/festool-insight/cover.jpg          # Bild beim Darüberfahren auf der Startseite
 cover: assets/img/festool-insight/cover.jpg      # wird genutzt, wenn "covers" fehlt
 cover_caption: "Festool Insight: sensor pack and AR glasses"
 covers:                                          # mehrere Bilder nebeneinander oben auf der Seite

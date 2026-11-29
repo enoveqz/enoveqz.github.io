@@ -1,7 +1,7 @@
 title: SOMNIA
 line: Designing safeguards for sleep technology        # Kurztext auf der Startseite
 subtitle: "A design framework for sleep-based learning in which sleep protection is a technical precondition, not a recommendation."
-kind: Master’s thesis
+kind: "Master’s thesis · M.A. Strategic Design"
 year: "2026"
 label: ★ M.A. STRATEGIC DESIGN
 sticker: |
@@ -11,6 +11,7 @@ sticker: |
 tags: [Design Futuring, Speculative Design, Framework, Sleep-Based Learning, Sleep]
 tile: assets/img/somnia/tile.jpg          # Kachel auf der Startseite
 tile_bg: "#d2d2d2"
+hover: assets/img/somnia/forms.jpg          # Bild beim Darüberfahren auf der Startseite
 cover: assets/img/somnia/cover.jpg
 cover_caption: The SOMNIA dream object – 3D rendering
 video: CneyQ2VE3qg                        # YouTube-ID (Teil nach watch?v=)

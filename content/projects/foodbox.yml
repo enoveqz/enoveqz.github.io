@@ -1,11 +1,12 @@
 title: Foodbox
 line: Neighbourhood food sharing, unlocked by image recognition
-kind: B.A. project, Prototyping/Redesign
+kind: "Semester project · B.A. Internet of Things"
 year: "2022/23"
 tags: [IoT, Physical Prototyping, Interaction Design]
 question: How can surplus food reach people who depend on donations, fairly and right in their own neighbourhood?
 tile: assets/img/foodbox/tile.jpg
 tile_bg: "#ffffff"
+hover: assets/img/foodbox/fb-flow.jpg          # Bild beim Darüberfahren auf der Startseite
 cover: assets/img/foodbox/foodbox-box.jpg
 cover_caption: Foodbox prototype with a phone mounted on the door and an apple in the compartment
 video: AIleHmXAPgE

@@ -1,10 +1,11 @@
 title: OR3
 line: Orientation and transparent waiting times for the emergency department
-kind: M.A. project, Strategic Design
+kind: "Semester project · M.A. Strategic Design"
 year: "2025"
 tags: [Service Design, Health Care, UX Design, Wearables]
 tile: assets/img/or3/tile.jpg
 tile_bg: "#c0c0c0"
+hover: assets/img/or3/or3-wristband.jpg          # Bild beim Darüberfahren auf der Startseite
 cover: assets/img/or3/or3-dashboard.jpg
 cover_caption: OR3 staff dashboard above a workstation in the emergency department
 video: OKm8fwmFr6I

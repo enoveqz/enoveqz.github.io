@@ -103,11 +103,11 @@ const kindYear = p => [p.kind, p.year].filter(Boolean).map(esc).join(', ');
 
 const low = s => String(s || '').toLowerCase();
 function prow(p, eager, big) {
-  const main = tileOf(p), alt = p.cover && p.cover !== main ? p.cover : '';
+  const main = tileOf(p), alt = p.hover || '';
   const disc = (p.tags || []).slice(0, 3).map(low).concat(p.year ? [String(p.year)] : []).map(esc).join(' · ');
   return `<a class="pcard${big ? ' big' : ''}" href="${purl(p.slug)}">
     <figure class="pframe" style="--tile-bg:${esc(p.tile_bg || '#dde1e5')}"><img src="${esc(main)}" alt="${esc(p.title)}" loading="${eager ? 'eager' : 'lazy'}" style="view-transition-name:tile-${esc(p.slug)}">${alt ? `<img class="alt" src="${esc(alt)}" alt="" loading="lazy">` : ''}</figure>
-    <div class="pinfo"><div><h3>${esc(p.title)}</h3><p class="pdisc">${disc}</p><p class="pline">${txt(p.line)}</p></div><span class="pgo" aria-hidden="true">→</span></div>
+    <div class="pinfo"><div>${p.kind ? `<p class="pkind">${esc(p.kind)}</p>` : ''}<h3>${esc(p.title)}</h3><p class="pdisc">${disc}</p><p class="pline">${txt(p.line)}</p></div><span class="pgo" aria-hidden="true">→</span></div>
   </a>`;
 }
 
