@@ -27,7 +27,10 @@ summary:
 sections:
   - type: chapter
     heading: Mehr Wandernde, mehr Unfälle
-    text: Immer mehr Menschen wandern in den Alpen. In der Schweiz stiegen die Wander- und Bergunfälle von rund 17.700 pro Jahr Anfang der 2000er auf heute etwa 40.000. Der Klimawandel bringt mehr Ausspülungen und Steinschläge, doch gängige Apps zeigen aktuelle Sperrungen oder Gefahren selten an.
+    text: |-
+      Immer mehr Menschen wandern in den Alpen. In der Schweiz stiegen die Wander- und Bergunfälle von rund 17.700 pro Jahr Anfang der 2000er auf heute etwa 40.000. Der Klimawandel bringt mehr Ausspülungen und Steinschläge, doch gängige Apps zeigen aktuelle Sperrungen oder Gefahren selten an.
+
+      Wir haben Unfallstatistiken und bestehende Apps analysiert, zwei Personas definiert (eine Person, die zum ersten Mal alpin wandert, und eine erfahrene) und die Stakeholder kartiert: Wandernde, Alpenvereine und Wegewarte.
 
   - type: question
     text: Wie lässt sich der Informationsfluss zwischen Wandernden verbessern, um vor allem unerfahrene Wandernde zu informieren und Touren sicherer zu machen?
@@ -43,10 +46,6 @@ sections:
       - [Schwierigkeit nach Wetter, Ein Schwierigkeitsgrad, der sich dem aktuellen Wetter anpasst. Geblieben ist die Idee der Live-Warnungen.]
       - [Wandernde zählen, 'Drehkreuze oder Beacons am Start und Ziel einer Route. Verworfen, weil viele woanders ankommen.']
       - [Sensoren am Weg, 'LoRaWAN und Ampeln am Weg, um Daten auch ohne Netz zu senden. Ersetzt durch QR-Codes und eine Web-App.']
-
-  - type: chapter
-    heading: Statistiken, Personas, Stakeholder
-    text: 'Wir haben Unfallstatistiken und bestehende Apps analysiert, zwei Personas definiert (eine Person, die zum ersten Mal alpin wandert, und eine erfahrene) und die Stakeholder kartiert: Wandernde, Alpenvereine und Wegewarte.'
 
   - type: chapter
     heading: Ein QR-Code statt einer App

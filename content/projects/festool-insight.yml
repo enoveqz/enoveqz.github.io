@@ -21,7 +21,7 @@ facts:
   - [Context, "Analytical design project, M.A. Strategic Design, 2nd semester, winter 2025/26, HfG Schwäbisch Gmünd, with Festool as project partner"]
   - [Supervision, "Prof. Benedikt Groß, Prof. Leif Huff"]
   - [Team, "Lynn Metzner, Meltem Yalaz and Enis Sentürk"]
-  - [My role, "Whole design process, with a focus on the concept idea and the design of sensor pack, AR glasses and interface"]
+  - [My role, "Concept and most of the design: sensor pack, AR glasses, interface and the 3D renderings. Lynn Metzner and Meltem Yalaz made the project video"]
   - [Methods, "Technology research, future scenario (2027 to 2035), product and interface design, 3D visualisation"]
 
 # Kurzfassung oben auf der Projektseite: Problem, Lösung, Ergebnis (je ein Satz)
@@ -67,7 +67,7 @@ sections:
     text: 'A platform brings tool and usage data together for the whole construction site: early error detection, theft detection through location anomalies, and building plans that turn into warnings in the AR view.'
     image: assets/img/festool-insight/festool-platform2.jpg
     gallery:
-      - [assets/img/festool-insight/process-blueprint.jpg, 'Service blueprint: from a sensor noticing misuse to a tip in the app']
+      - [assets/img/festool-insight/process-blueprint.jpg, 'Service blueprint. The same sensor data that helps the user also flows back into product development']
     caption: 'Insight platform: upload plans, see warnings per site'
 
   - type: chapter

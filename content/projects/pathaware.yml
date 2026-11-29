@@ -27,7 +27,10 @@ summary:
 sections:
   - type: chapter
     heading: More hikers, more accidents
-    text: More and more people hike in the Alps. In Switzerland, hiking and mountain accidents rose from about 17,700 a year in the early 2000s to around 40,000 today. Climate change brings more washouts and rockfalls, yet popular apps rarely show current closures or hazards.
+    text: |-
+      More and more people hike in the Alps. In Switzerland, hiking and mountain accidents rose from about 17,700 a year in the early 2000s to around 40,000 today. Climate change brings more washouts and rockfalls, yet popular apps rarely show current closures or hazards.
+
+      We analysed accident statistics and existing apps, defined two personas (a first-time alpine hiker and an experienced one) and mapped the stakeholders: hikers, Alpine clubs and trail maintainers.
 
   - type: question
     text: How can the flow of information between hikers be improved to inform inexperienced hikers in particular and make tours safer?
@@ -43,10 +46,6 @@ sections:
       - [Weather-based difficulty, A difficulty grade that adapts to the current weather. Kept as the idea of live warnings.]
       - [Counting hikers, 'Turnstiles or beacons at the start and end of a route. Dropped, because hikers often finish somewhere else.']
       - [Sensors on the trail, 'LoRaWAN and trail-side lights to send data where there is no mobile signal. Replaced by QR codes and a web app.']
-
-  - type: chapter
-    heading: Statistics, personas, stakeholders
-    text: 'We analysed accident statistics and existing apps, defined two personas (a first-time alpine hiker and an experienced one) and mapped the stakeholders: hikers, Alpine clubs and trail maintainers.'
 
   - type: chapter
     heading: A QR code instead of an app

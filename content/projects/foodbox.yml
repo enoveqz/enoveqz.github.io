@@ -18,7 +18,7 @@ facts:
   - [Context, "Prototyping/Redesign, B.A. Internet of Things, 3rd semester, winter 2022/23, HfG Schwäbisch Gmünd"]
   - [Team, "Alice Sopp, Freya Michl, Paul Bense, Enis Sentürk"]
   - [Supervision, "Prof. Michael Schuster, Benjamin Thomsen"]
-  - [My role, "Whole project, with a focus on the IoT prototype: all of the code for box, image recognition and server, plus the app design in Figma"]
+  - [My role, "Concept, part of the app design, and the working box, built together with Paul Bense, including the code for box, image recognition and server"]
   - [Tech, "Arduino, NFC reader, light barrier and photoresistor, camera, Edge Impulse / Teachable Machine, Node, Socket.IO, Vue.js"]
 
 # Kurzfassung oben auf der Projektseite: Problem, Lösung, Ergebnis (je ein Satz)
@@ -37,7 +37,7 @@ sections:
     text: A food-sharing station in the neighbourhood. The app shows nearby boxes and their contents. Donors place food in a scan compartment. Image recognition identifies it and opens the matching compartment. When someone collects it, the donor gets a thank-you.
     image: assets/img/foodbox/fb-flow.jpg
     gallery:
-      - [assets/img/foodbox/process-scribbles.jpg, 'First scribbles of the box and the final prototype scribble']
+      - [assets/img/foodbox/process-scribbles.jpg, 'Scribbles from many small compartments to three for three kinds of need, and the final prototype scribble']
     caption: 'Donor flow: scan compartment, recognised donation, overview, notification'
 
   - type: figma

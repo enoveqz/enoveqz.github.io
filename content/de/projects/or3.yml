@@ -18,7 +18,7 @@ facts:
   - [Partner, "Rems-Murr-Klinik Schorndorf, Notaufnahme"]
   - [Team, "Hope Sikuade, Julia Unger, Luisa Lamparter, Enis Sentürk"]
   - [Betreuung, "Susanne Schade, Gabriele N. Reichert"]
-  - [Meine Rolle, "Recherche (Interviews, Besuche vor Ort, Stakeholder-Map, User Journeys), Materialien und Funktionen des Armbands, Vibrationsprototyp, Rückgabebox"]
+  - [Meine Rolle, "Konzeption und UI/UX-Design zusammen mit Hope Sikuade, dazu in jeder anderen Phase dabei: Recherche und Interviews, Materialien und Funktionen des Armbands, Vibrationsprototyp, Rückgabebox"]
   - [Methoden, "Design Sprint, Interviews mit Klinikpersonal, Vor-Ort-Besuche, Journey Mapping, Crazy 8s, funktionales Prototyping"]
 
 # Kurzfassung oben auf der Projektseite: Problem, Lösung, Ergebnis (je ein Satz)
@@ -47,9 +47,9 @@ sections:
       - [User Journey, 'Von der Verletzung und der Entscheidung für das Krankenhaus über Ankunft, Anmeldung, Warten und Behandlung bis zur Entlassung oder Aufnahme.']
       - [Zwei Richtungen, 'Ein neu gedachtes Leitsystem, analog und digital, und eine gemeinsame Notfallleitstelle zur Patientensteuerung. Weiterverfolgt haben wir das Leitsystem.']
     gallery:
-      - [assets/img/or3/process-stakeholders.jpg, 'Stakeholder-Map rund um die Notaufnahme']
-      - [assets/img/or3/process-journey.jpg, 'Ist-User-Journey, aufgeteilt auf die zwei Konzeptrichtungen']
-      - [assets/img/or3/process-ideas.jpg, 'Lösungsansätze: links Patientensteuerung, rechts strukturelle Ansätze']
+      - [assets/img/or3/process-stakeholders.jpg, 'Stakeholder-Map. Kundin ist die Klinik, Patient:innen und Angehörige sind die zweite Zielgruppe']
+      - [assets/img/or3/process-journey.jpg, 'Ist-Journey, aufgeteilt in den Weg ins Krankenhaus und alles danach. OR3 setzt im zweiten Teil an']
+      - [assets/img/or3/process-ideas.jpg, 'Lösungsansätze. Aus dem neu gedachten Leitsystem, analog und digital, oben links, wurde OR3']
 
   - type: chapter
     heading: Vor Ort gegen eine App entschieden
@@ -65,17 +65,6 @@ sections:
     text: OR3 ist ein smartes Orientierungs- und Organisationssystem für deutsche Notaufnahmen. Bei der Anmeldung erhalten Patient:innen ein Armband, das die Daten ihrer Gesundheitskarte übernimmt. Es leitet sie in den richtigen Bereich, zeigt die voraussichtliche Wartezeit und vibriert, wenn sie an der Reihe sind. Das System besteht aus Modulen, eine Klinik kann also klein anfangen und später Teile ergänzen.
     image: assets/img/or3/or3-wristband.jpg
     caption: 'Digitale Navigation per Armband: geradeaus zum Wartebereich'
-
-  - type: figma
-    heading: Das Armband-Interface zum Durchklicken
-    text: Das Armband-Interface als Apple-Watch-Flow, von der Orientierung über die Wartezeit bis zum Aufruf zur Behandlung.
-    device: watch
-    items:
-    - [Watch-Prototyp, 'https://www.figma.com/proto/BKniMd1lYuhPoMUJnm2qFm/OR3?node-id=1-149&viewport=437%2C566%2C0.23&t=0nVMEj6aVf6zJBkV-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A161&page-id=0%3A1']
-
-  - type: chapter
-    heading: Sechs Teile, ein Service
-    text: Sechs Teile greifen ineinander, von der Ankunft bis zum Verlassen der Notaufnahme.
     cards:
     - [Armband, 'Das Herzstück des Systems. Ein kleines Display und Vibration leiten Patient:innen durch die Notaufnahme und zeigen, wie lange sie noch warten.']
     - [Personal-Dashboard, 'Zeigt die Daten der Armbänder und ersetzt mehrere parallele Softwaresysteme durch ein einfaches, modernes Werkzeug.']
@@ -83,6 +72,13 @@ sections:
     - [Ladestation, 'Eine Station pro Abteilung bewahrt die Armbänder auf, lädt und reinigt sie und löscht ihre Daten.']
     - [Rückgabebox, 'An jedem Ausgang werfen Patient:innen das Armband kontaktlos in eine Box. Das ist hygienischer und spart dem Personal Zeit.']
     - [Wartebereich-Screen, 'Wechselt zwischen allgemeinen Infos und einer Erklärung des Manchester-Triage-Systems, damit die Priorisierung nachvollziehbar wird.']
+
+  - type: figma
+    heading: Das Armband-Interface zum Durchklicken
+    text: Das Armband-Interface als Apple-Watch-Flow, von der Orientierung über die Wartezeit bis zum Aufruf zur Behandlung.
+    device: watch
+    items:
+    - [Watch-Prototyp, 'https://www.figma.com/proto/BKniMd1lYuhPoMUJnm2qFm/OR3?node-id=1-149&viewport=437%2C566%2C0.23&t=0nVMEj6aVf6zJBkV-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A161&page-id=0%3A1']
 
   - type: chapter
     heading: Im Maßstab 1:1 prototypisch umgesetzt

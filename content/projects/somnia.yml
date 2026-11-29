@@ -49,7 +49,7 @@ sections:
     text: 'At the centre is the QQRT gate: sleep quality, quantity, regularity and timing. No method unlocks until these are stable. Around it sit the sleep environment and an ethical layer. Protecting sleep is built into the system, so it can''t be skipped.'
     image: assets/img/somnia/framework.jpg
     gallery:
-      - [assets/img/somnia/process-framework-early.jpg, 'An early version of the framework with six fields, from sleep hygiene to reflection']
+      - [assets/img/somnia/process-framework-early.jpg, 'An early version with six equal fields. Ethics and safety was still just one of them']
     caption: The SOMNIA framework with the QQRT gate
     cards:
     - [Sleep environment, 'Humidity, noise level and brightness are measured and adjusted before any induction starts.']
@@ -124,3 +124,13 @@ sections:
     - [Sleep protection, A screening for contraindications that cannot be switched off. Features stay locked while sleep is unstable.]
     - [Autonomy, The dreamer decides what happens in the dream and with the data about it.]
     - [Inclusion, 'Designed for anyone who wants to learn, including people who have never had a lucid dream.']
+
+  - type: book
+    heading: Read the thesis
+    text: 'The full master’s thesis: 196 pages on sleep, lucid dreaming and learning in sleep, the research behind the framework and the SOMNIA concept. Open the booklet or download the PDF.'
+    front: assets/img/somnia/book-front.jpg
+    back: assets/img/somnia/book-back.jpg
+    inside: assets/img/somnia/book-p1.jpg
+    page: assets/img/somnia/book-p4.jpg
+    pdf: assets/docs/Enis-Sentuerk-SOMNIA-Masterthesis.pdf
+    size: 'PDF, German, 50 MB'

@@ -49,7 +49,7 @@ sections:
     text: 'Im Zentrum steht das QQRT-Gate: Schlafqualität, -menge, -regelmäßigkeit und -timing. Keine Methode wird freigeschaltet, bevor diese stabil sind. Darum liegen die Schlafumgebung und eine ethische Ebene. Der Schlafschutz ist fest ins System eingebaut und lässt sich nicht überspringen.'
     image: assets/img/somnia/framework.jpg
     gallery:
-      - [assets/img/somnia/process-framework-early.jpg, 'Eine frühe Version des Frameworks mit sechs Feldern, von Schlafhygiene bis Reflexion']
+      - [assets/img/somnia/process-framework-early.jpg, 'Eine frühe Version mit sechs gleichrangigen Feldern. Ethik und Sicherheit war hier noch eines von sechs']
     caption: Das SOMNIA-Framework mit dem QQRT-Gate
     cards:
     - [Schlafumgebung, 'Luftfeuchtigkeit, Lautstärke und Helligkeit werden gemessen und angepasst, bevor eine Induktion startet.']
@@ -124,3 +124,13 @@ sections:
     - [Schlafschutz, 'Ein Screening auf Kontraindikationen, das sich nicht abschalten lässt. Funktionen bleiben gesperrt, solange der Schlaf instabil ist.']
     - [Autonomie, 'Die träumende Person entscheidet, was im Traum passiert und was mit den Daten darüber geschieht.']
     - [Inklusion, 'Gestaltet für alle, die lernen wollen, auch für Menschen, die noch nie einen Klartraum hatten.']
+
+  - type: book
+    heading: Die Thesis lesen
+    text: 'Die ganze Masterarbeit: 196 Seiten über Schlaf, Klarträume und Lernen im Schlaf, die Recherche hinter dem Framework und das SOMNIA-Konzept. Schlag das Heft auf oder lade das PDF herunter.'
+    front: assets/img/somnia/book-front.jpg
+    back: assets/img/somnia/book-back.jpg
+    inside: assets/img/somnia/book-p1.jpg
+    page: assets/img/somnia/book-p4.jpg
+    pdf: assets/docs/Enis-Sentuerk-SOMNIA-Masterthesis.pdf
+    size: 'PDF, Deutsch, 50 MB'

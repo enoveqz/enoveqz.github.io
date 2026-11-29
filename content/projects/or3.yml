@@ -18,7 +18,7 @@ facts:
   - [Partner, "Rems-Murr-Klinik Schorndorf, emergency department"]
   - [Team, "Hope Sikuade, Julia Unger, Luisa Lamparter, Enis Sentürk"]
   - [Supervision, "Susanne Schade, Gabriele N. Reichert"]
-  - [My role, "Research (interviews, on-site visits, stakeholder map, user journeys), wristband materials and functions, vibration prototype, drop-off box"]
+  - [My role, "Concept and UI/UX design together with Hope Sikuade, and part of every other phase: research and interviews, wristband materials and functions, vibration prototype, drop-off box"]
   - [Methods, "Design sprint, interviews with clinic staff, site visits, journey mapping, crazy 8s, functional prototyping"]
 
 # Kurzfassung oben auf der Projektseite: Problem, Lösung, Ergebnis (je ein Satz)
@@ -47,9 +47,9 @@ sections:
       - [User journey, 'From injury and the decision to go to hospital, through arrival, registration, waiting and treatment, to discharge or admission.']
       - [Two directions, 'A rethought guidance system, analogue and digital, and a shared emergency control centre for patient steering. We continued with the first.']
     gallery:
-      - [assets/img/or3/process-stakeholders.jpg, 'Stakeholder map around the emergency department']
-      - [assets/img/or3/process-journey.jpg, 'Current user journey, split into the two concept directions']
-      - [assets/img/or3/process-ideas.jpg, 'Possible solutions: patient guidance on the left, structural changes on the right']
+      - [assets/img/or3/process-stakeholders.jpg, 'Stakeholder map. The clinic is the customer, patients and relatives are the secondary target group']
+      - [assets/img/or3/process-journey.jpg, 'Current journey, split into getting to the hospital and everything inside it. OR3 covers the second part']
+      - [assets/img/or3/process-ideas.jpg, 'Possible solutions. The rethought guidance system, analogue and digital, top left, became OR3']
 
   - type: chapter
     heading: On site, we decided against an app
@@ -65,17 +65,6 @@ sections:
     text: OR3 is a smart orientation and organisation system for German emergency departments. At registration, patients receive a wristband that takes over their health-card data. It guides them to the right area, shows the estimated waiting time and vibrates when it is their turn. The system is built in modules, so a clinic can start small and add parts later.
     image: assets/img/or3/or3-wristband.jpg
     caption: 'Digital navigation via wristband: straight ahead to the waiting room'
-
-  - type: figma
-    heading: The wristband interface to click through
-    text: The wristband interface as an Apple Watch flow, from orientation and waiting time to the call for treatment.
-    device: watch
-    items:
-    - [Watch prototype, 'https://www.figma.com/proto/BKniMd1lYuhPoMUJnm2qFm/OR3?node-id=1-149&viewport=437%2C566%2C0.23&t=0nVMEj6aVf6zJBkV-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A161&page-id=0%3A1']
-
-  - type: chapter
-    heading: Six parts, one service
-    text: Six parts work together, from the moment patients arrive until they leave.
     cards:
     - [Wristband, The core of the system. A small display and vibration guide patients through the department and show how long they will wait.]
     - [Staff dashboard, 'Shows the wristband data and replaces several parallel software systems with one simple, modern tool.']
@@ -83,6 +72,13 @@ sections:
     - [Storage station, 'One station per department stores the wristbands, charges and cleans them and clears their data.']
     - [Return box, 'At every exit, patients drop the wristband into a box without touching anything, which is more hygienic and saves staff time.']
     - [Waiting-room screen, 'Alternates between general information and an explanation of the Manchester Triage System, so prioritisation becomes understandable.']
+
+  - type: figma
+    heading: The wristband interface to click through
+    text: The wristband interface as an Apple Watch flow, from orientation and waiting time to the call for treatment.
+    device: watch
+    items:
+    - [Watch prototype, 'https://www.figma.com/proto/BKniMd1lYuhPoMUJnm2qFm/OR3?node-id=1-149&viewport=437%2C566%2C0.23&t=0nVMEj6aVf6zJBkV-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A161&page-id=0%3A1']
 
   - type: chapter
     heading: Prototyped at full scale
