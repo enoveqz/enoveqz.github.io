@@ -107,7 +107,7 @@ function interests(about) {
 }
 const tileOf = p => p.tile || p.cover;
 /* Trennlinie: Haarlinie mit Kreuzmarken, optional Beschriftung links/rechts */
-const rule = (label) => label ? `<p class="sec-label">${label}</p>` : '<hr class="hair" aria-hidden="true">';
+const rule = (label) => label ? `<h2 class="sec-label">${label}</h2>` : '<hr class="hair" aria-hidden="true">';
 const yearSpan = ps => { const ys = ps.flatMap(p => String(p.year || '').match(/\d{4}/g) || []).map(Number); return ys.length ? `${Math.min(...ys)}–${Math.max(...ys)}` : ''; };
 const sentence = s => { const w = String(s || '').trim().split(/\s+/).join(' ').toLowerCase(); return w.charAt(0).toUpperCase() + w.slice(1); };
 const rqOf = p => p.question || ((p.sections || []).find(s => s.type === 'question') || {}).text || '';
@@ -134,6 +134,7 @@ function home({ site, about, projects }) {
     ${(site.chips || []).length ? `<p class="hero-disc"><span class="hd-label">${t('Focus')}</span><span class="hd-word" data-rotate="${esc(JSON.stringify(site.chips))}">${esc(site.chips[0])}</span><span class="hd-count" aria-hidden="true">01 / ${String(site.chips.length).padStart(2, '0')}</span></p>` : ''}
   </section>
   <section class="wrap work" id="work" data-bg="#ececee" aria-label="${t('Selected work')}">
+    <h2 class="sr-only">${t('Selected work')}</h2>
     <div class="pgrid">${projects.filter(p => !p.more).map((p, i) => prow(p, i === 0, i === 0)).join('')}</div>
     ${projects.some(p => p.more) ? `<div class="more-work"><h2 class="sec-label">${t('More work')}</h2>${projects.filter(p => p.more).map(p => `<a class="mrow" href="${purl(p.slug)}"><img src="${esc(p.card || tileOf(p))}" alt="" loading="lazy"><div>${p.kind ? `<p class="pkind">${esc(p.kind)}</p>` : ''}<h3>${esc(p.title)}</h3><p class="pline">${txt(p.line)}</p></div><span class="pgo" aria-hidden="true">→</span></a>`).join('')}</div>` : ''}
   </section>
@@ -297,7 +298,7 @@ function cvPage({ site, about }, C) {
   <div class="cv-actions no-print">${C.pdf ? `<a class="btn ghost" href="${esc(C.pdf)}" download>${t('Download PDF')} ↓</a>` : ''}</div>
   <header class="cv-head"><img src="${esc(about.portrait)}" alt="${t('Portrait of')} ${esc(site.name)}">
     <div><h1>${esc(site.name)}</h1><p class="ttl">${esc(C.title)}</p><dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl></div></header>
-  ${cvSec(t('Profile'), `<p class="cv-prof">${txt(C.profile)}</p>`)}
+  <h2 class="sr-only">${t('CV')}</h2>${cvSec(t('Profile'), `<p class="cv-prof">${txt(C.profile)}</p>`)}
   ${cvBody(C)}
   </main>${contact(site)}${footer(site)}`;
 }

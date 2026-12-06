@@ -1197,3 +1197,10 @@ html:not(.on-blue) .next:hover .next-go::before { background: var(--accent); }
 .pgo::before { width: 14px; height: 14px; }
 .next-go { width: 56px; height: 32px; }
 .next-go::before { width: 17px; height: 17px; }
+
+/* Runde 14: Barrierefreiheit ohne sichtbare Änderung */
+:root { --ink-3: #646b74; }   /* Meta-Grau: Kontrast 4,7:1 statt 3:1 auf dem hellen Grund */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+h2.sec-label { font-family: var(--sans); font-weight: 400; letter-spacing: normal; line-height: 1.4; }
+/* Menüpunkte: größere Tippfläche, gleiches Aussehen */
+.nav .nl, .nav nav a.nl { padding: 12px 6px; margin: -12px -6px; }
