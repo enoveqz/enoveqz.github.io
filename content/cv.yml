@@ -4,7 +4,7 @@
 #  z. B. cv.html im Browser öffnen → Drucken → Als PDF speichern)
 # ─────────────────────────────────────────────────────────────
 title: Strategic Designer · IoT · Design Research
-profile: 'Strategic designer with a background in the Internet of Things. I do research, build frameworks and make prototypes for technology that people use every day. Interests: HCI, futures, sensing and wearables, health and sleep.'
+profile: 'Strategic designer with a background in the Internet of Things. I do research, build frameworks and make prototypes for technology that people use every day. I''m currently a graduate trainee at the Donders Institute (Radboud University), working on sleep and memory research. Interests: HCI, futures, sensing and wearables, health and sleep.'
 pdf: assets/cv/Enis-Sentuerk-CV.pdf
 sticker: |
   OPEN
@@ -26,6 +26,10 @@ education:
   title: School
   where: Freie Georgenschule Reutlingen
 experience:
+- when: 2027 · Jan–May
+  title: Graduate Trainee · Erasmus+
+  where: Donders Institute, Radboud University Nijmegen
+  note: Sleep and memory research in the lab of Dr. Martin Dresler; design-led work at the intersection of sleep science and HCI.
 - when: 2023–2024
   title: Exhibition Design · 6 months
   where: Simple GmbH, Cologne
@@ -68,4 +72,4 @@ languages:
   - Basic
 - - Spanish
   - Basic
-looking: PhD positions, research collaborations, freelance projects and roles in HCI, design research and strategic design. Open to Erasmus+ placements abroad.
+looking: PhD positions, research collaborations, freelance projects and roles in HCI, design research and strategic design. Open to Erasmus+ placements abroad. Available from June 2027.
